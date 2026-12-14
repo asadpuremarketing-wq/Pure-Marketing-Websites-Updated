@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SERVICE_FORM_OPTIONS } from "@/lib/services";
+import { HoneypotField, spamFields, useFormStartedAt } from "@/components/ui/SpamGuard";
+import { trackLead } from "@/lib/analytics";
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 28 },
@@ -15,6 +17,7 @@ const fadeUp = (delay = 0) => ({
 
 export default function ContactSection({ defaultService = "" }: { defaultService?: string }) {
   const [formStatus, setFormStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const startedAt = useFormStartedAt();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -28,6 +31,7 @@ export default function ContactSection({ defaultService = "" }: { defaultService
       service: (form.elements.namedItem("service") as HTMLSelectElement).value,
       message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
       strategyCall: (form.elements.namedItem("strategy_call") as HTMLInputElement).checked,
+      ...spamFields(form, startedAt.current),
     };
     try {
       const res = await fetch("/api/contact", {
@@ -36,6 +40,7 @@ export default function ContactSection({ defaultService = "" }: { defaultService
         body: JSON.stringify(data),
       });
       if (res.ok) {
+        trackLead("contact_section", data.service);
         setFormStatus("success");
         form.reset();
         setTimeout(() => setFormStatus("idle"), 6000);
@@ -69,6 +74,7 @@ export default function ContactSection({ defaultService = "" }: { defaultService
               <h3 className="text-[22px] font-black text-[#080808] mb-6">Send Us a Message</h3>
 
               <form onSubmit={handleSubmit} className="space-y-5 relative z-10">
+                <HoneypotField />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
                     <label className="text-sm text-[#333] font-medium block mb-2">Your Name</label>

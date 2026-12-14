@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, Calendar, Check, Loader2 } from "lucide-react";
+import { HONEYPOT_FIELD } from "@/lib/form-security";
+import { trackEvent } from "@/lib/analytics";
 
 const DAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -45,6 +47,7 @@ export default function BookCallModal({ isOpen, onClose, defaultDate }: Props) {
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [offset, setOffset] = useState(0);
   const [form, setForm] = useState({ name: "", email: "", phone: "" });
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const [loading, setLoading] = useState(false);
   const [fetchingSlots, setFetchingSlots] = useState(false);
   const [bookedSlots, setBookedSlots] = useState<string[]>([]);
@@ -120,6 +123,7 @@ export default function BookCallModal({ isOpen, onClose, defaultDate }: Props) {
           phone: form.phone,
           date: selectedDate ? fmtDate(selectedDate) : "",
           time: selectedTime,
+          [HONEYPOT_FIELD]: honeypotRef.current?.value ?? "",
         }),
       });
 
@@ -134,6 +138,7 @@ export default function BookCallModal({ isOpen, onClose, defaultDate }: Props) {
       }
 
       if (!res.ok) throw new Error();
+      trackEvent("book_call", { method: "booking_modal" });
       setStep(4);
     } catch {
       setError("Something went wrong. Please try again or call us at +1 647-951-2786.");
@@ -371,6 +376,9 @@ export default function BookCallModal({ isOpen, onClose, defaultDate }: Props) {
                     </span>
                   </div>
 
+                  <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+                    <input ref={honeypotRef} type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" defaultValue="" />
+                  </div>
                   <div className="space-y-3 mb-4">
                     {[
                       { label: "Full Name", key: "name" as const, type: "text", placeholder: "Your name" },

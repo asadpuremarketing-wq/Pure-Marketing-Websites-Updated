@@ -7,6 +7,8 @@ import CTABanner from "@/components/sections/CTABanner";
 import PageHero from "@/components/ui/PageHero";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SERVICE_FORM_OPTIONS } from "@/lib/services";
+import { HoneypotField, spamFields, useFormStartedAt } from "@/components/ui/SpamGuard";
+import { trackLead } from "@/lib/analytics";
 import { FAQS } from "@/lib/contact-faqs";
 
 /* ─── Social icon SVGs ─────────────────────────────────────── */
@@ -73,6 +75,7 @@ function AccordionItem({ question, answer }: { question: string; answer: string 
 
 export default function ContactPage() {
   const [formStatus, setFormStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const startedAt = useFormStartedAt();
   const [service, setService] = useState("");
   const [wantsProposal, setWantsProposal] = useState(false);
 
@@ -96,6 +99,7 @@ export default function ContactPage() {
       service,
       message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
       strategyCall: (form.elements.namedItem("strategy_call") as HTMLInputElement).checked,
+      ...spamFields(form, startedAt.current),
     };
     try {
       const res = await fetch("/api/contact", {
@@ -104,6 +108,7 @@ export default function ContactPage() {
         body: JSON.stringify(data),
       });
       if (res.ok) {
+        trackLead("contact_page", data.service);
         setFormStatus("success");
         form.reset();
         setService("");
@@ -145,6 +150,7 @@ export default function ContactPage() {
                 <h2 className="text-[24px] font-black text-[#080808] mb-6">Send Us a Message</h2>
 
                 <form onSubmit={handleSubmit} className="space-y-5 relative z-10">
+                  <HoneypotField />
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
                       <label className="text-sm text-[#333] font-medium block mb-2">Your Name</label>

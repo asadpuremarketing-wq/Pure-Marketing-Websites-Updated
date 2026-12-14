@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { NextRequest, NextResponse } from "next/server";
+import { clean, clientIp, escapeHtml, isValidEmail, isValidPhone, looksLikeBot, rateLimit } from "@/lib/form-security";
 
 /* ── Hostinger SMTP transporter ────────────────────────────────────────── */
 function createTransporter() {
@@ -16,11 +17,44 @@ function createTransporter() {
 
 /* ── POST handler ──────────────────────────────────────────────────────── */
 export async function POST(req: NextRequest) {
-  const { name, email, phone, industry, service, message, strategyCall } = await req.json();
+  let body: Record<string, unknown>;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
+
+  // Bots: pretend success so they don't retry with a different strategy.
+  if (looksLikeBot(body)) return NextResponse.json({ success: true });
+
+  if (!rateLimit(`contact:${clientIp(req.headers)}`)) {
+    return NextResponse.json({ error: "Too many requests. Please try again later or call us." }, { status: 429 });
+  }
+
+  const name = clean(body.name, 100);
+  const email = clean(body.email, 254);
+  const phone = clean(body.phone, 30);
+  const industry = clean(body.industry, 100);
+  const service = clean(body.service, 100);
+  const message = clean(body.message, 5000);
+  const strategyCall = body.strategyCall === true;
 
   if (!name || !email || !phone || !industry || !message) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
   }
+  if (!isValidEmail(email) || !isValidPhone(phone)) {
+    return NextResponse.json({ error: "Please check your email and phone number." }, { status: 400 });
+  }
+
+  // Everything inserted into HTML emails is escaped.
+  const safe = {
+    name: escapeHtml(name),
+    email: escapeHtml(email),
+    phone: escapeHtml(phone),
+    industry: escapeHtml(industry),
+    service: escapeHtml(service),
+    message: escapeHtml(message),
+  };
 
   const transporter = createTransporter();
 
@@ -30,8 +64,9 @@ export async function POST(req: NextRequest) {
       transporter.sendMail({
         from: `"Pure Marketing Website" <${process.env.SMTP_USER}>`,
         to: "info@puremarketing.ca",
+        replyTo: email,
         subject: `New Lead: ${name}, ${service || "General inquiry"} (${industry})`,
-        html: notificationEmail({ name, email, phone, industry, service, message, strategyCall }),
+        html: notificationEmail({ ...safe, strategyCall }),
       }),
 
       // 2 — Confirmation to the person who submitted
@@ -39,7 +74,7 @@ export async function POST(req: NextRequest) {
         from: `"Pure Marketing" <${process.env.SMTP_USER}>`,
         to: email,
         subject: "We received your message: Pure Marketing",
-        html: confirmationEmail({ name }),
+        html: confirmationEmail({ name: safe.name }),
       }),
     ]);
 

@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Script from "next/script";
 import { CORE_SERVICES } from "@/lib/services";
+import ClickTracker from "@/components/ui/ClickTracker";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -223,6 +224,7 @@ export default function RootLayout({
         <Script id="metricool" strategy="afterInteractive">
           {`function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"5a37a45ea1e90be624523d5e245e75b0"})});`}
         </Script>
+        <ClickTracker />
         <Navbar />
         <main className="flex-grow">
           {children}

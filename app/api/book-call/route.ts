@@ -1,6 +1,7 @@
 import nodemailer from "nodemailer";
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabase } from "@/lib/supabase";
+import { clean, clientIp, escapeHtml, isValidEmail, isValidPhone, looksLikeBot, rateLimit } from "@/lib/form-security";
 
 function createTransporter() {
   return nodemailer.createTransport({
@@ -15,11 +16,37 @@ function createTransporter() {
 }
 
 export async function POST(req: NextRequest) {
-  const { name, email, phone, date, time } = await req.json();
+  let body: Record<string, unknown>;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
+
+  // Honeypot only here: booking is a multi-step modal, so fill time isn't a useful signal.
+  if (looksLikeBot({ ...body, startedAt: undefined })) return NextResponse.json({ success: true });
+
+  if (!rateLimit(`book:${clientIp(req.headers)}`, 3)) {
+    return NextResponse.json({ error: "Too many requests. Please try again later or call us." }, { status: 429 });
+  }
+
+  const name = clean(body.name, 100);
+  const email = clean(body.email, 254);
+  const phone = clean(body.phone, 30);
+  const date = clean(body.date, 40);
+  const time = clean(body.time, 20);
 
   if (!name || !email || !phone || !date || !time) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
   }
+  if (!isValidEmail(email) || !isValidPhone(phone)) {
+    return NextResponse.json({ error: "Please check your email and phone number." }, { status: 400 });
+  }
+  if (!/^[A-Z][a-z]{2}, [A-Z][a-z]{2} \d{1,2}$/.test(date) || !/^\d{1,2}:\d{2}\s?(AM|PM)$/i.test(time)) {
+    return NextResponse.json({ error: "Please choose a valid date and time." }, { status: 400 });
+  }
+
+  const safe = { name: escapeHtml(name), email: escapeHtml(email), phone: escapeHtml(phone), date: escapeHtml(date), time: escapeHtml(time) };
 
   // Insert into DB — unique constraint on (booking_date, booking_time) prevents double-bookings
   const { error: dbError } = await getSupabase().from("bookings").insert({
@@ -51,13 +78,13 @@ export async function POST(req: NextRequest) {
         to: "info@puremarketing.ca",
         replyTo: email,
         subject: `New Call Booking: ${name}, ${date} at ${time} EST`,
-        html: notificationHtml({ name, email, phone, date, time }),
+        html: notificationHtml(safe),
       }),
       transporter.sendMail({
         from: `"Pure Marketing" <${process.env.SMTP_USER}>`,
         to: email,
         subject: "Your strategy call is confirmed: Pure Marketing",
-        html: confirmationHtml({ name, date, time }),
+        html: confirmationHtml(safe),
       }),
     ]);
   } catch (err) {
