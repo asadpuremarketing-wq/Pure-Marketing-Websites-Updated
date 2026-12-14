@@ -55,7 +55,7 @@ export default function PlumbersContent() {
 
       <h2 className="font-serif text-[28px] text-text-primary mt-14 mb-6">3. The After-Hours Problem: Why You Are Losing Half Your Emergency Calls</h2>
       <p>
-        The majority of plumbing emergencies happen between 6pm and midnight. This is when homeowners discover a leak, a backed-up drain, or a hot water heater that stopped working. If you are not available to answer during these hours, your marketing investment is generating leads you are giving away to competitors who do answer.
+        Many plumbing emergencies are discovered in the evening, once homeowners are home and notice a leak, a backed-up drain, or a hot water heater that stopped working. If you are not available to answer during these hours, your marketing investment is generating leads you are giving away to competitors who do answer.
       </p>
       <p>
         The solution is automation. A missed-call text-back fires within seconds of any unanswered call: &ldquo;Hi, I just missed your call. I can be there tonight or first thing in the morning, which works better?&rdquo; The homeowner gets immediate acknowledgement, which reduces their urgency to keep calling other plumbers. Going a step further, an <Link href="/services/ai-automation" className="text-accent-primary underline font-medium">AI receptionist</Link> can answer the call itself, 24/7: it asks about the problem, books the visit into your calendar, and transfers true emergencies straight to your on-call plumber.

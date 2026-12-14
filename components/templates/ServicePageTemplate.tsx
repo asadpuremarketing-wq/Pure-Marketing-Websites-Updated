@@ -17,6 +17,7 @@ import CTABanner from "@/components/sections/CTABanner";
 import ContactSection from "@/components/sections/ContactSection";
 import VideoTestimonials from "@/components/sections/VideoTestimonials";
 import { CORE_SERVICES, type ServiceSlug } from "@/lib/services";
+import { SOCIAL_CLIENTS } from "@/lib/social-clients";
 
 /* ── icon registry (config is plain data so server pages can pass it) ── */
 const ICONS = {
@@ -43,6 +44,12 @@ export interface ServicePageConfig {
   benefitsHeading: string;
   benefits: { icon: ServiceIconKey; title: string; desc: string }[];
   proof: "videos" | "social" | "none";
+  /**
+   * Optional real recording (e.g. a sample AI receptionist call). The section
+   * only renders when `src` is set. Use a genuine recording, never a mock-up.
+   * Put the file in /public (e.g. /public/demos/ai-receptionist-demo.mp3).
+   */
+  demo?: { src: string; title: string; caption: string };
   audienceHeading: string;
   audienceIntro: string;
   audience: { name: string; href?: string }[];
@@ -50,12 +57,6 @@ export interface ServicePageConfig {
   faqs: { q: string; a: string }[];
 }
 
-/* ── real social media clients (see /portfolio) ─────────────── */
-const SOCIAL_CLIENTS = [
-  { name: "Kukus Chicken", location: "Burlington, ON", category: "Restaurant", instagram: "https://www.instagram.com/kukus.chicken/", screenshot: "/screenshots/social/kukus-chicken.png" },
-  { name: "Gravity Contractors Ltd", location: "Hamilton, ON", category: "Construction", instagram: "https://www.instagram.com/gravitycontractorsltd/", screenshot: "/screenshots/social/gravity-contractors.png" },
-  { name: "Icey Bubbles", location: "Ontario", category: "Bubble Tea", instagram: "https://www.instagram.com/iceybubbless/", screenshot: "/screenshots/social/icey-bubbles.png" },
-];
 
 /* Genuine Google reviews that mention social media work. Text unaltered. */
 const SOCIAL_REVIEWS = [
@@ -391,6 +392,22 @@ export default function ServicePageTemplate({ config }: { config: ServicePageCon
           </div>
         </div>
       </section>
+
+      {/* ── DEMO (only when a real recording is configured) ── */}
+      {config.demo?.src && (
+        <section className="bg-white py-20">
+          <div className="max-w-[760px] mx-auto px-6 text-center">
+            <motion.div {...fadeUp(0)}>
+              <p className="text-accent-primary text-xs font-bold uppercase tracking-widest mb-3">Hear It in Action</p>
+              <h2 className="text-[28px] md:text-[38px] font-black text-[#0d0d0d] leading-tight mb-4">{config.demo.title}</h2>
+              <p className="text-[16px] text-[#666] leading-relaxed mb-8">{config.demo.caption}</p>
+              <audio controls preload="none" src={config.demo.src} className="w-full">
+                Your browser does not support audio playback.
+              </audio>
+            </motion.div>
+          </div>
+        </section>
+      )}
 
       {/* ── PROOF ── */}
       {config.proof === "videos" && <VideoTestimonials />}

@@ -304,7 +304,7 @@ export default function ContactPage() {
                   <div>
                     <span className="text-[10px] font-black text-accent-primary uppercase tracking-widest">Phone</span>
                     <p className="text-[18px] font-bold text-white mt-0.5">+1 647-951-2786</p>
-                    <p className="text-sm text-[#666] mt-0.5">Monday to Friday, 9am to 6pm EST</p>
+                    <p className="text-sm text-[#666] mt-0.5">Monday to Friday, 8am to 8pm ET</p>
                   </div>
                 </div>
               </motion.a>

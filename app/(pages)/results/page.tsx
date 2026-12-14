@@ -1,5 +1,7 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { SOCIAL_CLIENTS } from "@/lib/social-clients";
 import { Building2, KeyRound, Paintbrush } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import CTABanner from "@/components/sections/CTABanner";
@@ -45,6 +47,7 @@ const PAGE_SCHEMA = {
  * rather than with invented metrics. Replace with verified numbers as real
  * data becomes available.
  */
+
 const CASE_STUDIES = [
   {
     industry: "Construction & Renovation",
@@ -88,13 +91,17 @@ export default function ResultsPage() {
         label="Client Results"
         title="Real Results for"
         titleAccent="Real Businesses"
-        subtitle="Real local service businesses we've worked with and the work performed for each. No stock photos, no invented metrics."
+        subtitle="Real businesses we've worked with and the work performed for each. No stock photos, no invented metrics."
         breadcrumbs={[{ label: "Results" }]}
       />
 
       {/* CASE STUDIES */}
       <section className="bg-background-primary py-20">
         <div className="max-w-[1200px] mx-auto px-6">
+          <div className="mb-10">
+            <span className="text-accent-primary text-xs font-semibold uppercase tracking-widest mb-3 block">Lead Generation &amp; Customer Acquisition</span>
+            <h2 className="font-black text-[30px] md:text-[38px] text-text-primary leading-tight">Lead Generation Clients</h2>
+          </div>
           <div className="space-y-10">
             {CASE_STUDIES.map((cs) => (
               <div key={cs.industry} className="bg-background-card border border-border rounded-2xl overflow-hidden">
@@ -147,6 +154,34 @@ export default function ResultsPage() {
                   </div>
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SOCIAL MEDIA CLIENTS */}
+      <section className="bg-white py-20">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <span className="text-accent-primary text-xs font-semibold uppercase tracking-widest mb-3 block">Social Media Management</span>
+              <h2 className="font-black text-[30px] md:text-[38px] text-text-primary leading-tight">Brands We Manage on Social Media</h2>
+              <p className="text-text-secondary text-[16px] mt-3 max-w-[620px]">Ongoing content and publishing for real businesses. See the live accounts for yourself.</p>
+            </div>
+            <Link href="/services/social-media-management" className="text-sm font-semibold text-accent-primary hover:underline">About our social media service →</Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {SOCIAL_CLIENTS.map((c) => (
+              <a key={c.name} href={c.instagram} target="_blank" rel="noopener noreferrer" className="group bg-background-card border border-border rounded-2xl overflow-hidden hover:border-accent-primary/40 hover:shadow-lg transition-all duration-300">
+                <div className="relative aspect-square bg-background-secondary overflow-hidden">
+                  <Image src={c.screenshot} alt={`${c.name} Instagram feed managed by Pure Marketing`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="p-5">
+                  <h3 className="font-bold text-[16px] text-text-primary">{c.name}</h3>
+                  <p className="text-xs text-text-muted mt-0.5">{c.category} · {c.location}</p>
+                  <p className="text-sm text-accent-primary font-semibold mt-3">View on Instagram →</p>
+                </div>
+              </a>
             ))}
           </div>
         </div>

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const LAST_UPDATED = "May 30, 2025";
+const LAST_UPDATED = "December 14, 2026";
 
 export default function TermsOfServicePage() {
   return (
@@ -34,14 +34,15 @@ export default function TermsOfServicePage() {
           </Section>
 
           <Section title="2. Services">
-            <p>Pure Marketing provides a local lead generation and customer acquisition system for local service businesses, combining:</p>
+            <p>Pure Marketing provides three core services:</p>
             <ul>
-              <li>Paid customer acquisition (Google Ads, Local Service Ads, and Meta advertising)</li>
-              <li>Google Maps and local search visibility (Google Business Profile optimization and local SEO)</li>
-              <li>AI search discoverability</li>
-              <li>Lead capture and conversion tracking</li>
+              <li><strong>Lead Generation &amp; Customer Acquisition:</strong> lead generation websites and landing pages, Google Ads and Meta Ads, local SEO and Google Maps optimization, organic lead generation, AI search optimization, and conversion tracking and optimization.</li>
+              <li><strong>Social Media Management:</strong> social media strategy, short-form video creation and editing, graphic design and photo content, content planning and copywriting, scheduling and publishing, and performance reporting.</li>
+              <li><strong>AI Automation:</strong> AI-powered call answering, automated appointment booking, customer inquiry handling, lead qualification, call transfers, and CRM and calendar integrations.</li>
             </ul>
             <p>The specific scope of services, deliverables, timelines, and fees are outlined in individual client agreements or proposals provided separately.</p>
+            <p><strong>Social media content.</strong> Content is shared with the client for approval before publishing. The client is responsible for confirming that materials they supply (photos, video, logos, claims about their business) are accurate and that they have the right to use them. Social platforms may change their features, algorithms or policies at any time, which can affect reach and results.</p>
+            <p><strong>AI automation.</strong> AI receptionists and automations are configured using information the client provides and approves, and are delivered using third-party AI, telephony, calendar and CRM providers. AI systems can occasionally misunderstand a caller or give an incomplete answer, so the client should review call summaries and keep their business information up to date. The client is responsible for complying with laws that apply to their business, including any requirement to inform callers that they are speaking with an automated system or that calls may be recorded, and for how they use the caller information they receive.</p>
           </Section>
 
           <Section title="3. Client Responsibilities">
@@ -119,7 +120,7 @@ export default function TermsOfServicePage() {
             <ul>
               <li><strong>Email:</strong> <a href="mailto:info@puremarketing.ca" className="text-accent-primary hover:underline">info@puremarketing.ca</a></li>
               <li><strong>Phone:</strong> <a href="tel:+16479512786" className="text-accent-primary hover:underline">+1 647-951-2786</a></li>
-              <li><strong>Address:</strong> Hamilton, Ontario, Canada</li>
+              <li><strong>Address:</strong> 870 Queenston Rd, Stoney Creek (Hamilton), Ontario L8G 0B9, Canada</li>
             </ul>
           </Section>
 

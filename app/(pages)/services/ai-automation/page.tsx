@@ -72,6 +72,8 @@ const config: ServicePageConfig = {
     { icon: "Users", title: "Consistent Customer Experience", desc: "Every caller gets the same professional greeting, accurate information and clear next steps." },
   ],
   proof: "none",
+  // Add a real sample call recording to show the demo section, e.g.:
+  // demo: { src: "/demos/ai-receptionist-demo.mp3", title: "Listen to a Sample Call", caption: "A real call handled by an AI receptionist we configured." },
   audienceHeading: "Ideal for Businesses That Live on the Phone",
   audienceIntro:
     "AI call automation is especially valuable for trades and service companies that get urgent or after-hours calls, and for any business whose team can't always pick up.",
