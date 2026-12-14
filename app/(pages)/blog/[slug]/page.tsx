@@ -18,7 +18,13 @@ import LandscapersContent from "@/lib/blog-content/landscapers";
 import RoofingContent from "@/lib/blog-content/roofing";
 import ExteriorServicesContent from "@/lib/blog-content/exterior-services";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
+
+/** "January 14, 2025" -> "2025-01-14" (ISO 8601, required by Open Graph and schema.org). */
+function isoDate(d: string) {
+  const t = new Date(d);
+  return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+}
 
 const BLOG_CONTENT: Record<string, React.ComponentType> = {
   "gta-restaurant-marketing-guide": RestaurantsContent,
@@ -46,14 +52,16 @@ export async function generateMetadata({
   const post = getPost(params.slug);
   if (!post) return {};
   return {
-    title: post.metaTitle,
+    title: { absolute: post.metaTitle },
     description: post.metaDescription,
     keywords: post.keywords,
+    alternates: { canonical: `https://www.puremarketing.ca/blog/${post.slug}` },
     openGraph: {
+      url: `https://www.puremarketing.ca/blog/${post.slug}`,
       title: post.metaTitle,
       description: post.metaDescription,
       type: "article",
-      publishedTime: post.date,
+      publishedTime: isoDate(post.date),
       authors: [post.author],
       images: [{ url: post.image, alt: post.imageAlt }],
     },
@@ -80,8 +88,8 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     headline: post.title,
     description: post.metaDescription,
     image: post.image,
-    datePublished: post.date,
-    dateModified: post.date,
+    datePublished: isoDate(post.date),
+    dateModified: isoDate(post.date),
     author: {
       "@type": "Person",
       name: post.author,
@@ -173,7 +181,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             <div className="mt-14 bg-accent-primary/10 border border-accent-primary/20 rounded-2xl p-8 md:p-10">
               <h3 className="font-serif text-[24px] text-text-primary mb-3">{post.ctaTitle}</h3>
               <p className="text-text-secondary mb-6">{post.ctaDesc}</p>
-              <Link href="/contact" className="btn-primary inline-block">Get a Free Local Growth Assessment</Link>
+              <Link href="/contact" className="btn-primary inline-block">Book a Free Consultation</Link>
             </div>
 
             {/* AUTHOR */}
@@ -211,7 +219,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                 <p className="text-xs text-accent-primary uppercase font-semibold tracking-wider mb-2">Free Strategy Call</p>
                 <h4 className="font-serif text-lg text-text-primary mb-3">See What&apos;s Possible for Your Business</h4>
                 <p className="text-sm text-text-secondary mb-5 leading-relaxed">We will review your current online presence and show you where the biggest lead opportunities are.</p>
-                <Link href="/contact" className="btn-primary text-sm w-full text-center block">Book Free Audit</Link>
+                <Link href="/contact" className="btn-primary text-sm w-full text-center block">Book a Free Consultation</Link>
               </div>
 
               {/* Stats */}

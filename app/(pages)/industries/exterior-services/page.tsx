@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import IndustryFullPageTemplate, { type IndustryFullConfig } from "@/components/templates/IndustryFullPageTemplate";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
-  title: "Local Lead Generation for Exterior & Siding Contractors | Pure Marketing",
+  title: "Lead Generation for Siding Contractors",
   description:
-    "Local lead generation for Canadian siding and exterior renovation contractors: Google Ads, Local Service Ads, Google Maps visibility, and lead capture built to fill your project calendar.",
+    "Lead generation for siding and exterior contractors: Google Ads, Meta Ads, Google Maps visibility and landing pages that bring in project inquiries.",
   keywords: [
     "exterior contractor marketing Canada",
     "siding company lead generation Ontario",
@@ -17,10 +17,11 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${BASE}/industries/exterior-services` },
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/industries/exterior-services`,
     title: "Local Lead Generation for Exterior & Siding Contractors | Pure Marketing",
     description:
-      "We help Canadian siding and exterior contractors generate more project inquiries through Google visibility, paid advertising, and lead capture. Book a free local growth assessment.",
+      "We help Canadian siding and exterior contractors generate more project inquiries through Google visibility, paid advertising, and lead capture. Book a free consultation.",
   },
 };
 
@@ -167,7 +168,7 @@ const FAQ_SCHEMA = {
     {
       "@type": "Question",
       name: "How much does marketing for exterior contractors cost?",
-      acceptedAnswer: { "@type": "Answer", text: "Ad spend and scope depend on your service area and competition level. We'll walk you through recommendations on a free local growth assessment rather than publishing blanket pricing." },
+      acceptedAnswer: { "@type": "Answer", text: "Ad spend and scope depend on your service area and competition level. We'll walk you through recommendations on a free consultation rather than publishing blanket pricing." },
     },
   ],
 };

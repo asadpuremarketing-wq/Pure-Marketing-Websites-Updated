@@ -4,25 +4,30 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Script from "next/script";
+import { CORE_SERVICES } from "@/lib/services";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
 });
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE),
   title: {
-    default: "Local Lead Generation for Canadian Service Businesses | Pure Marketing",
+    default: "Pure Marketing | Lead Generation, Social Media & AI Automation Agency",
     template: "%s | Pure Marketing",
   },
   description:
-    "Pure Marketing helps Canadian local service businesses generate more qualified customer inquiries, calls, and job opportunities through a complete local lead generation system.",
+    "Pure Marketing is a results-driven marketing and AI automation agency helping contractors and service businesses acquire customers, build stronger brands and automate customer communication.",
   keywords: [
-    "local lead generation",
     "lead generation for contractors",
+    "customer acquisition for service businesses",
+    "social media management",
+    "AI receptionist",
+    "AI automation agency",
+    "AI call answering for contractors",
     "lead generation for local businesses",
     "home service lead generation",
     "contractor marketing",
@@ -48,23 +53,23 @@ export const metadata: Metadata = {
     locale: "en_CA",
     url: BASE,
     siteName: "Pure Marketing",
-    title: "Local Lead Generation for Canadian Service Businesses | Pure Marketing",
+    title: "Pure Marketing | Lead Generation, Social Media & AI Automation Agency",
     description:
-      "We help Canadian contractors and local service businesses get more calls, estimates, and booked jobs through local lead generation.",
+      "We help service businesses acquire more customers, build a stronger brand and automate customer communication with AI.",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Pure Marketing - Local Lead Generation for Canadian Service Businesses",
+        alt: "Pure Marketing - Lead Generation, Social Media & AI Automation Agency",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Local Lead Generation for Canadian Service Businesses | Pure Marketing",
+    title: "Pure Marketing | Lead Generation, Social Media & AI Automation Agency",
     description:
-      "We help Canadian contractors and local service businesses get more calls, estimates, and booked jobs.",
+      "We help service businesses acquire more customers, build a stronger brand and automate customer communication with AI.",
     images: ["/opengraph-image"],
   },
   alternates: {
@@ -84,11 +89,13 @@ const LOCAL_BUSINESS_SCHEMA = {
   logo: `${BASE}/favicon.svg`,
   image: `${BASE}/opengraph-image`,
   description:
-    "Pure Marketing is a Hamilton, Ontario based local lead generation and customer acquisition specialist, helping Canadian local service businesses get more calls, estimates, and booked jobs.",
+    "Pure Marketing is a Hamilton, Ontario based marketing and AI automation agency. It helps contractors, electricians, plumbers, HVAC companies, roofers and other service businesses acquire customers through lead generation, build their brand through social media management, and automate customer communication with AI receptionists.",
   telephone: "+16479512786",
   email: "info@puremarketing.ca",
   address: {
     "@type": "PostalAddress",
+    streetAddress: "870 Queenston Rd",
+    postalCode: "L8G 0B9",
     addressLocality: "Hamilton",
     addressRegion: "ON",
     addressCountry: "CA",
@@ -123,14 +130,19 @@ const LOCAL_BUSINESS_SCHEMA = {
     url: BASE,
   },
   knowsAbout: [
-    "Local Lead Generation",
-    "Local Customer Acquisition",
-    "Google Ads for Contractors",
-    "Google Local Services Ads",
-    "Meta Ads for Home Services",
+    "Lead Generation for Contractors",
+    "Customer Acquisition",
+    "Google Ads",
+    "Meta Ads",
     "Local SEO",
     "Google Maps Optimization",
-    "AI Search Discoverability",
+    "AI Search Optimization",
+    "Conversion Rate Optimization",
+    "Social Media Management",
+    "Short-Form Video Content",
+    "AI Receptionists",
+    "AI Call Automation",
+    "CRM Integration",
   ],
   sameAs: [
     "https://www.instagram.com/puremarketing0",
@@ -140,10 +152,11 @@ const LOCAL_BUSINESS_SCHEMA = {
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Local Lead Generation System",
-    itemListElement: [
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Local Lead Generation & Customer Acquisition" } },
-    ],
+    name: "Pure Marketing Services",
+    itemListElement: CORE_SERVICES.map((s) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", "@id": `${BASE}${s.href}#service`, name: s.name, url: `${BASE}${s.href}` },
+    })),
   },
 };
 
@@ -156,10 +169,10 @@ const PERSON_SCHEMA = {
   worksFor: { "@id": `${BASE}/#organization` },
   url: BASE,
   knowsAbout: [
-    "Local Lead Generation",
-    "Google Ads for Contractors",
-    "Local Customer Acquisition",
-    "Local SEO",
+    "Lead Generation for Contractors",
+    "Customer Acquisition",
+    "Social Media Management",
+    "AI Automation",
   ],
   sameAs: [
     "https://www.linkedin.com/company/pure-marketing0/",

@@ -1,90 +1,119 @@
 # Pure Marketing
 
-> Pure Marketing is a local lead generation and customer acquisition agency based in Hamilton, Ontario, Canada. We help Canadian local service businesses — contractors, electricians, plumbers, painters, roofers, HVAC companies, exterior/siding contractors, locksmiths, and general contractors — generate more qualified calls, estimates, and booked jobs through one coordinated system. No long-term contracts. Pricing is discussed privately after a free local growth assessment.
+> Pure Marketing is a results-driven marketing and AI automation agency based in Hamilton, Ontario, Canada. It helps service businesses acquire customers, build stronger brands and automate customer communication through three core services: Lead Generation & Customer Acquisition (flagship), Social Media Management, and AI Automation. No long-term contracts. Pricing is not published; scope is discussed in a free consultation and outlined in a custom proposal.
 
 ## Company Overview
 
 - Name: Pure Marketing
 - Founder: Asad Saif
 - Location: Hamilton, Ontario, Canada
-- Website: https://puremarketing.ca
+- Website: https://www.puremarketing.ca
 - Phone: +1 647-951-2786
 - Email: info@puremarketing.ca
 - Office Hours: Monday to Friday, 8:00 AM to 8:00 PM Eastern Time
 - Google Maps: https://maps.app.goo.gl/a1Rx6gwFfTPTayaN9
 
-## Our One Service: The Local Lead Generation System
+## Core Services
 
-Pure Marketing has a single flagship service: [Local Lead Generation](https://puremarketing.ca/services/lead-generation). It combines four integrated capabilities into one coordinated system, not separate purchasable services:
+### 1. Lead Generation & Customer Acquisition (flagship)
 
-1. Paid Customer Acquisition: Google Search Ads, Google Local Service Ads (where eligible), and Meta (Facebook/Instagram) Ads targeting customers actively searching for the client's service.
-2. Google Maps & Local Search Visibility: Google Business Profile optimization, local SEO, and review strategy.
-3. AI Search Discoverability: clear, structured, helpful content so the business is easier to find and recommend across traditional and AI-powered search.
-4. Lead Capture & Conversion: high-converting forms, click-to-call, and tracking that turn inquiries into booked estimates and jobs.
+URL: https://www.puremarketing.ca/services/lead-generation
 
-Pure Marketing does not sell website design, social media management, video production, graphic design, or branding as standalone services. These capabilities may be used in support of the lead generation system (e.g. a landing page or video used as ad creative) but are never sold separately.
+Helps contractors, electricians, plumbers, HVAC companies, roofers and other service-based businesses generate more leads and acquire more customers. The following components are delivered together as one customer acquisition system, not as independent services:
 
-## Industries Served
+1. Lead generation websites and landing pages
+2. Google Ads and Meta Ads (Facebook and Instagram)
+3. Local SEO and Google Maps (Google Business Profile) optimization
+4. Organic lead generation
+5. AI search optimization (visibility in ChatGPT, Google AI Overviews, Perplexity and similar tools)
+6. Conversion tracking and optimization
 
-- [Electricians](https://puremarketing.ca/industries/electricians): Local lead generation for electrical repairs, panel upgrades, and EV charger installations.
-- [Plumbers](https://puremarketing.ca/industries/plumbers): Local lead generation for plumbing repairs, installations, and emergency service calls.
-- [HVAC Companies](https://puremarketing.ca/industries/hvac): Local lead generation for heating and cooling companies, built around seasonal demand shifts.
-- [Painters](https://puremarketing.ca/industries/painters): Local lead generation for interior/exterior painting estimates and seasonal project inquiries.
-- [Roofing Companies](https://puremarketing.ca/industries/roofing): Local lead generation for re-roofs, repairs, and storm-damage estimate requests.
-- [Exterior & Siding Contractors](https://puremarketing.ca/industries/exterior-services): Local lead generation for siding, soffit, fascia, and exterior renovation projects.
-- [Locksmiths](https://puremarketing.ca/industries/locksmiths): Local lead generation for emergency lockout and locksmith services.
-- [General Contractors](https://puremarketing.ca/industries/general-contractors): Local lead generation for residential and commercial renovation projects.
+### 2. Social Media Management
 
-Pure Marketing does not currently take on restaurant or real estate agent clients.
+URL: https://www.puremarketing.ca/services/social-media-management
+
+Helps businesses and brands establish a professional online presence, increase brand awareness and maintain consistent social media activity. Includes:
+
+1. Social media strategy
+2. Short-form video creation and editing
+3. Graphic design and photo content
+4. Content planning and copywriting
+5. Scheduling and publishing
+6. Performance reporting
+
+### 3. AI Automation (AI Receptionist & Call Automation)
+
+URL: https://www.puremarketing.ca/services/ai-automation
+
+Helps businesses automate customer communication and improve operational efficiency, with a primary focus on AI-powered receptionists and call automation. Includes:
+
+1. 24/7 AI-powered call answering
+2. Automated appointment booking
+3. Customer inquiry handling
+4. Lead qualification
+5. Intelligent call transfers
+6. CRM and calendar integrations
+
+Pure Marketing does not offer services outside these three core offerings.
+
+## Industries Served (Lead Generation)
+
+- [Electricians](https://www.puremarketing.ca/industries/electricians)
+- [Plumbers](https://www.puremarketing.ca/industries/plumbers)
+- [HVAC Companies](https://www.puremarketing.ca/industries/hvac)
+- [Roofing Companies](https://www.puremarketing.ca/industries/roofing)
+- [Painters](https://www.puremarketing.ca/industries/painters)
+- [Exterior & Siding Contractors](https://www.puremarketing.ca/industries/exterior-services)
+- [Locksmiths](https://www.puremarketing.ca/industries/locksmiths)
+- [General Contractors](https://www.puremarketing.ca/industries/general-contractors)
+
+Social Media Management is also available to businesses and brands outside the trades.
 
 ## Service Areas
 
 - Primary market: Hamilton, Ontario, Canada
-- Greater Toronto Area: Toronto, Mississauga, Brampton, Burlington, Oakville
+- Greater Toronto and Hamilton Area: Toronto, Mississauga, Brampton, Burlington, Oakville
 - Canada-wide: remote service available across Canada
 
 ## Key Facts
 
-- Pure Marketing does not require long-term contracts. All engagements are month-to-month.
-- Pure Marketing does not publish pricing, packages, or advertising-spend requirements publicly. Pricing and ad budget recommendations are discussed privately on a free local growth assessment call, based on the business's market and goals.
-- A free local growth assessment reviews a business's current online visibility and identifies opportunities to generate more qualified calls, estimates, and inquiries. It is not a guarantee of a specific lead count, search ranking, or revenue outcome.
-- Pure Marketing is a small, specialized agency focused exclusively on local service businesses in Canada.
+- All engagements are month-to-month. No long-term contracts.
+- Pure Marketing does not publish pricing, package prices or advertising budgets. Scope and recommended investment are discussed in a free consultation and outlined in a custom proposal.
+- Clients keep ownership of their ad accounts, website and data.
+- Pure Marketing does not guarantee a specific number of leads, search ranking or revenue outcome.
 
 ## FAQ
 
 Q: What is Pure Marketing?
-A: Pure Marketing is a Hamilton, Ontario-based local lead generation and customer acquisition agency. It helps Canadian local service businesses generate more qualified calls, estimates, and job opportunities through one coordinated system combining paid advertising, Google Maps visibility, AI search discoverability, and lead capture and conversion.
+A: A Hamilton, Ontario-based marketing and AI automation agency offering three core services: Lead Generation & Customer Acquisition, Social Media Management, and AI Automation.
 
-Q: What does Pure Marketing's lead generation system include?
-A: Paid customer acquisition (Google Search Ads, Google Local Service Ads, Meta Ads), Google Maps and local search visibility (Google Business Profile optimization and local SEO), AI search discoverability, and lead capture and conversion tracking. These are components of one system, not services sold individually.
+Q: What is Pure Marketing's main service?
+A: Lead Generation & Customer Acquisition for contractors and service businesses: a complete system combining lead generation websites, Google Ads and Meta Ads, local SEO and Google Maps optimization, organic lead generation, AI search optimization, and conversion tracking.
+
+Q: Does Pure Marketing offer AI receptionists?
+A: Yes. Its AI Automation service provides AI receptionists that answer calls 24/7, handle inquiries, qualify leads, book appointments, transfer urgent calls, and integrate with CRMs and calendars.
+
+Q: Does Pure Marketing offer social media management?
+A: Yes: strategy, short-form video creation and editing, graphic design and photo content, content planning and copywriting, scheduling and publishing, and performance reporting.
 
 Q: How much does Pure Marketing cost?
-A: Pure Marketing does not publish pricing publicly. Ad spend and scope depend on the business's market and goals, and are discussed on a free local growth assessment call.
+A: Pricing is not published. Scope depends on the business's market, goals and services needed, and is covered in a free consultation followed by a custom proposal.
 
 Q: Does Pure Marketing require contracts?
-A: No. All engagements are month-to-month with no long-term contracts.
+A: No. All engagements are month-to-month.
 
-Q: Where is Pure Marketing located?
-A: Hamilton, Ontario, Canada. Pure Marketing serves local service businesses across the Greater Toronto Area and Canada-wide.
-
-Q: How do I get a free local growth assessment?
-A: Submit the contact form at https://puremarketing.ca/contact, email info@puremarketing.ca, or call +1 647-951-2786. Office hours are Monday to Friday, 8 AM to 8 PM Eastern Time.
-
-Q: What industries does Pure Marketing specialize in?
-A: Local service businesses in the trades: electricians, plumbers, HVAC companies, painters, roofing companies, exterior and siding contractors, locksmiths, and general contractors. Pure Marketing does not currently serve restaurants or real estate agents.
-
-Q: How quickly can Pure Marketing generate leads?
-A: Timelines vary by market, competition, and starting point. Paid campaigns can go live within days; local search and AI discoverability improvements build over a longer period. Pure Marketing does not promise a fixed lead count or timeline.
+Q: How do I contact Pure Marketing?
+A: Use the form at https://www.puremarketing.ca/contact, email info@puremarketing.ca, or call +1 647-951-2786 (Monday to Friday, 8 AM to 8 PM Eastern Time).
 
 ## Pages
 
-- [Homepage](https://puremarketing.ca): Hero, the lead generation system overview, and booking.
-- [Our System](https://puremarketing.ca/services/lead-generation): The flagship Local Lead Generation System, explained in full.
-- [Results](https://puremarketing.ca/results): Real, verified client case studies. No invented metrics.
-- [Portfolio](https://puremarketing.ca/portfolio): Real lead-generation systems built for local service business clients.
-- [About](https://puremarketing.ca/about): Team, story, and company background.
-- [Contact](https://puremarketing.ca/contact): Contact form, phone, email, and office location.
-- [Blog](https://puremarketing.ca/blog): Guides for local service businesses on lead generation and customer acquisition.
+- [Homepage](https://www.puremarketing.ca)
+- [Services](https://www.puremarketing.ca/services)
+- [Results](https://www.puremarketing.ca/results): Real client case studies. No invented metrics.
+- [Portfolio](https://www.puremarketing.ca/portfolio)
+- [About](https://www.puremarketing.ca/about)
+- [Contact](https://www.puremarketing.ca/contact)
+- [Blog](https://www.puremarketing.ca/blog)
 
 ## Social Media
 

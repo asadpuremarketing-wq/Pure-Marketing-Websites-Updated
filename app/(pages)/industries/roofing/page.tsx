@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import IndustryFullPageTemplate, { type IndustryFullConfig } from "@/components/templates/IndustryFullPageTemplate";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
-  title: "Local Lead Generation for Roofing Companies | Pure Marketing",
+  title: "Lead Generation for Roofing Companies",
   description:
     "Local lead generation for Canadian roofing companies: Google Ads, Local Service Ads, Google Maps visibility, and lead capture built to fill your estimate calendar.",
   keywords: [
@@ -17,10 +17,11 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${BASE}/industries/roofing` },
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/industries/roofing`,
     title: "Local Lead Generation for Roofing Companies | Pure Marketing",
     description:
-      "We help Canadian roofing companies generate more estimate requests through Google visibility, paid advertising, and lead capture. Book a free local growth assessment.",
+      "We help Canadian roofing companies generate more estimate requests through Google visibility, paid advertising, and lead capture. Book a free consultation.",
   },
 };
 
@@ -167,7 +168,7 @@ const FAQ_SCHEMA = {
     {
       "@type": "Question",
       name: "How much does roofing marketing cost?",
-      acceptedAnswer: { "@type": "Answer", text: "Ad spend and scope depend on your service area and competition level. We'll walk you through recommendations on a free local growth assessment rather than publishing blanket pricing." },
+      acceptedAnswer: { "@type": "Answer", text: "Ad spend and scope depend on your service area and competition level. We'll walk you through recommendations on a free consultation rather than publishing blanket pricing." },
     },
   ],
 };

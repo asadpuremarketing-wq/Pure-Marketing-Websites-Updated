@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
-  title: "Portfolio & Case Studies | Pure Marketing Hamilton",
+  title: "Portfolio: Websites, Social Media & Video",
   description:
-    "See the lead generation systems Pure Marketing has built for clients. Google Ads, lead-capture websites, and local SEO case studies for electricians, plumbers, contractors, and local businesses across Canada.",
+    "Lead generation websites, social media content and short-form video Pure Marketing has created for real businesses in Hamilton, the GTA and across Canada.",
   keywords: [
     "marketing agency portfolio Hamilton",
     "lead generation portfolio Ontario",
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${BASE}/portfolio` },
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/portfolio`,
     title: "Portfolio & Case Studies | Pure Marketing Hamilton",
     description:

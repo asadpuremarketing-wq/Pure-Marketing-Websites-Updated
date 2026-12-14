@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Pure Marketing: Digital Marketing Agency Hamilton, Ontario";
+export const alt = "Pure Marketing: Lead Generation, Social Media & AI Automation Agency";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -102,7 +102,7 @@ export default function Image() {
             display: "flex",
           }}
         >
-          Local Lead Generation for Canadian Service Businesses
+          Lead Generation · Social Media · AI Automation
         </div>
 
         {/* Bottom strip */}

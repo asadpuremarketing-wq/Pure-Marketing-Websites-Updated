@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 import { ALL_POSTS } from "@/lib/blog-posts";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -11,7 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/about`,               priority: 0.8,  changeFrequency: "monthly" as const },
     { url: `${BASE}/results`,             priority: 0.85, changeFrequency: "monthly" as const },
     { url: `${BASE}/portfolio`,           priority: 0.8,  changeFrequency: "weekly"  as const },
-    { url: `${BASE}/services`,            priority: 0.85, changeFrequency: "monthly" as const },
+    { url: `${BASE}/services`,            priority: 0.9,  changeFrequency: "monthly" as const },
+    { url: `${BASE}/industries`,          priority: 0.8,  changeFrequency: "monthly" as const },
+    { url: `${BASE}/locations`,           priority: 0.7,  changeFrequency: "monthly" as const },
     { url: `${BASE}/contact`,             priority: 0.9,  changeFrequency: "monthly" as const },
     { url: `${BASE}/blog`,                priority: 0.7,  changeFrequency: "weekly"  as const },
     { url: `${BASE}/privacy-policy`,      priority: 0.3,  changeFrequency: "yearly"  as const },
@@ -20,9 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const servicePages = [
     "lead-generation",
+    "social-media-management",
+    "ai-automation",
   ].map((slug) => ({
     url: `${BASE}/services/${slug}`,
-    priority: 0.85,
+    priority: slug === "lead-generation" ? 0.95 : 0.9,
     changeFrequency: "monthly" as const,
     lastModified: now,
   }));

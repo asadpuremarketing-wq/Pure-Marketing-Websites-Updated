@@ -155,7 +155,7 @@ export default function IntroVideo() {
                   <Calendar className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <p className="text-white text-[15px] font-bold leading-tight">Get a Free Local Growth Assessment</p>
+                  <p className="text-white text-[15px] font-bold leading-tight">Book a Free Consultation</p>
                   <p className="text-white/30 text-[11px]">30 min · Google Meet · Mon–Fri, 8am–8pm EST</p>
                 </div>
               </div>

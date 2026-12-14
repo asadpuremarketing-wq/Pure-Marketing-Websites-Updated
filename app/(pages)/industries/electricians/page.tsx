@@ -1,12 +1,12 @@
 ﻿import type { Metadata } from "next";
 import IndustryFullPageTemplate, { type IndustryFullConfig } from "@/components/templates/IndustryFullPageTemplate";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
-  title: "Local Lead Generation for Electricians | Pure Marketing",
+  title: "Lead Generation for Electricians",
   description:
-    "We help electricians across Canada get more emergency calls, panel upgrades, and residential jobs with Google Ads, Local Service Ads, Google Maps visibility, and lead capture built into one system.",
+    "Lead generation for electricians: Google Ads, Local Services Ads, Google Maps visibility and lead capture that turn local searches into booked jobs.",
   keywords: [
     "electrician marketing Canada",
     "Google Ads for electricians",
@@ -17,10 +17,11 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${BASE}/industries/electricians` },
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/industries/electricians`,
     title: "Local Lead Generation for Electricians | Pure Marketing",
     description:
-      "Pure Marketing helps Canadian electricians generate more qualified calls with Google Ads, Local Service Ads, and conversion-focused websites. Book a free local growth assessment.",
+      "Pure Marketing helps Canadian electricians generate more qualified calls with Google Ads, Local Service Ads, and conversion-focused websites. Book a free consultation.",
   },
 };
 

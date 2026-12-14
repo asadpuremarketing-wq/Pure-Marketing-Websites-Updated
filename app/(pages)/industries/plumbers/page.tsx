@@ -1,12 +1,12 @@
 ﻿import type { Metadata } from "next";
 import IndustryFullPageTemplate, { type IndustryFullConfig } from "@/components/templates/IndustryFullPageTemplate";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
-  title: "Local Lead Generation for Plumbers | Pure Marketing",
+  title: "Lead Generation for Plumbers",
   description:
-    "We help plumbers across Canada get more emergency calls, drain cleanings, and water heater install inquiries with Google Ads, Local Service Ads, Google Maps visibility, and lead capture.",
+    "Lead generation for plumbers: Google Ads, Local Services Ads, Google Maps visibility and 24/7 call capture for emergency and repair jobs.",
   keywords: [
     "plumber marketing Canada",
     "Google Ads for plumbers",
@@ -17,10 +17,11 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${BASE}/industries/plumbers` },
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/industries/plumbers`,
     title: "Local Lead Generation for Plumbers | Pure Marketing",
     description:
-      "Pure Marketing helps Canadian plumbers generate more qualified calls with Google Ads, Local Service Ads, and conversion-focused websites. Book a free local growth assessment.",
+      "Pure Marketing helps Canadian plumbers generate more qualified calls with Google Ads, Local Service Ads, and conversion-focused websites. Book a free consultation.",
   },
 };
 
@@ -143,7 +144,7 @@ const FAQ_SCHEMA = {
     {
       "@type": "Question",
       name: "How much does plumbing marketing cost?",
-      acceptedAnswer: { "@type": "Answer", text: "Ad spend and scope depend on your market and competition level. We'll walk you through recommendations on a free local growth assessment rather than publishing blanket pricing." },
+      acceptedAnswer: { "@type": "Answer", text: "Ad spend and scope depend on your market and competition level. We'll walk you through recommendations on a free consultation rather than publishing blanket pricing." },
     },
     {
       "@type": "Question",

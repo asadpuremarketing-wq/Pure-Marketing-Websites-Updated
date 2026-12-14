@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Pure Marketing",
+  title: "Privacy Policy",
   description: "Pure Marketing's Privacy Policy: how we collect, use, and protect your personal information.",
+  alternates: { canonical: "https://www.puremarketing.ca/privacy-policy" },
   robots: { index: true, follow: true },
 };
 

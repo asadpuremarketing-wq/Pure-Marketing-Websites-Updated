@@ -1,12 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Target, MapPin, PhoneCall } from "lucide-react";
+import { Layers, MapPin, ShieldCheck } from "lucide-react";
 
 const STATS = [
-  { value: "1", label: "Focused System",      icon: Target,    detail: "Built specifically for local service businesses" },
-  { value: "CA", label: "Canada-Wide",         icon: MapPin,    detail: "Serving contractors across Canada" },
-  { value: "0", label: "Long-Term Contracts",  icon: PhoneCall, detail: "Month-to-month, no lock-in" },
+  { value: "3", label: "Core Services",       icon: Layers,      detail: "Lead generation, social media & AI automation" },
+  { value: "CA", label: "Canada-Wide",         icon: MapPin,      detail: "Based in Hamilton, serving businesses across Canada" },
+  { value: "0", label: "Long-Term Contracts",  icon: ShieldCheck, detail: "Month-to-month, no lock-in" },
 ];
 
 export default function StatsSection() {
@@ -35,7 +35,7 @@ export default function StatsSection() {
         >
           <p className="text-[#F06428] text-xs font-bold uppercase tracking-widest mb-3">How We Work</p>
           <h2 className="text-white text-[28px] md:text-[38px] font-black tracking-tight">
-            Built for Local Service Businesses
+            Built for Service Businesses That Want to Grow
           </h2>
         </motion.div>
 

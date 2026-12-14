@@ -1,39 +1,42 @@
 # Pure Marketing
 
-> Pure Marketing is a local lead generation and customer acquisition agency based in Hamilton, Ontario, Canada. We help Canadian local service businesses (contractors, electricians, plumbers, painters, roofers, HVAC companies, exterior/siding contractors, locksmiths) generate more qualified calls, estimates, and booked jobs through one coordinated system: paid advertising, Google Maps and local search visibility, AI search discoverability, and lead capture and conversion. No long-term contracts. Pricing is discussed privately after a free local growth assessment.
+> Pure Marketing is a results-driven marketing and AI automation agency based in Hamilton, Ontario, Canada. It offers three core services: Lead Generation & Customer Acquisition (the flagship service, for contractors, electricians, plumbers, HVAC companies, roofers and other service businesses), Social Media Management, and AI Automation (AI receptionists and call automation). No long-term contracts. Pricing is not published; scope is discussed in a free consultation and outlined in a custom proposal.
 
-## Our System
+## Services
 
-- [Local Lead Generation System](https://puremarketing.ca/services/lead-generation): Our one flagship service. Combines Google Ads, Google Local Service Ads, Meta Ads, Google Business Profile and Maps optimization, local SEO, AI search discoverability, and lead capture/conversion tracking into a single customer acquisition system. Not sold as separate services or packages.
+- [Lead Generation & Customer Acquisition](https://www.puremarketing.ca/services/lead-generation): Flagship service. A complete customer acquisition system for local service businesses combining lead generation websites and landing pages, Google Ads and Meta Ads, local SEO and Google Maps optimization, organic lead generation, AI search optimization, and conversion tracking and optimization. Components are managed together as one system, not sold separately.
+- [Social Media Management](https://www.puremarketing.ca/services/social-media-management): Social media strategy, short-form video creation and editing, graphic design and photo content, content planning and copywriting, scheduling and publishing, and performance reporting, for businesses and brands.
+- [AI Automation & AI Receptionist](https://www.puremarketing.ca/services/ai-automation): AI-powered receptionists that answer calls 24/7, book appointments, handle customer inquiries, qualify leads, transfer urgent calls, and integrate with CRMs and calendars.
+- [All Services](https://www.puremarketing.ca/services): Overview of all three services.
 
-## Industries We Serve
+## Industries (Lead Generation)
 
-- [Electricians](https://puremarketing.ca/industries/electricians): Local lead generation for electrical repairs, panel upgrades, and EV charger installs.
-- [Plumbers](https://puremarketing.ca/industries/plumbers): Local lead generation for plumbing repairs, installations, and emergency calls.
-- [HVAC Companies](https://puremarketing.ca/industries/hvac): Local lead generation for heating and cooling companies, built around seasonal demand.
-- [Painters](https://puremarketing.ca/industries/painters): Local lead generation for interior/exterior painting estimates and project inquiries.
-- [Roofing Companies](https://puremarketing.ca/industries/roofing): Local lead generation for re-roofs, repairs, and storm damage estimates.
-- [Exterior & Siding Contractors](https://puremarketing.ca/industries/exterior-services): Local lead generation for siding, soffit, fascia, and exterior renovation projects.
-- [Locksmiths](https://puremarketing.ca/industries/locksmiths): Local lead generation for emergency lockout and locksmith services.
-- [General Contractors](https://puremarketing.ca/industries/general-contractors): Local lead generation for residential and commercial renovation projects.
+- [Electricians](https://www.puremarketing.ca/industries/electricians): Lead generation for electrical repairs, panel upgrades, and EV charger installs.
+- [Plumbers](https://www.puremarketing.ca/industries/plumbers): Lead generation for plumbing repairs, installations, and emergency calls.
+- [HVAC Companies](https://www.puremarketing.ca/industries/hvac): Lead generation for heating and cooling companies, built around seasonal demand.
+- [Roofing Companies](https://www.puremarketing.ca/industries/roofing): Lead generation for re-roofs, repairs, and storm damage estimates.
+- [Painters](https://www.puremarketing.ca/industries/painters): Lead generation for interior/exterior painting estimates.
+- [Exterior & Siding Contractors](https://www.puremarketing.ca/industries/exterior-services): Lead generation for siding, soffit, fascia, and exterior renovation projects.
+- [Locksmiths](https://www.puremarketing.ca/industries/locksmiths): Lead generation for emergency lockout and locksmith services.
+- [General Contractors](https://www.puremarketing.ca/industries/general-contractors): Lead generation for residential and commercial renovation projects.
 
 ## Locations
 
-- [Hamilton](https://puremarketing.ca/locations/hamilton): Home office. Serves Hamilton and surrounding areas.
-- [Toronto](https://puremarketing.ca/locations/toronto): Serves Toronto and surrounding areas.
-- [Mississauga](https://puremarketing.ca/locations/mississauga): Serves Mississauga and Peel Region.
-- [Brampton](https://puremarketing.ca/locations/brampton): Serves Brampton and surrounding areas.
-- [Burlington](https://puremarketing.ca/locations/burlington): Serves Burlington and Halton Region.
-- [Oakville](https://puremarketing.ca/locations/oakville): Serves Oakville and surrounding areas.
+- [Hamilton](https://www.puremarketing.ca/locations/hamilton): Home office.
+- [Toronto](https://www.puremarketing.ca/locations/toronto)
+- [Mississauga](https://www.puremarketing.ca/locations/mississauga)
+- [Brampton](https://www.puremarketing.ca/locations/brampton)
+- [Burlington](https://www.puremarketing.ca/locations/burlington)
+- [Oakville](https://www.puremarketing.ca/locations/oakville)
 
 ## Company Info
 
-- [About](https://puremarketing.ca/about): About Pure Marketing, our team, and our story.
-- [Contact](https://puremarketing.ca/contact): Get a free local growth assessment. Email info@puremarketing.ca or call +1 647-951-2786.
-- [Portfolio](https://puremarketing.ca/portfolio): Real lead-generation systems built for local service business clients.
-- [Results](https://puremarketing.ca/results): Real, verified client case studies. No invented metrics.
-- [Blog](https://puremarketing.ca/blog): Guides for local service businesses on lead generation and customer acquisition.
+- [About](https://www.puremarketing.ca/about): Team, story, and company background.
+- [Contact](https://www.puremarketing.ca/contact): Book a free consultation or request a custom proposal. Email info@puremarketing.ca or call +1 647-951-2786.
+- [Results](https://www.puremarketing.ca/results): Real client case studies. No invented metrics.
+- [Portfolio](https://www.puremarketing.ca/portfolio): Websites, social media and video work for real clients.
+- [Blog](https://www.puremarketing.ca/blog): Guides for service businesses on lead generation and customer acquisition.
 
 ## Optional
 
-- [llms-full.txt](https://puremarketing.ca/llms-full.txt): Extended version with full company details and FAQ.
+- [llms-full.txt](https://www.puremarketing.ca/llms-full.txt): Extended version with full company details and FAQ.

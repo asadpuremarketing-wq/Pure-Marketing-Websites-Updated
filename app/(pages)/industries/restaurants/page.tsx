@@ -2,7 +2,7 @@
 import IndustryFullPageTemplate, { type IndustryFullConfig } from "@/components/templates/IndustryFullPageTemplate";
 import VideoPortfolio from "@/components/sections/VideoPortfolio";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
   title: "Marketing for Restaurants | Social Media & Google Ads - Pure Marketing",
@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${BASE}/industries/restaurants` },
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/industries/restaurants`,
     title: "Marketing for Restaurants | 89% More Reservations - Pure Marketing",
     description:

@@ -1,12 +1,12 @@
 ﻿import type { Metadata } from "next";
 import CityPageTemplate, { type CityConfig } from "@/components/templates/CityPageTemplate";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
-  title: "Digital Marketing Agency Brampton | Google Ads & Lead Gen - Pure Marketing",
+  title: "Marketing Agency Brampton: Lead Gen & AI",
   description:
-    "Pure Marketing helps Brampton local service businesses get more calls and booked jobs through paid advertising, Google Maps visibility, and local lead generation. Month-to-month. No contracts. Book a free strategy call.",
+    "Lead generation, social media and AI receptionists for Brampton contractors and service businesses. Month-to-month. Book a free consultation.",
   keywords: [
     "digital marketing agency Brampton",
     "Google Ads Brampton",
@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${BASE}/locations/brampton` },
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/locations/brampton`,
     title: "Digital Marketing Agency Brampton | Pure Marketing",
     description:
@@ -67,7 +68,7 @@ const FAQ_SCHEMA = {
     {
       "@type": "Question",
       name: "How much does digital marketing cost for Brampton businesses?",
-      acceptedAnswer: { "@type": "Answer", text: "Pricing and scope depend on your market and goals. We discuss recommended budget and scope on a free local growth assessment rather than publishing blanket pricing. All engagements are month-to-month with no long-term contracts." },
+      acceptedAnswer: { "@type": "Answer", text: "Pricing and scope depend on your market and goals. We discuss recommended budget and scope on a free consultation rather than publishing blanket pricing. All engagements are month-to-month with no long-term contracts." },
     },
     {
       "@type": "Question",
@@ -96,7 +97,7 @@ const config: CityConfig = {
     },
     {
       q: "How much does digital marketing cost for Brampton businesses?",
-      a: "Pricing and scope depend on your market and goals. We discuss recommended budget on a free local growth assessment rather than publishing blanket pricing. All engagements are month-to-month, no contracts.",
+      a: "Pricing and scope depend on your market and goals. We discuss recommended budget on a free consultation rather than publishing blanket pricing. All engagements are month-to-month, no contracts.",
     },
     {
       q: "Does Pure Marketing require contracts for Brampton clients?",

@@ -1,12 +1,12 @@
 ﻿import type { Metadata } from "next";
 import IndustryFullPageTemplate, { type IndustryFullConfig } from "@/components/templates/IndustryFullPageTemplate";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
-  title: "Local Lead Generation for HVAC Companies | Pure Marketing",
+  title: "Lead Generation for HVAC Companies",
   description:
-    "We help HVAC companies get more AC tune-up, furnace install, and emergency heating inquiries year-round with Google Ads, Local Service Ads, Google Maps visibility, and lead capture.",
+    "Lead generation for HVAC companies: Google Ads, Google Maps visibility and lead capture built around seasonal demand for steadier year-round work.",
   keywords: [
     "HVAC marketing Canada",
     "Google Ads for HVAC companies",
@@ -17,10 +17,11 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${BASE}/industries/hvac` },
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/industries/hvac`,
     title: "Local Lead Generation for HVAC Companies | Pure Marketing",
     description:
-      "Pure Marketing helps Canadian HVAC companies stay busy year-round with seasonal Google Ads and local lead generation. Book a free local growth assessment.",
+      "Pure Marketing helps Canadian HVAC companies stay busy year-round with seasonal Google Ads and local lead generation. Book a free consultation.",
   },
 };
 
@@ -152,7 +153,7 @@ const FAQ_SCHEMA = {
     {
       "@type": "Question",
       name: "How much does HVAC marketing cost?",
-      acceptedAnswer: { "@type": "Answer", text: "Scope and ad spend depend on your market and season. We'll walk you through recommendations on a free local growth assessment rather than publishing blanket pricing." },
+      acceptedAnswer: { "@type": "Answer", text: "Scope and ad spend depend on your market and season. We'll walk you through recommendations on a free consultation rather than publishing blanket pricing." },
     },
   ],
 };

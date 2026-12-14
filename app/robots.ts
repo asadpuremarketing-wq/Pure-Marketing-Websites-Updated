@@ -26,7 +26,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://puremarketing.ca/sitemap.xml",
-    host: "https://puremarketing.ca",
+    sitemap: "https://www.puremarketing.ca/sitemap.xml",
+    host: "https://www.puremarketing.ca",
   };
 }

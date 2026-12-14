@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
-  title: "Marketing Blog | Tips for Local Businesses - Pure Marketing",
+  title: "Blog: Marketing Tips for Service Businesses",
   description:
-    "Local lead generation tips, Google Ads strategies, and customer acquisition tactics for local service businesses. Written by the Pure Marketing team in Hamilton, Ontario.",
+    "Practical guides for contractors and service businesses on lead generation, Google Ads, local SEO, social media and AI call automation.",
   keywords: [
     "local business marketing tips",
     "Google Ads tips for trades",
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${BASE}/blog` },
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/blog`,
     title: "Marketing Blog | Local Business Tips - Pure Marketing",
     description:

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
+import { CORE_SERVICES, INDUSTRY_LINKS } from "@/lib/services";
 
 const SOCIAL_LINKS = [
   {
@@ -47,39 +48,33 @@ const SOCIAL_LINKS = [
   },
 ];
 
+const SERVICE_LINKS = [
+  ...CORE_SERVICES.map((s) => ({ name: s.shortName, href: s.href })),
+  { name: "All Services", href: "/services" },
+];
+
 const QUICK_LINKS = [
   { name: "Home", href: "/" },
-  { name: "Our System", href: "/services/lead-generation" },
   { name: "Results", href: "/results" },
   { name: "Portfolio", href: "/portfolio" },
   { name: "About Us", href: "/about" },
+  { name: "Service Areas", href: "/locations" },
   { name: "Blog", href: "/blog" },
   { name: "Contact", href: "/contact" },
-];
-
-const INDUSTRY_LINKS = [
-  { name: "Electricians", href: "/industries/electricians" },
-  { name: "Plumbers", href: "/industries/plumbers" },
-  { name: "HVAC", href: "/industries/hvac" },
-  { name: "Painters", href: "/industries/painters" },
-  { name: "Roofing", href: "/industries/roofing" },
-  { name: "Exterior & Siding", href: "/industries/exterior-services" },
-  { name: "Locksmiths", href: "/industries/locksmiths" },
-  { name: "General Contractors", href: "/industries/general-contractors" },
 ];
 
 export default function Footer() {
   return (
     <footer className="bg-[#080808] text-white pt-20 pb-10">
       <div className="max-w-[1200px] mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
           {/* Column 1: Logo, Tagline & Social */}
           <div className="space-y-4">
             <Link href="/" className="text-2xl font-bold tracking-tight inline-block text-white">
               Pure Marketing
             </Link>
             <p className="text-white/50 text-sm max-w-xs leading-relaxed">
-              Local lead generation and customer acquisition for Canadian contractors and service businesses.
+              A results-driven marketing and AI automation agency helping service businesses acquire customers, build stronger brands and automate customer communication.
             </p>
             <div className="flex items-center gap-3 pt-2">
               {SOCIAL_LINKS.map((s) => (
@@ -97,9 +92,23 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Quick Links */}
+          {/* Column 2: Services */}
           <div>
-            <p className="text-sm font-semibold text-white uppercase tracking-widest mb-6">Quick Links</p>
+            <p className="text-sm font-semibold text-white uppercase tracking-widest mb-6">Services</p>
+            <ul className="space-y-3">
+              {SERVICE_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-white/50 hover:text-white transition-colors text-sm">
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Quick Links */}
+          <div>
+            <p className="text-sm font-semibold text-white uppercase tracking-widest mb-6">Company</p>
             <ul className="space-y-3">
               {QUICK_LINKS.map((link) => (
                 <li key={link.name}>
@@ -115,7 +124,7 @@ export default function Footer() {
           <div>
             <p className="text-sm font-semibold text-white uppercase tracking-widest mb-6">Industries</p>
             <ul className="space-y-3">
-              {INDUSTRY_LINKS.map((link) => (
+              {[...INDUSTRY_LINKS, { name: "All Industries", href: "/industries" }].map((link) => (
                 <li key={link.name}>
                   <Link href={link.href} className="text-white/50 hover:text-white transition-colors text-sm">
                     {link.name}
@@ -147,7 +156,7 @@ export default function Footer() {
               </li>
               <li className="pt-3">
                 <Link href="/contact" className="inline-flex items-center gap-2 bg-accent-primary text-white text-sm font-semibold rounded-lg px-5 py-2.5 hover:bg-[#D9531E] transition-colors">
-                  Get a Free Local Growth Assessment
+                  Book a Free Consultation
                 </Link>
               </li>
             </ul>

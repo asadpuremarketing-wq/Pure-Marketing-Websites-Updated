@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Pure Marketing",
+  title: "Terms of Service",
   description: "Pure Marketing's Terms of Service: the rules and guidelines for using our website and services.",
+  alternates: { canonical: "https://www.puremarketing.ca/terms-of-service" },
   robots: { index: true, follow: true },
 };
 

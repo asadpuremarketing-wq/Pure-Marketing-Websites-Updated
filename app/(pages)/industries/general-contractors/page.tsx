@@ -1,10 +1,10 @@
 ﻿import type { Metadata } from "next";
 import GeneralContractorsContent from "./GeneralContractorsContent";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
-  title: "Local Lead Generation for General Contractors | Pure Marketing",
+  title: "Lead Generation for General Contractors",
   description:
     "Local lead generation for Canadian general contractors: website, Google Ads, Google Maps visibility, Meta Ads, and lead capture built to fill your estimate calendar.",
   keywords: [
@@ -18,10 +18,11 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${BASE}/industries/general-contractors` },
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/industries/general-contractors`,
     title: "Local Lead Generation for General Contractors | Pure Marketing",
     description:
-      "We help Canadian general contractors generate more estimate requests through Google visibility, paid advertising, and lead capture. Book a free local growth assessment.",
+      "We help Canadian general contractors generate more estimate requests through Google visibility, paid advertising, and lead capture. Book a free consultation.",
   },
 };
 
@@ -69,7 +70,7 @@ const FAQ_SCHEMA = {
     {
       "@type": "Question",
       name: "How much does marketing for general contractors cost?",
-      acceptedAnswer: { "@type": "Answer", text: "Scope and ad spend depend on your market and goals. We'll walk you through recommendations on a free local growth assessment rather than publishing blanket pricing. No long-term contracts." },
+      acceptedAnswer: { "@type": "Answer", text: "Scope and ad spend depend on your market and goals. We'll walk you through recommendations on a free consultation rather than publishing blanket pricing. No long-term contracts." },
     },
   ],
 };

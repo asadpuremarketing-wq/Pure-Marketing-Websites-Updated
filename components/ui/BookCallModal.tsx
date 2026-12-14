@@ -434,8 +434,8 @@ export default function BookCallModal({ isOpen, onClose, defaultDate }: Props) {
                   <div className="bg-white/[0.03] border border-white/[0.07] rounded-xl p-4 mb-6 text-left space-y-2.5">
                     {[
                       "30-min video call via Google Meet",
-                      "A full audit of your current marketing",
-                      "Your top growth opportunities identified",
+                      "A review of your current marketing and call handling",
+                      "A customized proposal after the call",
                     ].map((item, i) => (
                       <div key={i} className="flex items-start gap-2.5">
                         <Check className="w-3.5 h-3.5 text-[#F06428] mt-0.5 flex-shrink-0" />

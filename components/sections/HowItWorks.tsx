@@ -8,26 +8,26 @@ const STEPS = [
   {
     num: "01",
     icon: Phone,
-    title: "Analyze Your Business",
-    desc: "We review your current online presence, service area, and competition to find where you're losing customer inquiries.",
+    title: "Free Consultation",
+    desc: "We learn about your business and goals, and review your current marketing, social presence and how calls are handled today.",
   },
   {
     num: "02",
     icon: FileText,
-    title: "Build Your Acquisition Strategy",
-    desc: "We build a strategy combining paid advertising, local search visibility, and lead conversion based on your market and goals.",
+    title: "Custom Proposal",
+    desc: "You get a tailored plan built around your market: the right mix of lead generation, social media and AI automation, with clear scope.",
   },
   {
     num: "03",
     icon: Rocket,
-    title: "Launch & Optimize",
-    desc: "Campaigns and visibility improvements go live, then get refined based on real performance.",
+    title: "Build & Launch",
+    desc: "We build your websites, campaigns, content and call automation, connect tracking, and take everything live.",
   },
   {
     num: "04",
     icon: TrendingUp,
-    title: "Track & Improve",
-    desc: "We track calls and inquiries where data is available and keep improving the system month over month.",
+    title: "Measure & Improve",
+    desc: "We report on leads, calls, engagement and bookings where data is available, and keep improving month over month.",
   },
 ];
 
@@ -59,7 +59,7 @@ export default function HowItWorks() {
           </motion.p>
           <motion.h2 {...fadeUp(0.1)} className="text-[32px] md:text-[44px] font-black text-white leading-tight">
             From First Call to{" "}
-            <span className="text-accent-primary">More Local Jobs</span>
+            <span className="text-accent-primary">More Customers</span>
           </motion.h2>
           <motion.p {...fadeUp(0.2)} className="text-[16px] text-[#999] max-w-[480px] mx-auto mt-4 leading-relaxed">
             Here is exactly what happens when you work with us.
@@ -121,7 +121,7 @@ export default function HowItWorks() {
             href="/contact"
             className="inline-flex items-center gap-2 bg-accent-primary text-white rounded-xl px-8 py-4 font-bold text-[15px] hover:bg-[#D9531E] transition-colors duration-300 shadow-lg shadow-accent-primary/30"
           >
-            Get a Free Local Growth Assessment
+            Request a Custom Proposal
           </Link>
           <p className="text-[#999] text-xs mt-4">No contracts. No pressure.</p>
         </motion.div>

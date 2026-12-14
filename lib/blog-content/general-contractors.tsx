@@ -86,7 +86,7 @@ export default function GeneralContractorsContent() {
         By the end of a typical 90-day buildout, a general contractor starting from little or no online presence should have a working foundation (website, GBP, tracking), active paid campaigns across Google and Meta, and the beginning of a retargeting and local SEO presence. How many estimate requests and signed projects come out of that depends on your market, competition, average job value, and close rate, so we don&apos;t promise a fixed number or a fixed revenue figure. What we can commit to is building the system correctly and adjusting it based on what the data shows each month.
       </p>
       <p className="text-[17px] leading-relaxed mt-4">
-        If you want to see what a buildout like this could look like for your market and project types, <Link href="/contact" className="text-accent-primary underline font-medium">get a free local growth assessment</Link>. See our full <Link href="/industries/general-contractors" className="text-accent-primary underline font-medium">general contractor marketing services</Link> and how our <Link href="/services/lead-generation" className="text-accent-primary underline font-medium">lead generation system</Link> works.
+        If you want to see what a buildout like this could look like for your market and project types, <Link href="/contact" className="text-accent-primary underline font-medium">book a free consultation</Link>. See our full <Link href="/industries/general-contractors" className="text-accent-primary underline font-medium">general contractor marketing services</Link> and how our <Link href="/services/lead-generation" className="text-accent-primary underline font-medium">lead generation system</Link> works.
       </p>
     </>
   );

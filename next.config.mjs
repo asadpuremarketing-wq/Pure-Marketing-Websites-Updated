@@ -8,14 +8,21 @@ const nextConfig = {
         destination: "/services/lead-generation",
         permanent: true,
       },
+      // Short-form video is now part of Social Media Management.
       {
         source: "/services/video-production",
-        destination: "/services/lead-generation",
+        destination: "/services/social-media-management",
+        permanent: true,
+      },
+      // Common alternate URLs for the AI automation service.
+      {
+        source: "/services/ai-receptionist",
+        destination: "/services/ai-automation",
         permanent: true,
       },
       {
-        source: "/services/social-media-management",
-        destination: "/services/lead-generation",
+        source: "/ai-receptionist",
+        destination: "/services/ai-automation",
         permanent: true,
       },
       {
@@ -23,11 +30,9 @@ const nextConfig = {
         destination: "/services/lead-generation",
         permanent: true,
       },
-      // Live purchase flow for retired standalone services (Social Media
-      // Management, a bundled "Growth System" package) with public monthly
-      // pricing. No longer consistent with the single flagship service /
-      // no-public-pricing positioning, so it's redirected rather than left
-      // publicly reachable. Underlying files are untouched.
+      // Legacy purchase flow with public monthly pricing. The site does not
+      // display pricing, so it's redirected rather than left publicly
+      // reachable. Underlying files are untouched.
       {
         source: "/checkout",
         destination: "/contact",

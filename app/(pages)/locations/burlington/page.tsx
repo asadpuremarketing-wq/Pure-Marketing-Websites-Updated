@@ -1,12 +1,12 @@
 ﻿import type { Metadata } from "next";
 import CityPageTemplate, { type CityConfig } from "@/components/templates/CityPageTemplate";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
-  title: "Digital Marketing Agency Burlington | Google Ads & Lead Gen - Pure Marketing",
+  title: "Marketing Agency Burlington: Lead Gen & AI",
   description:
-    "Pure Marketing helps Burlington local service businesses get more calls and booked jobs through paid advertising, Google Maps visibility, and local lead generation. Close to Hamilton. No contracts. Book a free strategy call.",
+    "Lead generation, social media and AI receptionists for Burlington service businesses. Month-to-month, no contracts. Book a free consultation.",
   keywords: [
     "digital marketing agency Burlington",
     "Google Ads Burlington Ontario",
@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${BASE}/locations/burlington` },
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/locations/burlington`,
     title: "Digital Marketing Agency Burlington | Pure Marketing",
     description:
@@ -66,7 +67,7 @@ const FAQ_SCHEMA = {
     {
       "@type": "Question",
       name: "How much does digital marketing cost for Burlington businesses?",
-      acceptedAnswer: { "@type": "Answer", text: "Pricing and scope depend on your market and goals. We discuss recommended budget and scope on a free local growth assessment rather than publishing blanket pricing. All engagements are month-to-month with no long-term contracts." },
+      acceptedAnswer: { "@type": "Answer", text: "Pricing and scope depend on your market and goals. We discuss recommended budget and scope on a free consultation rather than publishing blanket pricing. All engagements are month-to-month with no long-term contracts." },
     },
     {
       "@type": "Question",
@@ -95,7 +96,7 @@ const config: CityConfig = {
     },
     {
       q: "How much does digital marketing cost for Burlington businesses?",
-      a: "Pricing and scope depend on your market and goals. We discuss recommended budget on a free local growth assessment rather than publishing blanket pricing. All engagements are month-to-month, no contracts.",
+      a: "Pricing and scope depend on your market and goals. We discuss recommended budget on a free consultation rather than publishing blanket pricing. All engagements are month-to-month, no contracts.",
     },
     {
       q: "Does Pure Marketing require long-term contracts?",

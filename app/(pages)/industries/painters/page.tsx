@@ -1,10 +1,10 @@
 ﻿import type { Metadata } from "next";
 import IndustryFullPageTemplate, { type IndustryFullConfig } from "@/components/templates/IndustryFullPageTemplate";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
-  title: "Local Lead Generation for Painters | Pure Marketing",
+  title: "Lead Generation for Painters",
   description:
     "We help painting companies get more residential and commercial project inquiries with Google Ads, Meta Ads, Google Maps visibility, and before/after visual content.",
   keywords: [
@@ -17,10 +17,11 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${BASE}/industries/painters` },
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/industries/painters`,
     title: "Local Lead Generation for Painters | Pure Marketing",
     description:
-      "Pure Marketing helps painting companies generate more quote requests with Google Ads, Meta Ads, and visual content. Book a free local growth assessment.",
+      "Pure Marketing helps painting companies generate more quote requests with Google Ads, Meta Ads, and visual content. Book a free consultation.",
   },
 };
 
@@ -152,7 +153,7 @@ const FAQ_SCHEMA = {
     {
       "@type": "Question",
       name: "How much does marketing for a painting company cost?",
-      acceptedAnswer: { "@type": "Answer", text: "Scope and ad spend depend on your market and goals. We'll walk you through recommendations on a free local growth assessment rather than publishing blanket pricing. All engagements are month-to-month with no long-term contracts required." },
+      acceptedAnswer: { "@type": "Answer", text: "Scope and ad spend depend on your market and goals. We'll walk you through recommendations on a free consultation rather than publishing blanket pricing. All engagements are month-to-month with no long-term contracts required." },
     },
   ],
 };

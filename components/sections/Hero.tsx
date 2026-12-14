@@ -76,22 +76,22 @@ export default function Hero() {
             >
               <span className="w-2 h-2 rounded-full bg-[#F06428] animate-pulse" />
               <span className="text-[#F06428] text-xs font-semibold uppercase tracking-widest">
-                Local Lead Generation for Canadian Service Businesses
+                Lead Generation · Social Media · AI Automation
               </span>
             </motion.div>
 
             {/* H1 — no motion animation to avoid delaying LCP */}
             <h1 className="text-[44px] md:text-[64px] leading-[1.05] font-black text-white tracking-tight">
-              More Calls. More Estimates.<br />
-              More <span className="text-[#F06428]">Local Jobs.</span>
+              More Leads. More Customers.<br />
+              <span className="text-[#F06428]">Zero Missed Calls.</span>
             </h1>
 
             {/* Subtext */}
             <p className="text-[17px] text-[#b3b3b3] max-w-[500px] leading-relaxed">
-              We help Canadian contractors and local service companies attract
-              customers in their service areas through targeted advertising,
-              stronger Google visibility, AI search discoverability, and better
-              lead conversion.
+              Pure Marketing is a results-driven marketing and AI automation agency.
+              We build customer acquisition systems for contractors, electricians,
+              plumbers, HVAC companies, roofers and other service businesses, then
+              help you build a stronger brand and automate customer communication.
             </p>
 
             {/* CTAs */}
@@ -105,14 +105,14 @@ export default function Hero() {
                 href="/contact"
                 className="inline-flex items-center gap-2 bg-[#F06428] text-white rounded-xl px-7 py-4 font-bold text-[15px] hover:bg-[#D9531E] transition-colors duration-300 shadow-xl shadow-[#F06428]/30"
               >
-                Get a Free Local Growth Assessment
+                Book a Free Consultation
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/services/lead-generation"
                 className="inline-flex items-center gap-2 border border-white/15 text-white/75 rounded-xl px-6 py-4 hover:border-white/35 hover:text-white transition-all duration-300 text-sm backdrop-blur-sm"
               >
-                See How Our System Works
+                Explore Lead Generation
               </Link>
             </motion.div>
 
@@ -127,7 +127,7 @@ export default function Hero() {
               <a href="tel:+16479512786" className="hover:text-white transition-colors">
                 +1 647-951-2786
               </a>
-              {" "}· Serving local service businesses across Canada
+              {" "}· Hamilton, ON · Serving businesses across Canada
             </motion.p>
 
           </div>
@@ -164,7 +164,7 @@ export default function Hero() {
                     </div>
                   ))}
                 </div>
-                <p className="text-[#999] text-[12px]">Local Lead Generation System</p>
+                <p className="text-[#999] text-[12px]">Lead Generation · Social Media · AI Receptionists</p>
               </div>
             </div>
           </motion.div>

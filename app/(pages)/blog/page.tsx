@@ -6,7 +6,7 @@ import Image from "next/image";
 import PageHero from "@/components/ui/PageHero";
 import { ALL_POSTS } from "@/lib/blog-posts";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 const BLOG_SCHEMA = {
   "@context": "https://schema.org",

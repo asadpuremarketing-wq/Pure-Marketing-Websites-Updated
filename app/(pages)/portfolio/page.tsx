@@ -8,7 +8,7 @@ import CTABanner from "@/components/sections/CTABanner";
 import VideoPortfolio from "@/components/sections/VideoPortfolio";
 import PageHero from "@/components/ui/PageHero";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 const PORTFOLIO_SCHEMA = {
   "@context": "https://schema.org",
@@ -17,7 +17,7 @@ const PORTFOLIO_SCHEMA = {
   name: "Portfolio & Case Studies: Pure Marketing",
   url: `${BASE}/portfolio`,
   description:
-    "Lead-capture websites, Google Ads campaigns, and social media work Pure Marketing has built for local service businesses across Canada.",
+    "Lead generation websites, social media management and short-form video work Pure Marketing has produced for businesses across Canada.",
   breadcrumb: {
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -217,7 +217,7 @@ export default function PortfolioPage() {
         label="Portfolio"
         title="Real Work. Real Results."
         titleAccent="Real Businesses."
-        subtitle="See the websites we built, the campaigns we ran, and the results we delivered for local businesses just like yours."
+        subtitle="Lead generation websites, social media content and short-form video we've created for real businesses."
         breadcrumbs={[{ label: "Portfolio" }]}
         fadeToColor="#111111"
       />
@@ -392,13 +392,13 @@ export default function PortfolioPage() {
                 {...fadeUp(0)}
                 className="text-accent-primary text-xs font-bold uppercase tracking-widest mb-3"
               >
-                Ongoing Local Presence
+                Social Media Management
               </motion.p>
               <motion.h2
                 {...fadeUp(0.1)}
                 className="text-[28px] md:text-[42px] font-black text-white tracking-tight leading-tight"
               >
-                Keeping Clients Visible Between Jobs
+                Brands We Keep Active Online
               </motion.h2>
             </div>
             <motion.div {...fadeUp(0.2)} className="flex flex-wrap gap-3">

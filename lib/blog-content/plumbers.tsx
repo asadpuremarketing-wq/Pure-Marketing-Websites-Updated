@@ -58,7 +58,7 @@ export default function PlumbersContent() {
         The majority of plumbing emergencies happen between 6pm and midnight. This is when homeowners discover a leak, a backed-up drain, or a hot water heater that stopped working. If you are not available to answer during these hours, your marketing investment is generating leads you are giving away to competitors who do answer.
       </p>
       <p>
-        The solution is not hiring an answering service. It is automation. A missed-call text-back fires within 30 seconds of any unanswered call: &ldquo;Hi, I just missed your call. I can be there tonight or first thing in the morning, which works better?&rdquo; This simple automation recovers 40-60% of after-hours leads. The homeowner gets immediate acknowledgement, which reduces their urgency to keep calling other plumbers.
+        The solution is automation. A missed-call text-back fires within seconds of any unanswered call: &ldquo;Hi, I just missed your call. I can be there tonight or first thing in the morning, which works better?&rdquo; The homeowner gets immediate acknowledgement, which reduces their urgency to keep calling other plumbers. Going a step further, an <Link href="/services/ai-automation" className="text-accent-primary underline font-medium">AI receptionist</Link> can answer the call itself, 24/7: it asks about the problem, books the visit into your calendar, and transfers true emergencies straight to your on-call plumber.
       </p>
       <p>
         Pair this with a 24-hour booking form on your website and a Google Business Profile that shows &ldquo;Open 24 hours&rdquo; if that is genuinely true, and you create a lead capture system that works while you sleep.
@@ -76,7 +76,7 @@ export default function PlumbersContent() {
         <li><strong>Missed-call automation</strong> that texts every unanswered call within 30 seconds, keeping your lead from calling the next plumber</li>
       </ul>
       <p className="text-[17px] leading-relaxed">
-        Paid campaigns like LSA can often go live quickly, but how fast calls build from there depends on your market, competition, and review history, so we don&apos;t promise a fixed number of leads by a fixed date. If you want to see where your business stands against this checklist, <Link href="/contact" className="text-accent-primary underline font-medium">get a free local growth assessment</Link>. We will audit your current visibility and show you exactly where the calls are going. You can also see our full <Link href="/industries/plumbers" className="text-accent-primary underline font-medium">plumber marketing services</Link> and how our <Link href="/services/lead-generation" className="text-accent-primary underline font-medium">lead generation system</Link> works.
+        Paid campaigns like LSA can often go live quickly, but how fast calls build from there depends on your market, competition, and review history, so we don&apos;t promise a fixed number of leads by a fixed date. If you want to see where your business stands against this checklist, <Link href="/contact" className="text-accent-primary underline font-medium">book a free consultation</Link>. We will audit your current visibility and show you exactly where the calls are going. You can also see our full <Link href="/industries/plumbers" className="text-accent-primary underline font-medium">plumber marketing services</Link> and how our <Link href="/services/lead-generation" className="text-accent-primary underline font-medium">lead generation system</Link> works.
       </p>
     </>
   );

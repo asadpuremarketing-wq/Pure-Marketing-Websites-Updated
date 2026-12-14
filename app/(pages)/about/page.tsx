@@ -7,7 +7,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 const ABOUT_SCHEMA = {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@ const ABOUT_SCHEMA = {
   "@id": `${BASE}/about`,
   name: "About Pure Marketing",
   url: `${BASE}/about`,
-  description: "Pure Marketing is a Hamilton, Ontario local lead generation and customer acquisition specialist founded by Asad Saif, helping Canadian local service businesses get more calls, estimates, and booked jobs.",
+  description: "Pure Marketing is a Hamilton, Ontario marketing and AI automation agency founded by Asad Saif. It helps service businesses acquire customers through lead generation, build their brand with social media management, and automate customer communication with AI receptionists.",
   mainEntity: { "@id": `${BASE}/#organization` },
 };
 
@@ -65,13 +65,13 @@ const TEAM = [
   {
     name: "Ali Saif",
     role: "Software Engineer",
-    bio: "Ali architects the digital foundations. From blazing-fast websites to custom marketing tech, he ensures every client's online presence is built to perform and scale.",
+    bio: "Ali architects the technical foundations: fast, conversion-focused websites, tracking, and the AI automation and integrations behind each client's system.",
     image: "/team/ali.png",
   },
   {
     name: "Muhammad Amir",
     role: "Content Creator",
-    bio: "Amir brings brands to life through compelling video, photo, and written content. He specializes in telling authentic local business stories that connect and convert.",
+    bio: "Amir brings brands to life through short-form video, photo, and written content for social media. He specializes in telling authentic local business stories that connect and convert.",
     image: "/team/amir.png",
   },
 ];
@@ -79,7 +79,8 @@ const TEAM = [
 const TIMELINE = [
   { year: "2024", event: "Founded in Hamilton, ON with a focus on local trades" },
   { year: "2024", event: "Began working with painting, construction, and home service businesses" },
-  { year: "2025", event: "Narrowed our focus to one specialty: local lead generation for service businesses" },
+  { year: "2025", event: "Built our customer acquisition system for contractors and local service businesses" },
+  { year: "2026", event: "Focused on three core services: lead generation, social media management, and AI automation" },
 ];
 
 const SOCIAL_CHANNELS = [
@@ -125,9 +126,9 @@ export default function About() {
       {/* HERO */}
       <PageHero
         label="About Us"
-        title="A Marketing Agency Built"
-        titleAccent="for Local Businesses"
-        subtitle="We started this agency because we saw too many great local service businesses losing customers to competitors who simply showed up better online. Today we focus on one thing: helping local service businesses get more qualified customer inquiries."
+        title="A Modern Marketing &"
+        titleAccent="AI Automation Agency"
+        subtitle="We started Pure Marketing because we saw too many great service businesses losing customers to competitors who simply showed up better online. Today we help businesses acquire customers, build stronger brands and automate customer communication."
         breadcrumbs={[{ label: "About" }]}
         fadeToColor="#111111"
       />
@@ -177,13 +178,13 @@ export default function About() {
                 We started working with local service businesses and quickly realized that most marketing agencies treat them as an afterthought. Cookie-cutter websites, generic ads, and zero understanding of how contractors and trades actually get work booked.
               </p>
               <p className="text-[17px] text-[#555] leading-relaxed">
-                So we narrowed our focus to one thing: local lead generation and customer acquisition for contractors and local service businesses, painters, roofers, electricians, plumbers, HVAC companies, and similar trades across Canada.
+                So we built our agency around three things that move the needle: lead generation and customer acquisition for contractors, electricians, plumbers, HVAC companies, roofers and similar trades; social media management that builds a professional, trusted brand; and AI automation that makes sure every customer call is answered and booked.
               </p>
 
               {/* Dark pull-quote card */}
               <div className="bg-[#0d0d0d] border border-white/10 border-l-4 border-l-accent-primary rounded-2xl p-6">
                 <p className="text-[17px] text-white italic leading-snug">
-                  &ldquo;Great service isn&apos;t enough if customers can&apos;t find you. We help local service businesses show up, get called, and get booked.&rdquo;
+                  &ldquo;Great service isn&apos;t enough if customers can&apos;t find you or can&apos;t reach you. We help businesses get found, earn trust, and never miss an opportunity.&rdquo;
                 </p>
               </div>
 

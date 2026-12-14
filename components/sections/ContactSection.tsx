@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { SERVICE_FORM_OPTIONS } from "@/lib/services";
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 28 },
@@ -12,7 +13,7 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.55, delay },
 });
 
-export default function ContactSection() {
+export default function ContactSection({ defaultService = "" }: { defaultService?: string }) {
   const [formStatus, setFormStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -24,6 +25,7 @@ export default function ContactSection() {
       email: (form.elements.namedItem("email") as HTMLInputElement).value,
       phone: (form.elements.namedItem("phone") as HTMLInputElement).value,
       industry: (form.elements.namedItem("industry") as HTMLSelectElement).value,
+      service: (form.elements.namedItem("service") as HTMLSelectElement).value,
       message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
       strategyCall: (form.elements.namedItem("strategy_call") as HTMLInputElement).checked,
     };
@@ -53,10 +55,10 @@ export default function ContactSection() {
         <div className="text-center mb-14">
           <SectionLabel className="mb-4 block">Get In Touch</SectionLabel>
           <h2 className="text-[30px] md:text-[38px] font-black text-[#080808] leading-tight mb-4">
-            Ready to Get More Local Customers?
+            Book a Free Consultation
           </h2>
           <p className="text-[17px] text-[#555] max-w-[560px] mx-auto">
-            Tell us about your business and we will review your current online presence as part of your free local growth assessment.
+            Tell us about your business and goals. We&apos;ll review where you are today and follow up with a customized proposal.
           </p>
         </div>
 
@@ -102,6 +104,22 @@ export default function ContactSection() {
                 </div>
 
                 <div>
+                  <label htmlFor="section-service" className="text-sm text-[#333] font-medium block mb-2">Service You&apos;re Interested In</label>
+                  <select
+                    required
+                    name="service"
+                    id="section-service"
+                    defaultValue={defaultService}
+                    className="w-full bg-white border border-[#ddd] rounded-xl px-4 py-3.5 text-base text-[#080808] focus:outline-none focus:border-accent-primary focus:ring-2 focus:ring-accent-primary/20 transition-all appearance-none"
+                  >
+                    <option value="" disabled>Select a service...</option>
+                    {SERVICE_FORM_OPTIONS.map((o) => (
+                      <option key={o.value} value={o.value}>{o.label}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
                   <label htmlFor="section-industry" className="text-sm text-[#333] font-medium block mb-2">Type of Business</label>
                   <select
                     required
@@ -119,8 +137,8 @@ export default function ContactSection() {
                     <option value="Exterior & Siding">Exterior & Siding</option>
                     <option value="General Contractor">General Contractor</option>
                     <option value="Locksmith">Locksmith</option>
-                    <option value="Other Trade">Other Trade</option>
-                    <option value="Other">Other</option>
+                    <option value="Other Trade or Home Service">Other Trade or Home Service</option>
+                    <option value="Other Business or Brand">Other Business or Brand</option>
                   </select>
                 </div>
 
@@ -130,7 +148,7 @@ export default function ContactSection() {
                     required
                     name="message"
                     rows={5}
-                    placeholder="What are you looking to achieve with your marketing?"
+                    placeholder="What are your goals? e.g. more booked jobs, a stronger social presence, never missing a call"
                     className="w-full bg-white border border-[#ddd] rounded-xl px-4 py-3.5 text-base text-[#080808] focus:outline-none focus:border-accent-primary focus:ring-2 focus:ring-accent-primary/20 transition-all resize-none"
                   />
                 </div>
@@ -143,7 +161,7 @@ export default function ContactSection() {
                     className="w-4 h-4 text-accent-primary border-[#ddd] rounded focus:ring-accent-primary"
                   />
                   <label htmlFor="strategy-section" className="text-sm text-[#555] ml-2 cursor-pointer">
-                    I&apos;m interested in a free local growth assessment
+                    Please send me a customized proposal
                   </label>
                 </div>
 
@@ -156,7 +174,7 @@ export default function ContactSection() {
                     ? "Sending..."
                     : formStatus === "error"
                     ? "Something went wrong, try again"
-                    : "Send Message"}
+                    : "Book My Free Consultation"}
                 </button>
 
                 <p className="text-xs text-[#999] mt-3 text-center">
@@ -245,7 +263,7 @@ export default function ContactSection() {
             <motion.div {...fadeUp(0.4)} className="bg-background-secondary border border-border rounded-2xl p-6 space-y-3">
               {[
                 "No long-term contracts",
-                "Free local growth assessment included",
+                "Free consultation & custom proposal",
                 "Canada-wide service",
                 "Month-to-month, cancel anytime",
               ].map((item) => (

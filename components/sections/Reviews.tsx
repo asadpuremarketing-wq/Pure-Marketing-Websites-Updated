@@ -5,9 +5,7 @@ import { Star, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
-/* Genuine Google reviews — order favors reviews about general business
-   results/relationship over ones specifically about a now-retired standalone
-   service (e.g. social media management). Text is left unaltered. */
+/* Genuine Google reviews. Text is left unaltered. */
 const GOOGLE_REVIEWS = [
   { name: "Eleanor Wilson",  badge: "",           time: "4 months ago", photo: "https://randomuser.me/api/portraits/women/68.jpg", text: "Gravity contractors referred me to them and they do a very good job." },
   { name: "John Riadhh",     badge: "Local Guide", time: "4 months ago", photo: "https://randomuser.me/api/portraits/men/41.jpg",  text: "Asad was very professional in helping, definitely recommend their marketing team." },

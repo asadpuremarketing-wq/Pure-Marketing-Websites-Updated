@@ -31,6 +31,7 @@ import {
   Phone,
   Award,
   Clock,
+  Bot,
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useState } from "react";
@@ -148,17 +149,21 @@ export interface IndustryFullConfig {
 
 /* ── defaults ─────────────────────────────────────────────── */
 const DEFAULT_DELIVERABLES: { icon: IconKey; title: string; desc: string }[] = [
-  { icon: "Target",   title: "Paid Customer Acquisition",             desc: "Google Search Ads, Google Local Services Ads, and Facebook/Instagram Ads that put your business in front of local customers actively looking for your service." },
-  { icon: "MapPin",   title: "Google Maps & Local Search Visibility", desc: "Google Business Profile optimization, local SEO, and review strategy so nearby searchers can find and trust you." },
-  { icon: "Search",   title: "AI Search Discoverability",             desc: "Clear, structured, helpful content so your business is easier to find and recommend across traditional and AI-powered search." },
-  { icon: "Zap",       title: "Lead Capture & Conversion",             desc: "High-converting forms, click-to-call, and tracking that turn inquiries into booked estimates and jobs." },
+  { icon: "Monitor",   title: "Lead Generation Websites & Landing Pages", desc: "Fast, mobile-first pages with click-to-call and quote forms, built to turn visitors into inquiries." },
+  { icon: "Target",    title: "Google Ads & Meta Ads",                    desc: "Google Search, Local Services Ads where eligible, and Facebook/Instagram campaigns aimed at customers in your service area." },
+  { icon: "MapPin",    title: "Local SEO & Google Maps Optimization",     desc: "Google Business Profile optimization, local SEO, and review strategy so nearby searchers can find and trust you." },
+  { icon: "TrendingUp", title: "Organic Lead Generation",                 desc: "Service pages and helpful content that bring in inquiries without paying for every click." },
+  { icon: "Search",    title: "AI Search Optimization",                   desc: "Clear, structured content so ChatGPT, Google AI Overviews and other AI tools can understand and recommend your business." },
+  { icon: "BarChart3", title: "Conversion Tracking & Optimization",       desc: "Call and form tracking that shows which channels produce real jobs, plus ongoing conversion improvements." },
 ];
 
 const DEFAULT_INCLUDED = [
-  "Paid Customer Acquisition",
-  "Google Maps & Local Search Visibility",
-  "AI Search Discoverability",
-  "Lead Capture & Conversion",
+  "Lead Generation Websites",
+  "Google Ads & Meta Ads",
+  "Local SEO & Google Maps",
+  "Organic Lead Generation",
+  "AI Search Optimization",
+  "Conversion Tracking",
 ];
 
 const OTHER_INDUSTRIES: { name: string; href: string }[] = [
@@ -173,11 +178,26 @@ const OTHER_INDUSTRIES: { name: string; href: string }[] = [
 ];
 
 const DEFAULT_PROCESS = [
-  { num: "01", title: "Free Strategy Audit",  desc: "We review your current presence, competitors, and opportunities. No cost, no obligation." },
-  { num: "02", title: "Foundation Build",      desc: "Website, Google profile, tracking, and CRM all configured and launched." },
-  { num: "03", title: "Content & Systems",     desc: "Monthly content live, review system active, automation running." },
-  { num: "04", title: "Ads & Traffic",         desc: "Google and Meta campaigns launched and optimised for your market." },
-  { num: "05", title: "Scale & Optimise",      desc: "Weekly reporting, continuous improvement, and scaling what works." },
+  { num: "01", title: "Free Consultation",     desc: "We review your current presence, competitors, and opportunities. No cost, no obligation." },
+  { num: "02", title: "Custom Proposal",       desc: "A tailored plan with the channels, scope, and recommended ad investment for your market." },
+  { num: "03", title: "Foundation Build",      desc: "Website and landing pages, Google Business Profile, and conversion tracking set up." },
+  { num: "04", title: "Launch Campaigns",      desc: "Google and Meta campaigns go live, aimed at customers in your service area." },
+  { num: "05", title: "Measure & Optimize",    desc: "Reporting on calls and leads, continuous improvement, and scaling what works." },
+];
+
+const COMPLEMENTARY_SERVICES = [
+  {
+    icon: Bot,
+    title: "AI Receptionist",
+    href: "/services/ai-automation",
+    desc: "Answer every call 24/7, qualify the lead, book the appointment and transfer emergencies to your team, so the calls your marketing generates don't go to voicemail.",
+  },
+  {
+    icon: Share2,
+    title: "Social Media Management",
+    href: "/services/social-media-management",
+    desc: "Short-form video of your projects, consistent posting and a professional presence that builds trust before customers ever pick up the phone.",
+  },
 ];
 
 /* ── component ────────────────────────────────────────────── */
@@ -235,7 +255,7 @@ export default function IndustryFullPageTemplate({ config, children }: { config:
 
             <motion.div {...fadeUp(0.28)} className="flex flex-col sm:flex-row gap-3 pt-1">
               <Link href="/contact" className="group inline-flex items-center justify-center gap-2 bg-accent-primary hover:bg-[#d9531e] text-white font-bold text-[15px] rounded-xl px-8 py-4 transition-all duration-300 shadow-2xl shadow-accent-primary/25">
-                Get a Free Local Growth Assessment
+                Book a Free Consultation
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
               </Link>
               <a href="tel:+16479512786" className="inline-flex items-center justify-center gap-2 border border-white/15 text-white/70 hover:border-white/30 hover:text-white rounded-xl px-6 py-4 text-[15px] transition-all duration-300">
@@ -536,7 +556,7 @@ export default function IndustryFullPageTemplate({ config, children }: { config:
                 <span className="text-accent-primary">Everything Included.</span>
               </h2>
               <p className="text-[#666] text-[16px] leading-relaxed max-w-[440px]">
-                No picking and choosing. No add-ons. Every component of the growth system is built and managed for you, from day one.
+                Six components working as one customer acquisition system, built and managed for you, with scope tailored to your market.
               </p>
               <div className="grid grid-cols-2 gap-3 pt-2">
                 {DEFAULT_INCLUDED.map((item) => (
@@ -589,7 +609,7 @@ export default function IndustryFullPageTemplate({ config, children }: { config:
           <div className="text-center mb-16">
             <motion.p {...fadeUp(0)} className="text-accent-primary text-[11px] font-bold uppercase tracking-[0.2em] mb-4">Our Process</motion.p>
             <motion.h2 {...fadeUp(0.08)} className="text-[32px] md:text-[52px] font-black text-white leading-tight tracking-tight">
-              How We Get You Results
+              How We Build Your Customer Acquisition System
             </motion.h2>
           </div>
 
@@ -614,10 +634,43 @@ export default function IndustryFullPageTemplate({ config, children }: { config:
 
           <motion.div {...fadeUp(0.5)} className="text-center mt-14">
             <Link href="/contact" className="group inline-flex items-center gap-2 border border-white/20 text-white hover:bg-white hover:text-[#0d0d0d] font-bold text-[14px] rounded-xl px-8 py-4 transition-all duration-300">
-              Get a Free Local Growth Assessment
+              Book a Free Consultation
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
             </Link>
           </motion.div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════
+          COMPLEMENTARY SERVICES
+      ══════════════════════════════════════════════════════ */}
+      <section className="bg-[#f7f7f7] py-20">
+        <div className="max-w-[1100px] mx-auto px-6">
+          <motion.div {...fadeUp(0)} className="text-center mb-10">
+            <span className="text-accent-primary text-[11px] font-bold uppercase tracking-[0.2em]">Complete the System</span>
+            <h2 className="text-[26px] md:text-[36px] font-black text-[#0d0d0d] leading-tight mt-3">
+              Get More From Every Lead
+            </h2>
+            <p className="text-[#666] text-[16px] max-w-[600px] mx-auto mt-3">
+              Lead generation is our flagship for {config.industry.toLowerCase()}. These services make it work even harder.
+            </p>
+          </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {COMPLEMENTARY_SERVICES.map(({ icon: Icon, title, href, desc }, i) => (
+              <motion.div key={href} {...fadeUp(i * 0.08)}>
+                <Link href={href} className="group flex flex-col h-full rounded-2xl border border-[#e8e8e8] bg-white p-7 hover:border-accent-primary/40 hover:shadow-xl transition-all duration-300">
+                  <div className="w-11 h-11 rounded-xl bg-accent-primary/10 border border-accent-primary/20 flex items-center justify-center mb-4">
+                    <Icon className="w-5 h-5 text-accent-primary" />
+                  </div>
+                  <h3 className="text-[19px] font-black text-[#0d0d0d] mb-2">{title}</h3>
+                  <p className="text-sm text-[#666] leading-relaxed flex-grow">{desc}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-accent-primary group-hover:gap-3 transition-all">
+                    Learn more <ArrowRight className="w-4 h-4" />
+                  </span>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -645,6 +698,8 @@ export default function IndustryFullPageTemplate({ config, children }: { config:
             ))}
           </div>
           <div className="flex items-center justify-center gap-6 text-[13px] font-semibold">
+            <Link href="/services/lead-generation" className="text-accent-primary hover:underline">Lead Generation &amp; Customer Acquisition</Link>
+            <span className="text-[#ccc]">·</span>
             <Link href="/results" className="text-accent-primary hover:underline">See Client Results</Link>
             <span className="text-[#ccc]">·</span>
             <Link href="/contact" className="text-accent-primary hover:underline">Contact Us</Link>

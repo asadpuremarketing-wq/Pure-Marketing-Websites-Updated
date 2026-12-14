@@ -2,14 +2,14 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Page Not Found | Pure Marketing",
+  title: "Page Not Found",
   description: "The page you were looking for doesn't exist.",
   robots: { index: false, follow: false },
 };
 
 const QUICK_LINKS = [
   { label: "Home", href: "/", desc: "Back to the homepage" },
-  { label: "Services", href: "/services/web-development", desc: "See what we offer" },
+  { label: "Services", href: "/services", desc: "Lead generation, social media & AI automation" },
   { label: "Portfolio", href: "/portfolio", desc: "View our work" },
   { label: "Contact", href: "/contact", desc: "Get in touch" },
 ];
@@ -43,7 +43,7 @@ export default function NotFound() {
             href="/contact"
             className="inline-flex items-center gap-2 bg-accent-primary text-white rounded-lg px-7 py-3.5 font-bold text-[15px] hover:bg-[#D9531E] transition-colors shadow-lg shadow-accent-primary/30"
           >
-            Get a Free Local Growth Assessment
+            Book a Free Consultation
           </Link>
           <a
             href="tel:+16479512786"

@@ -1,7 +1,7 @@
 ﻿import type { Metadata } from "next";
 import IndustryFullPageTemplate, { type IndustryFullConfig } from "@/components/templates/IndustryFullPageTemplate";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
   title: "Lead Generation for Real Estate Agents | Pure Marketing",
@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${BASE}/industries/real-estate` },
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/industries/real-estate`,
     title: "Lead Generation for Real Estate Agents | Pure Marketing",
     description:
@@ -147,7 +148,7 @@ const FAQ_SCHEMA = {
     {
       "@type": "Question",
       name: "How much does real estate lead generation cost?",
-      acceptedAnswer: { "@type": "Answer", text: "Scope and cost depend on your market and goals. We'll walk you through recommendations on a free local growth assessment rather than publishing blanket pricing." },
+      acceptedAnswer: { "@type": "Answer", text: "Scope and cost depend on your market and goals. We'll walk you through recommendations on a free consultation rather than publishing blanket pricing." },
     },
   ],
 };

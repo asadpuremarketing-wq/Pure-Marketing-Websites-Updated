@@ -16,7 +16,7 @@ function createTransporter() {
 
 /* ── POST handler ──────────────────────────────────────────────────────── */
 export async function POST(req: NextRequest) {
-  const { name, email, phone, industry, message, strategyCall } = await req.json();
+  const { name, email, phone, industry, service, message, strategyCall } = await req.json();
 
   if (!name || !email || !phone || !industry || !message) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
@@ -30,8 +30,8 @@ export async function POST(req: NextRequest) {
       transporter.sendMail({
         from: `"Pure Marketing Website" <${process.env.SMTP_USER}>`,
         to: "info@puremarketing.ca",
-        subject: `New Lead: ${name}, ${industry}`,
-        html: notificationEmail({ name, email, phone, industry, message, strategyCall }),
+        subject: `New Lead: ${name}, ${service || "General inquiry"} (${industry})`,
+        html: notificationEmail({ name, email, phone, industry, service, message, strategyCall }),
       }),
 
       // 2 — Confirmation to the person who submitted
@@ -53,10 +53,10 @@ export async function POST(req: NextRequest) {
 /* ── Email templates ───────────────────────────────────────────────────── */
 
 function notificationEmail({
-  name, email, phone, industry, message, strategyCall,
+  name, email, phone, industry, service, message, strategyCall,
 }: {
   name: string; email: string; phone: string;
-  industry: string; message: string; strategyCall: boolean;
+  industry: string; service?: string; message: string; strategyCall: boolean;
 }) {
   return `
 <!DOCTYPE html>
@@ -83,8 +83,9 @@ function notificationEmail({
       ${row("Name",     name)}
       ${row("Email",    `<a href="mailto:${email}" style="color:#F06428;">${email}</a>`)}
       ${row("Phone",    `<a href="tel:${phone}" style="color:#F06428;">${phone}</a>`)}
+      ${row("Service", service || "Not specified")}
       ${row("Industry", industry)}
-      ${row("Strategy Call", strategyCall ? "✅ Yes, interested" : "No")}
+      ${row("Wants Proposal", strategyCall ? "✅ Yes" : "No")}
     </table>
 
     <div style="background:#f9f9f9;border-left:4px solid #F06428;border-radius:0 8px 8px 0;padding:16px 20px;margin-bottom:28px;">

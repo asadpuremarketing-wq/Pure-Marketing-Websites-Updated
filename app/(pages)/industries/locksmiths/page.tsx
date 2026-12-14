@@ -1,10 +1,10 @@
 ﻿import type { Metadata } from "next";
 import IndustryFullPageTemplate, { type IndustryFullConfig } from "@/components/templates/IndustryFullPageTemplate";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
-  title: "Local Lead Generation for Locksmiths | Pure Marketing",
+  title: "Lead Generation for Locksmiths",
   description:
     "We help locksmiths get more emergency lockout calls with Google Local Service Ads, Google Maps visibility, and Local SEO built for always-on demand.",
   keywords: [
@@ -18,10 +18,11 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${BASE}/industries/locksmiths` },
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/industries/locksmiths`,
     title: "Local Lead Generation for Locksmiths | Pure Marketing",
     description:
-      "Pure Marketing helps Canadian locksmiths get more emergency calls through Google visibility and lead capture. Book a free local growth assessment.",
+      "Pure Marketing helps Canadian locksmiths get more emergency calls through Google visibility and lead capture. Book a free consultation.",
   },
 };
 
@@ -95,7 +96,7 @@ const config: IndustryFullConfig = {
     {
       icon: "MapPin",
       title: "Losing the Local Map Pack",
-      desc: "The top 3 results on Google Maps get 90% of all emergency locksmith calls. If you're not in that pack, you're invisible to the most valuable customers in your area.",
+      desc: "In an emergency, people call one of the first few businesses they see on Google Maps. If you're not in that pack, you're invisible to the most valuable customers in your area.",
     },
     {
       icon: "MessageSquare",
@@ -168,7 +169,7 @@ const FAQ_SCHEMA = {
     {
       "@type": "Question",
       name: "How much does locksmith marketing cost?",
-      acceptedAnswer: { "@type": "Answer", text: "Ad spend and scope depend on your service area size. We'll walk you through recommendations on a free local growth assessment rather than publishing blanket pricing." },
+      acceptedAnswer: { "@type": "Answer", text: "Ad spend and scope depend on your service area size. We'll walk you through recommendations on a free consultation rather than publishing blanket pricing." },
     },
   ],
 };

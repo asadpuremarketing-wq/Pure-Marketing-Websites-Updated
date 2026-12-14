@@ -67,13 +67,13 @@ export default function HvacContent() {
 
       <h2 className="font-serif text-[28px] text-text-primary mt-14 mb-6">4. Off-Season Google Ads: Finding Demand When Your Competitors Go Dark</h2>
       <p>
-        Here is the competitive advantage most HVAC companies miss: when your competitors turn off their ads in April and October, ad costs drop significantly because there are fewer bidders. This is exactly when you should be increasing your spend, not reducing it. Your cost per lead goes down 30-40% in slow months while your competitors are dark, and you are reaching homeowners who are planning ahead rather than responding in an emergency.
+        Here is the competitive advantage most HVAC companies miss: when your competitors turn off their ads in April and October, ad costs drop significantly because there are fewer bidders. This is exactly when you should be increasing your spend, not reducing it. With fewer advertisers competing, your cost per lead can drop in slow months while your competitors are dark, and you are reaching homeowners who are planning ahead rather than responding in an emergency.
       </p>
       <p>
         The off-season campaigns are not about driving emergency calls: they are about capturing homeowners who are thinking about replacing an older unit, looking for an annual service plan, or want a quote before their furnace or AC fails completely. These jobs are larger and less price-sensitive than emergency repairs.
       </p>
       <p className="text-[17px] leading-relaxed mt-4">
-        If you want to see what a campaign calendar could look like for your HVAC business and your service area, <Link href="/contact" className="text-accent-primary underline font-medium">get a free local growth assessment</Link>. We will walk through a month-by-month plan and what it could mean for a business your size, with timelines that depend on your market and competition rather than a fixed guarantee. See our full <Link href="/industries/hvac" className="text-accent-primary underline font-medium">HVAC marketing services</Link> and our <Link href="/services/lead-generation" className="text-accent-primary underline font-medium">lead generation system</Link>.
+        If you want to see what a campaign calendar could look like for your HVAC business and your service area, <Link href="/contact" className="text-accent-primary underline font-medium">book a free consultation</Link>. We will walk through a month-by-month plan and what it could mean for a business your size, with timelines that depend on your market and competition rather than a fixed guarantee. See our full <Link href="/industries/hvac" className="text-accent-primary underline font-medium">HVAC marketing services</Link> and our <Link href="/services/lead-generation" className="text-accent-primary underline font-medium">lead generation system</Link>.
       </p>
     </>
   );

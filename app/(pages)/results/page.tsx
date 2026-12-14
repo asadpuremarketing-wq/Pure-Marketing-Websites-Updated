@@ -4,14 +4,15 @@ import { Building2, KeyRound, Paintbrush } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import CTABanner from "@/components/sections/CTABanner";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
-  title: "Client Results & Case Studies | Pure Marketing",
+  title: "Client Results & Case Studies",
   description:
     "See the local service businesses we've worked with and the lead generation work performed for each: real clients, real work, no fabricated metrics.",
   alternates: { canonical: `${BASE}/results` },
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/results`,
     title: "Client Results & Case Studies | Pure Marketing",
     description:
@@ -174,7 +175,7 @@ export default function ResultsPage() {
               </div>
             ))}
           </div>
-          <Link href="/contact" className="btn-primary inline-block">Get a Free Local Growth Assessment</Link>
+          <Link href="/contact" className="btn-primary inline-block">Book a Free Consultation</Link>
         </div>
       </section>
 

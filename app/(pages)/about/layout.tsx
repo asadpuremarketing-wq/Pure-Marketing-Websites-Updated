@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
-  title: "About Us | Pure Marketing - Hamilton Digital Marketing Agency",
+  title: "About Us: Hamilton Marketing & AI Agency",
   description:
-    "Pure Marketing is a Hamilton, Ontario digital marketing agency founded to help local service businesses compete and win online. Learn about our team, values, and approach.",
+    "Meet Pure Marketing, a Hamilton, Ontario marketing and AI automation agency helping service businesses win customers, build their brand and automate calls.",
   keywords: [
     "about Pure Marketing",
     "Hamilton marketing agency",
@@ -14,10 +14,11 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${BASE}/about` },
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/about`,
-    title: "About Pure Marketing | Hamilton Digital Marketing Agency",
+    title: "About Pure Marketing | Hamilton Marketing & AI Automation Agency",
     description:
-      "Meet the team behind Pure Marketing - Hamilton's digital marketing specialists for local service businesses.",
+      "Meet the team behind Pure Marketing: lead generation, social media and AI automation for service businesses.",
   },
 };
 

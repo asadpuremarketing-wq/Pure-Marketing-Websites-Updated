@@ -1,12 +1,12 @@
 ﻿import type { Metadata } from "next";
 import CityPageTemplate, { type CityConfig } from "@/components/templates/CityPageTemplate";
 
-const BASE = "https://puremarketing.ca";
+const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
-  title: "Digital Marketing Agency Hamilton | Google Ads & Lead Generation - Pure Marketing",
+  title: "Marketing Agency Hamilton: Lead Gen & AI",
   description:
-    "Pure Marketing is based in Hamilton, Ontario. We help Hamilton local service businesses get more calls and booked jobs through paid advertising, Google Maps visibility, and local lead generation. No contracts. Book a free strategy call.",
+    "Hamilton-based marketing agency helping local service businesses win customers with lead generation, social media and AI receptionists. No contracts.",
   keywords: [
     "digital marketing agency Hamilton",
     "Google Ads Hamilton Ontario",
@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${BASE}/locations/hamilton` },
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/locations/hamilton`,
     title: "Digital Marketing Agency Hamilton | Pure Marketing",
     description:
@@ -76,7 +77,7 @@ const FAQ_SCHEMA = {
       name: "How much does digital marketing cost for a Hamilton business?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Pricing and scope depend on your market and goals. We discuss recommended budget and scope on a free local growth assessment rather than publishing blanket pricing. All engagements are month-to-month with no long-term contracts.",
+        text: "Pricing and scope depend on your market and goals. We discuss recommended budget and scope on a free consultation rather than publishing blanket pricing. All engagements are month-to-month with no long-term contracts.",
       },
     },
     {

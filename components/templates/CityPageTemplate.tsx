@@ -5,6 +5,7 @@ import { CheckCircle2, ArrowRight, Phone, MapPin } from "lucide-react";
 import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import CTABanner from "@/components/sections/CTABanner";
+import { CORE_SERVICES } from "@/lib/services";
 
 export interface CityConfig {
   city: string;
@@ -16,9 +17,7 @@ export interface CityConfig {
   faq: Array<{ q: string; a: string }>;
 }
 
-const SERVICES = [
-  { name: "Local Lead Generation", href: "/services/lead-generation", desc: "Paid advertising, Google Maps visibility, AI search discoverability & lead conversion" },
-];
+const SERVICES = CORE_SERVICES.map((s) => ({ name: s.name, href: s.href, desc: s.tagline, flagship: !!s.flagship }));
 
 const INDUSTRIES = [
   "Painters", "Roofers", "Electricians", "Plumbers",
@@ -36,7 +35,7 @@ const OTHER_LOCATIONS: { name: string; href: string }[] = [
 ];
 
 const STATS = [
-  { value: "1", label: "Focused Local Lead Generation System" },
+  { value: "3", label: "Core Services" },
   { value: "CA", label: "Canada-Wide Service" },
   { value: "0", label: "Long-Term Contracts" },
 ];
@@ -47,8 +46,8 @@ const WHY_US = [
     desc: "Month-to-month only. Cancel any time. We earn your business every single month through results.",
   },
   {
-    title: "Leads Within 14 Days",
-    desc: "Most clients see their first qualified leads within 7-14 days of campaign launch.",
+    title: "Custom Proposals",
+    desc: "Every engagement is scoped to your market and goals, and laid out in writing before you commit.",
   },
   {
     title: "Local Business Specialists",
@@ -56,7 +55,7 @@ const WHY_US = [
   },
   {
     title: "Full Transparency",
-    desc: "Monthly reports showing exactly where your budget goes and the leads it generates.",
+    desc: "Clear reporting on the calls, leads and results each service produces, wherever tracking data is available.",
   },
 ];
 
@@ -75,7 +74,7 @@ export default function CityPageTemplate({ config }: { config: CityConfig }) {
 
       <PageHero
         label={`${region}`}
-        title={`Digital Marketing Agency in`}
+        title={`Marketing & AI Automation Agency in`}
         titleAccent={`${city}, ${province}`}
         subtitle={localContext}
         breadcrumbs={[{ label: "Locations", href: "/locations" }, { label: city }]}
@@ -110,7 +109,7 @@ export default function CityPageTemplate({ config }: { config: CityConfig }) {
               Everything a {city} Business Needs to Grow
             </h2>
             <p className="text-[#666] text-[16px] mt-4 max-w-[560px] mx-auto">
-              One system: paid advertising, Google Maps visibility, AI search discoverability, and lead capture & conversion, built to get your phone ringing.
+              Lead generation to bring in customers, social media to build your brand, and AI automation so every call gets answered.
             </p>
           </motion.div>
 
@@ -121,6 +120,11 @@ export default function CityPageTemplate({ config }: { config: CityConfig }) {
                   href={s.href}
                   className="group flex flex-col h-full bg-white border border-[#ebebeb] rounded-2xl p-6 hover:border-accent-primary/40 hover:shadow-lg transition-all duration-200"
                 >
+                  {s.flagship && (
+                    <span className="self-start text-[10px] font-black uppercase tracking-widest text-accent-primary bg-accent-primary/10 border border-accent-primary/20 rounded-full px-3 py-1 mb-3">
+                      Flagship Service
+                    </span>
+                  )}
                   <div className="flex items-start justify-between mb-3">
                     <h3 className="font-black text-[16px] text-[#080808] group-hover:text-accent-primary transition-colors leading-snug pr-2">{s.name}</h3>
                     <ArrowRight className="w-4 h-4 text-accent-primary opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 mt-0.5" />
@@ -238,7 +242,7 @@ export default function CityPageTemplate({ config }: { config: CityConfig }) {
             ))}
           </div>
           <div className="flex items-center justify-center gap-6 text-[13px] font-semibold">
-            <Link href="/services/lead-generation" className="text-accent-primary hover:underline">Our Lead Generation System</Link>
+            <Link href="/services" className="text-accent-primary hover:underline">Our Services</Link>
             <span className="text-[#ccc]">·</span>
             <Link href="/results" className="text-accent-primary hover:underline">Client Results</Link>
           </div>
