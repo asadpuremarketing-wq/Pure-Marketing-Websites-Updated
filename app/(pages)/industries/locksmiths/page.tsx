@@ -60,19 +60,6 @@ const config: IndustryFullConfig = {
     "Top Google & Maps Rankings",
     "24/7 Automated Lead Recovery",
   ],
-  dashboard: {
-    url: "yourlocksmithco.ca",
-    headline: "Locked Out?",
-    headlineAccent: "We're On Our Way.",
-    tagline: "Emergency locksmith service. Residential, automotive & commercial.",
-    cta: "Call a Locksmith Now →",
-    sources: [
-      { label: "Google", val: "164" },
-      { label: "LSA", val: "112" },
-      { label: "Maps", val: "58" },
-      { label: "Website", val: "29" },
-    ],
-  },
   heroMetrics: [
     { label: "Lead Capture", val: "24/7", chg: "always on" },
     { label: "Service Area", val: "Canada-Wide", chg: "" },
@@ -120,28 +107,6 @@ const config: IndustryFullConfig = {
     { num: "03", icon: "Search",     title: "AI Search Discoverability",             desc: "Neighbourhood and service-type content that keeps you visible across traditional and AI-powered search for residential, automotive, and commercial lockouts." },
     { num: "04", icon: "Zap",        title: "Lead Capture & Conversion",             desc: "Prominent click-to-call and missed-call text recovery so a panicked caller who hangs up is recovered instantly instead of calling someone else." },
   ],
-  resultsHeadline: "What Locksmith Clients Tell Us",
-  results: [
-    {
-      metric: "Stronger Local Presence",
-      label: "Website & Local Visibility",
-      client: "Prudent Locksmith & Garage Services, Hamilton, Ontario",
-      detail: "A dedicated website and local presence built around capturing emergency locksmith and garage door service-area inquiries.",
-    },
-    {
-      metric: "Top Rankings",
-      label: "Google Maps Ranking",
-      client: "Locksmith client, Ontario",
-      detail: "Ranking near the top of Google Maps for locksmith searches in their service area.",
-    },
-    {
-      metric: "Fewer Missed Calls",
-      label: "Call Recovery",
-      client: "Locksmith client, GTA",
-      detail: "Missed-call text-back automation now recovers unanswered emergency calls automatically.",
-    },
-  ],
-  videoReviews: [],
   ctaHeadline: "Every Missed Call Is\nRevenue You're Losing.",
   ctaSubtext:
     "Let's build your locksmith growth system so every emergency search in your area finds your business first, day or night.",

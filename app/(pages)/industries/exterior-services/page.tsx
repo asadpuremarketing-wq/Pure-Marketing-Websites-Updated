@@ -59,19 +59,6 @@ const config: IndustryFullConfig = {
     "Top Google & Maps Visibility",
     "Lead Capture for High-Value Projects",
   ],
-  dashboard: {
-    url: "yourexteriorsco.ca",
-    headline: "Free Exterior",
-    headlineAccent: "Project Quote.",
-    tagline: "Siding, soffit, fascia, and full exterior renovations. Licensed and insured.",
-    cta: "Request a Free Quote →",
-    sources: [
-      { label: "Google", val: "118" },
-      { label: "LSA", val: "64" },
-      { label: "Maps", val: "41" },
-      { label: "Website", val: "27" },
-    ],
-  },
   heroMetrics: [
     { label: "Lead Capture", val: "24/7", chg: "always on" },
     { label: "Service Area", val: "Canada-Wide", chg: "" },
@@ -119,28 +106,6 @@ const config: IndustryFullConfig = {
     { num: "03", icon: "Search",     title: "AI Search Discoverability",             desc: "Before/after project content and service-area pages that help homeowners researching for weeks find and trust you across traditional and AI-powered search." },
     { num: "04", icon: "Zap",        title: "Lead Capture & Conversion",             desc: "Strong project gallery, quote request forms, and instant follow-up so a competing contractor doesn't win the project while you're on-site." },
   ],
-  resultsHeadline: "What Exterior Contractor Clients Tell Us",
-  results: [
-    {
-      metric: "More Inquiries",
-      label: "Project Quote Requests",
-      client: "Exterior contractor client, Ontario",
-      detail: "A steadier flow of project inquiries after the system launched, spread more evenly across the season.",
-    },
-    {
-      metric: "Top Rankings",
-      label: "Google Maps Visibility",
-      client: "Exterior contractor client, GTA",
-      detail: "Improved Google Maps visibility for siding and exterior renovation searches in their service area.",
-    },
-    {
-      metric: "Faster Follow-Up",
-      label: "Lead Response Time",
-      client: "Exterior contractor client, Canada",
-      detail: "Automated follow-up now reaches homeowners within minutes of a quote request instead of days.",
-    },
-  ],
-  videoReviews: [],
   ctaHeadline: "Your Next Exterior Project\nIs Being Researched Right Now.",
   ctaSubtext:
     "Let's build your local lead generation system so homeowners researching siding and exterior contractors in your area find you first.",

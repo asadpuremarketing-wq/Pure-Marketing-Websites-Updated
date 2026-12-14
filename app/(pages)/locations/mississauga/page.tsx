@@ -73,7 +73,7 @@ const FAQ_SCHEMA = {
     {
       "@type": "Question",
       name: "What industries does Pure Marketing serve in Mississauga?",
-      acceptedAnswer: { "@type": "Answer", text: "Pure Marketing serves local service businesses in Mississauga including electricians, plumbers, HVAC companies, landscapers, general contractors, painters, real estate agents, cleaning services, roofers, and locksmiths." },
+      acceptedAnswer: { "@type": "Answer", text: "Pure Marketing serves local service businesses in Mississauga including electricians, plumbers, HVAC companies, landscapers, general contractors, painters, exterior cleaning services, roofers, and locksmiths." },
     },
   ],
 };

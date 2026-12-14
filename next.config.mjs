@@ -1,6 +1,21 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   transpilePackages: ["framer-motion"],
+  poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       {
@@ -44,16 +59,16 @@ const nextConfig = {
         permanent: true,
       },
       // Discontinued industries - no longer taking on restaurants or real
-      // estate agents as clients. Redirected rather than left as 404s since
-      // these URLs are already indexed. Underlying page files are untouched.
+      // estate agents as clients. Redirected to the industries hub since
+      // these URLs are already indexed. The page files have been removed.
       {
         source: "/industries/restaurants",
-        destination: "/",
+        destination: "/industries",
         permanent: true,
       },
       {
         source: "/industries/real-estate",
-        destination: "/",
+        destination: "/industries",
         permanent: true,
       },
       // Retired blog posts for discontinued industries (restaurants, real

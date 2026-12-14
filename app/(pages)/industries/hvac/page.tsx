@@ -59,19 +59,6 @@ const config: IndustryFullConfig = {
     "Winter Furnace & Heating Jobs",
     "Year-Round Emergency Calls",
   ],
-  dashboard: {
-    url: "yourhvacco.ca",
-    headline: "Comfort All Year.",
-    headlineAccent: "Expert HVAC Service.",
-    tagline: "AC, furnace, heat pumps & emergency heating. Licensed & insured.",
-    cta: "Book a Service Call →",
-    sources: [
-      { label: "Google", val: "118" },
-      { label: "LSA", val: "74" },
-      { label: "Website", val: "33" },
-      { label: "Maps", val: "19" },
-    ],
-  },
   heroMetrics: [
     { label: "Lead Capture", val: "24/7", chg: "always on" },
     { label: "Service Area", val: "Canada-Wide", chg: "" },
@@ -119,13 +106,6 @@ const config: IndustryFullConfig = {
     { num: "03", icon: "Search",     title: "AI Search Discoverability",             desc: "City and service-type content that keeps your HVAC brand visible across traditional and AI-powered search in every season, not just peak months." },
     { num: "04", icon: "Zap",        title: "Lead Capture & Conversion",             desc: "Financing CTAs, emergency messaging, and automated service reminders that turn inquiries into booked installs and tune-ups year-round." },
   ],
-  resultsHeadline: "What HVAC Clients Tell Us",
-  results: [
-    { metric: "Year-Round",  label: "Lead Flow",     client: "HVAC client, Hamilton area", detail: "From seasonal peaks only to a steadier flow of leads across all 12 months of the year." },
-    { metric: "More Calls",  label: "Service Calls",  client: "HVAC client, Ontario",       detail: "A consistent increase in service calls per month after the system launched." },
-    { metric: "Booked Out",  label: "Schedule Fill",  client: "HVAC client, GTA",           detail: "Booked solid through the shoulder seasons that used to be slow." },
-  ],
-  videoReviews: [],
   ctaHeadline: "Your Competitors Are Busy\nEvery Season. Are You?",
   ctaSubtext:
     "Let's build your HVAC growth system and make sure your business gets calls for AC, furnace, and emergency service all year long.",

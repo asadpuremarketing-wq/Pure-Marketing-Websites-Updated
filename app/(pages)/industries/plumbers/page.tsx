@@ -55,19 +55,6 @@ const config: IndustryFullConfig = {
   subheadline:
     "Paid ads, Google Maps visibility, AI search discoverability, and lead capture: one system that keeps plumbers fully booked with qualified work year-round.",
   heroCheckmarks: ["More Emergency Calls", "Consistent High-Value Jobs", "Never Slow in Off-Season"],
-  dashboard: {
-    url: "yourplumbingco.ca",
-    headline: "Fast. Reliable.",
-    headlineAccent: "Licensed Plumbers.",
-    tagline: "Emergency service available 24/7. Free estimates.",
-    cta: "Call a Plumber Now →",
-    sources: [
-      { label: "Google", val: "138" },
-      { label: "LSA", val: "96" },
-      { label: "Website", val: "38" },
-      { label: "Maps", val: "22" },
-    ],
-  },
   heroMetrics: [
     { label: "Lead Capture", val: "24/7", chg: "always on" },
     { label: "Service Area", val: "Canada-Wide", chg: "" },
@@ -115,13 +102,6 @@ const config: IndustryFullConfig = {
     { num: "03", icon: "Search",     title: "AI Search Discoverability",             desc: "City-specific service pages and clear, structured content that make it easy for homeowners and AI-powered search to find and recommend you." },
     { num: "04", icon: "Zap",        title: "Lead Capture & Conversion",             desc: "Conversion-first site with emergency call buttons and missed-call text-back, so every warm lead is captured instantly instead of booking a competitor." },
   ],
-  resultsHeadline: "What Plumbing Clients Tell Us",
-  results: [
-    { metric: "More Calls",  label: "Weekly Call Volume", client: "Plumbing client, Hamilton area", detail: "Went from word-of-mouth only to a steady stream of qualified calls every week from Google." },
-    { metric: "Booked Out",  label: "Schedule Fill",      client: "Plumbing client, Ontario",       detail: "Booked solid weeks in advance after the system launched, up from an unpredictable schedule." },
-    { metric: "More Jobs",   label: "Jobs Booked",        client: "Plumbing client, GTA",           detail: "A consistent flow of drain, install, and emergency jobs booked directly from the system." },
-  ],
-  videoReviews: [],
   ctaHeadline: "Every Search Is a Job\nYou Could Be Winning.",
   ctaSubtext:
     "Let's build your plumbing growth system and make sure your business shows up first when homeowners need a plumber right now.",

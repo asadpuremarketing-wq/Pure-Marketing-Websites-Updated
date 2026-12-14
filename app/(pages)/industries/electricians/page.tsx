@@ -55,19 +55,6 @@ const config: IndustryFullConfig = {
   subheadline:
     "Paid ads, Google Maps visibility, AI search discoverability, and lead capture: unified into one predictable lead generation system built exclusively for electricians.",
   heroCheckmarks: ["More Service Calls", "Higher-Value Panels & Installs", "Fully Booked Schedule"],
-  dashboard: {
-    url: "yourelectricalco.ca",
-    headline: "Powering Homes.",
-    headlineAccent: "Trusted Electricians.",
-    tagline: "Licensed & insured. Emergency service available.",
-    cta: "Book an Electrician →",
-    sources: [
-      { label: "Google", val: "142" },
-      { label: "LSA", val: "89" },
-      { label: "Website", val: "41" },
-      { label: "Maps", val: "28" },
-    ],
-  },
   heroMetrics: [
     { label: "Lead Capture", val: "24/7", chg: "always on" },
     { label: "Service Area", val: "Canada-Wide", chg: "" },
@@ -115,13 +102,6 @@ const config: IndustryFullConfig = {
     { num: "03", icon: "Search",     title: "AI Search Discoverability",             desc: "Clear service-area pages and structured content so homeowners and AI assistants alike can find and recommend you for panel, wiring, and EV charger work." },
     { num: "04", icon: "Zap",        title: "Lead Capture & Conversion",             desc: "Fast, mobile-first site with emergency call buttons and instant follow-up, so every enquiry is captured before they call a competitor." },
   ],
-  resultsHeadline: "What Electrician Clients Tell Us",
-  results: [
-    { metric: "More Calls",  label: "Weekly Call Volume",  client: "Electrician client, Hamilton area", detail: "Went from a trickle of referral calls to a steady stream of qualified calls every week, now booked out well in advance." },
-    { metric: "More Jobs",   label: "Jobs Booked",         client: "Electrician client, GTA",            detail: "A consistent flow of panel upgrade and install jobs booked directly from the system, month over month." },
-    { metric: "Booked Out",  label: "Schedule Fill",       client: "Electrician client, Ontario",        detail: "Booked solid weeks in advance after the system launched, instead of relying on word-of-mouth." },
-  ],
-  videoReviews: [],
   ctaHeadline: "Your Competitors Are Getting\nYour Customers.",
   ctaSubtext:
     "Let's build your growth system and put your electrical business in front of every homeowner searching for an electrician near you.",

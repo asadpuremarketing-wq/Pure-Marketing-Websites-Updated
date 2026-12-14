@@ -6,15 +6,12 @@ import type { Metadata } from "next";
 import CTABanner from "@/components/sections/CTABanner";
 import { ALL_POSTS, getPost } from "@/lib/blog-posts";
 
-import RestaurantsContent from "@/lib/blog-content/restaurants";
 import ElectriciansContent from "@/lib/blog-content/electricians";
 import PlumbersContent from "@/lib/blog-content/plumbers";
 import HvacContent from "@/lib/blog-content/hvac";
 import PaintersContent from "@/lib/blog-content/painters";
 import GeneralContractorsContent from "@/lib/blog-content/general-contractors";
-import RealEstateContent from "@/lib/blog-content/real-estate";
 import LocksmithsContent from "@/lib/blog-content/locksmiths";
-import LandscapersContent from "@/lib/blog-content/landscapers";
 import RoofingContent from "@/lib/blog-content/roofing";
 import ExteriorServicesContent from "@/lib/blog-content/exterior-services";
 
@@ -27,15 +24,12 @@ function isoDate(d: string) {
 }
 
 const BLOG_CONTENT: Record<string, React.ComponentType> = {
-  "gta-restaurant-marketing-guide": RestaurantsContent,
   "how-electricians-get-more-leads": ElectriciansContent,
   "plumbing-business-emergency-calls": PlumbersContent,
   "hvac-year-round-leads": HvacContent,
   "painting-company-marketing": PaintersContent,
   "general-contractor-90-day-plan": GeneralContractorsContent,
-  "real-estate-agent-video-marketing": RealEstateContent,
   "locksmith-google-ads-strategy": LocksmithsContent,
-  "landscaping-company-lead-generation": LandscapersContent,
   "roofing-company-storm-season-leads": RoofingContent,
   "exterior-siding-contractor-lead-generation": ExteriorServicesContent,
 };

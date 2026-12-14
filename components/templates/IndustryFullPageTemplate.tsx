@@ -106,14 +106,6 @@ export interface IndustryFullConfig {
   headlineAccent: string;
   subheadline: string;
   heroCheckmarks: [string, string, string];
-  dashboard: {
-    url: string;
-    headline: string;
-    headlineAccent: string;
-    tagline: string;
-    cta: string;
-    sources: { label: string; val: string }[];
-  };
   heroMetrics: { label: string; val: string; chg: string }[];
 
   // Stats band
@@ -134,10 +126,6 @@ export interface IndustryFullConfig {
   // 9-step growth system
   growthSteps: { num: string; icon: string; title: string; desc: string }[];
 
-  // Results/testimonials
-  resultsHeadline: string;
-  results: { metric: string; label: string; client: string; detail: string }[];
-  videoReviews: { name: string; company: string; result: string; dur: string }[];
 
   // Deliverables (optional, falls back to shared defaults)
   deliverables?: { icon: string; title: string; desc: string }[];

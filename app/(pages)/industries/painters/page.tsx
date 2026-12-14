@@ -59,19 +59,6 @@ const config: IndustryFullConfig = {
     "Higher-Value Commercial Jobs",
     "Consistent Quote Requests",
   ],
-  dashboard: {
-    url: "yourpaintingco.ca",
-    headline: "Flawless Finishes.",
-    headlineAccent: "Every Time.",
-    tagline: "Interior, exterior & commercial painting. Free estimates.",
-    cta: "Get a Free Quote →",
-    sources: [
-      { label: "Google", val: "124" },
-      { label: "Meta", val: "88" },
-      { label: "Website", val: "46" },
-      { label: "Maps", val: "21" },
-    ],
-  },
   heroMetrics: [
     { label: "Lead Capture", val: "24/7", chg: "always on" },
     { label: "Service Area", val: "Canada-Wide", chg: "" },
@@ -119,13 +106,6 @@ const config: IndustryFullConfig = {
     { num: "03", icon: "Search",     title: "AI Search Discoverability",             desc: "Service-area and paint-type content that makes it easy for homeowners and AI-powered search to find and recommend your work." },
     { num: "04", icon: "Zap",        title: "Lead Capture & Conversion",             desc: "Online quote forms and instant automated follow-up after every request, so leads stay warm until they book instead of going to whoever responded first." },
   ],
-  resultsHeadline: "What Painting Clients Tell Us",
-  results: [
-    { metric: "More Quotes", label: "Quote Requests", client: "Painting client, Hamilton area", detail: "From inconsistent referrals to a steady stream of quote requests every month." },
-    { metric: "More Projects", label: "Projects Booked", client: "Painting client, Ontario", detail: "A consistent flow of residential and commercial projects booked directly from the system." },
-    { metric: "Booked Out",   label: "Schedule Fill",    client: "Painting client, GTA",      detail: "Booked weeks out in advance, with no more slow weeks since the system launched." },
-  ],
-  videoReviews: [],
   ctaHeadline: "Your Best Work Deserves\nto Be Found.",
   ctaSubtext:
     "Let's build your painting growth system and make sure homeowners see your before/after work before they call anyone else.",

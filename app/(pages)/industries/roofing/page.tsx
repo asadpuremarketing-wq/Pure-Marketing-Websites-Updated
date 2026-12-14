@@ -59,19 +59,6 @@ const config: IndustryFullConfig = {
     "Top Google & Maps Visibility",
     "Lead Capture for High-Value Jobs",
   ],
-  dashboard: {
-    url: "yourroofingco.ca",
-    headline: "Free Roof",
-    headlineAccent: "Inspection Today.",
-    tagline: "Re-roofs, repairs, and storm damage assessments. Licensed and insured.",
-    cta: "Request a Free Estimate →",
-    sources: [
-      { label: "Google", val: "142" },
-      { label: "LSA", val: "86" },
-      { label: "Maps", val: "47" },
-      { label: "Website", val: "33" },
-    ],
-  },
   heroMetrics: [
     { label: "Lead Capture", val: "24/7", chg: "always on" },
     { label: "Service Area", val: "Canada-Wide", chg: "" },
@@ -119,28 +106,6 @@ const config: IndustryFullConfig = {
     { num: "03", icon: "Search",     title: "AI Search Discoverability",             desc: "Service-area and project-type content that builds credibility between storms and helps homeowners find and trust you across traditional and AI-powered search." },
     { num: "04", icon: "Zap",        title: "Lead Capture & Conversion",             desc: "Clear estimate request forms and instant follow-up so a competing roofer doesn't get the job while you're on a ladder." },
   ],
-  resultsHeadline: "What Roofing Clients Tell Us",
-  results: [
-    {
-      metric: "More Estimates",
-      label: "Roof Estimate Requests",
-      client: "Roofing client, Ontario",
-      detail: "A steadier flow of estimate requests after the system launched, instead of relying on storm season alone.",
-    },
-    {
-      metric: "Top Rankings",
-      label: "Google Maps Visibility",
-      client: "Roofing client, GTA",
-      detail: "Improved Google Maps visibility for re-roof and repair searches in their service area.",
-    },
-    {
-      metric: "Faster Follow-Up",
-      label: "Lead Response Time",
-      client: "Roofing client, Canada",
-      detail: "Automated follow-up now reaches homeowners within minutes of an inquiry instead of hours.",
-    },
-  ],
-  videoReviews: [],
   ctaHeadline: "Your Next Roofing Job\nIs Searching for You Right Now.",
   ctaSubtext:
     "Let's build your local lead generation system so homeowners searching for a roofer in your area find you first.",

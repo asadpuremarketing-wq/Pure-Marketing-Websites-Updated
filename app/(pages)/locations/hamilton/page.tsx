@@ -85,7 +85,7 @@ const FAQ_SCHEMA = {
       name: "What industries does Pure Marketing serve in Hamilton?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Pure Marketing works with Hamilton electricians, plumbers, HVAC companies, painting contractors, general contractors, locksmiths, landscapers, restaurants, and real estate agents. We specialize exclusively in local service businesses, not e-commerce or national brands.",
+        text: "Pure Marketing works with Hamilton electricians, plumbers, HVAC companies, painting contractors, general contractors, locksmiths, roofers, and exterior cleaning companies. We specialize exclusively in local service businesses, not e-commerce or national brands.",
       },
     },
   ],
@@ -114,7 +114,7 @@ const config: CityConfig = {
     },
     {
       q: "What industries does Pure Marketing serve in Hamilton?",
-      a: "Electricians, plumbers, HVAC companies, painters, general contractors, locksmiths, landscapers, restaurants, and real estate agents. We only work with local service businesses, not e-commerce or national brands.",
+      a: "Electricians, plumbers, HVAC companies, painters, general contractors, locksmiths, roofers, and exterior cleaning companies. We only work with local service businesses, not e-commerce or national brands.",
     },
   ],
 };

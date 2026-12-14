@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/checkout/", "/checkout/success/"],
+        disallow: ["/api/"],
       },
       // Explicitly allow AI crawler user agents for GEO (Generative Engine Optimization)
       {
