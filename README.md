@@ -38,7 +38,6 @@ app/
   (pages)/results/      Client results (real clients only)
   api/contact/          Contact form → email
   api/book-call/        Call booking → Supabase + email; /slots lists free times
-  api/stripe/webhook/   Legacy: payment notification emails (see below)
   sitemap.ts, robots.ts SEO
 components/
   templates/            ServicePageTemplate, IndustryFullPageTemplate, CityPageTemplate, HubPage
@@ -84,9 +83,9 @@ GA4 events fired from the client:
 
 Mark `generate_lead` and `book_call` as key events in GA4.
 
-## Stripe (legacy)
+## Payments
 
-The site no longer sells anything online: `/checkout` redirects to `/contact`, and the checkout pages and session routes have been removed. `app/api/stripe/webhook` and the `stripe` package remain only to send notification emails for payments made through existing Stripe links. Delete both once no client is billed through Stripe.
+The site takes no payments: there is no Stripe or checkout code. Old `/checkout` URLs redirect to `/contact`.
 
 ## Deployment
 

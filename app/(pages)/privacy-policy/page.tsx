@@ -83,7 +83,6 @@ export default function PrivacyPolicyPage() {
               <li><strong>Supabase</strong>: storage of consultation bookings</li>
               <li><strong>Our email provider (SMTP)</strong>: sending and receiving form and booking emails</li>
               <li><strong>Google Meet</strong>: consultation calls</li>
-              <li><strong>Stripe</strong>: payment processing, where applicable</li>
               <li><strong>Vercel</strong>: website hosting</li>
             </ul>
             <p>Each of these services has their own privacy policies, which we encourage you to review.</p>
