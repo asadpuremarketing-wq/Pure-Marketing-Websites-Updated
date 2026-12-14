@@ -10,7 +10,7 @@ interface AutoCarouselProps {
   perPage?: number;
   /** Milliseconds between auto-advances (default 3500) */
   interval?: number;
-  /** Dark mode — changes dot/arrow colours */
+  /** Dark mode: changes dot/arrow colours */
   dark?: boolean;
 }
 

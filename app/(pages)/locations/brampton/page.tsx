@@ -85,7 +85,7 @@ const config: CityConfig = {
   region: "Greater Toronto Area",
   nearbyAreas: ["Mississauga", "Vaughan", "Caledon", "Toronto", "Bolton"],
   localContext:
-    "Brampton is one of Canada&apos;s fastest-growing cities. Pure Marketing helps Brampton local service businesses capture this growing demand with targeted digital marketing that generates consistent, qualified leads.",
+    "Brampton is one of Canada's fastest-growing cities. Pure Marketing helps Brampton local service businesses capture this growing demand with targeted digital marketing that generates consistent, qualified leads.",
   faq: [
     {
       q: "Does Pure Marketing serve Brampton businesses?",

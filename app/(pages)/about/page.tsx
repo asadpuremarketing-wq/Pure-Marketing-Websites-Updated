@@ -2,10 +2,10 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import {
-  MapPin,
-  CheckCircle2,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import CTABanner from "@/components/sections/CTABanner";
+import PageHero from "@/components/ui/PageHero";
+import BrandMark from "@/components/ui/BrandMark";
 
 const BASE = "https://www.puremarketing.ca";
 
@@ -28,32 +28,7 @@ const BREADCRUMB_SCHEMA = {
   ],
 };
 
-/* ─── Social icon SVGs ─────────────────────────────────────── */
-const InstagramIcon = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-  </svg>
-);
-const LinkedinIcon = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect width="4" height="12" x="2" y="9" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
-const FacebookIcon = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-  </svg>
-);
-
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import CTABanner from "@/components/sections/CTABanner";
-import PageHero from "@/components/ui/PageHero";
-
-/* ─── Data ─────────────────────────────────────────────────── */
+/* Data */
 
 const TEAM = [
   {
@@ -88,34 +63,30 @@ const SOCIAL_CHANNELS = [
     label: "Instagram",
     handle: "@puremarketing0",
     href: "https://www.instagram.com/puremarketing0",
-    icon: InstagramIcon,
     desc: "Client results & behind-the-scenes",
   },
   {
     label: "LinkedIn",
     handle: "Pure Marketing",
     href: "https://www.linkedin.com/company/pure-marketing0/",
-    icon: LinkedinIcon,
     desc: "Industry insights & case studies",
   },
   {
     label: "Facebook",
     handle: "Pure Marketing",
     href: "https://www.facebook.com/profile.php?id=61576684511407",
-    icon: FacebookIcon,
     desc: "Tips, news & local business wins",
   },
 ];
 
-/* ─── Animation helper ──────────────────────────────────────── */
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 28 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true as const },
-  transition: { duration: 0.55, delay },
-});
+const H2 = "text-[36px] md:text-[50px] font-bold leading-[1.02]";
 
-/* ─── Component ─────────────────────────────────────────────── */
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true as const, margin: "-60px" },
+  transition: { duration: 0.5, delay },
+});
 
 export default function About() {
   return (
@@ -123,130 +94,82 @@ export default function About() {
       <script id="about-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ABOUT_SCHEMA) }} />
       <script id="breadcrumb-about" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BREADCRUMB_SCHEMA) }} />
 
-      {/* HERO */}
       <PageHero
-        label="About Us"
+        label="About us"
         title="A Modern Marketing &"
         titleAccent="AI Automation Agency"
         subtitle="We started Pure Marketing because we saw too many great service businesses losing customers to competitors who simply showed up better online. Today we help businesses acquire customers, build stronger brands and automate customer communication."
         breadcrumbs={[{ label: "About" }]}
-        fadeToColor="#111111"
       />
 
-      {/* ── 2. OUR STORY ── white bg */}
-      <section className="bg-white py-24">
-        <div className="max-w-[1240px] mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      {/* Our story */}
+      <section className="bg-white py-24 md:py-28">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <motion.div {...fadeUp(0)} className="max-w-[760px] mb-14">
+            <p className="eyebrow mb-4">Our story</p>
+            <h2 className={`${H2} text-[#0d0d0d]`}>Built by marketers who understand the local grind.</h2>
+          </motion.div>
 
-            {/* Left: vertical timeline */}
-            <motion.div {...fadeUp(0)}>
-              <SectionLabel className="mb-4 block">Our Story</SectionLabel>
-              <h2 className="text-[30px] md:text-[38px] font-black text-[#080808] leading-tight mb-10">
-                Built by Marketers Who Understand the Local Grind
-              </h2>
-
-              <div className="relative">
-                {/* connector line */}
-                <div className="absolute left-4 top-4 bottom-4 w-0.5 bg-[#ebebeb]" />
-                <div className="space-y-8">
-                  {TIMELINE.map((item, i) => (
-                    <motion.div
-                      key={i}
-                      {...fadeUp(i * 0.1)}
-                      className="flex items-start gap-5"
-                    >
-                      <div className="relative flex-shrink-0 w-8 h-8 bg-accent-primary rounded-full flex items-center justify-center shadow-md shadow-accent-primary/30 z-10">
-                        <CheckCircle2 className="w-4 h-4 text-white" />
-                      </div>
-                      <div className="pt-1">
-                        <span className="text-xs font-black text-accent-primary uppercase tracking-widest">
-                          {item.year}
-                        </span>
-                        <p className="text-[#555] text-[15px] mt-0.5 leading-relaxed">
-                          {item.event}
-                        </p>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Right: story text + pull-quote + location badge */}
-            <motion.div {...fadeUp(0.15)} className="space-y-6">
-              <p className="text-[17px] text-[#555] leading-relaxed">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-20">
+            <motion.div {...fadeUp(0.05)} className="space-y-6">
+              <p className="text-[18px] text-[#333] leading-relaxed">
                 We started working with local service businesses and quickly realized that most marketing agencies treat them as an afterthought. Cookie-cutter websites, generic ads, and zero understanding of how contractors and trades actually get work booked.
               </p>
               <p className="text-[17px] text-[#555] leading-relaxed">
                 So we built our agency around three things that move the needle: lead generation and customer acquisition for contractors, electricians, plumbers, HVAC companies, roofers and similar trades; social media management that builds a professional, trusted brand; and AI automation that makes sure every customer call is answered and booked.
               </p>
 
-              {/* Dark pull-quote card */}
-              <div className="bg-[#0d0d0d] border border-white/10 border-l-4 border-l-accent-primary rounded-2xl p-6">
-                <p className="text-[17px] text-white italic leading-snug">
+              <blockquote className="border-l-4 border-[#E62222] pl-6 py-1 mt-10">
+                <p className="font-display text-[26px] md:text-[30px] font-semibold text-[#0d0d0d] leading-[1.15]">
                   &ldquo;Great service isn&apos;t enough if customers can&apos;t find you or can&apos;t reach you. We help businesses get found, earn trust, and never miss an opportunity.&rdquo;
                 </p>
-              </div>
+              </blockquote>
 
-              {/* Location badge */}
-              <div className="inline-flex items-center gap-2 bg-white border border-[#ebebeb] rounded-full px-4 py-2 shadow-sm">
-                <MapPin className="w-4 h-4 text-accent-primary" />
-                <span className="text-sm font-medium text-[#080808]">
-                  Based in Hamilton · Serving the GTA &amp; Beyond
-                </span>
-              </div>
+              <p className="text-[14px] text-[#777] pt-2">Based in Hamilton, Ontario. Serving the GTA and beyond.</p>
             </motion.div>
+
+            <motion.ol {...fadeUp(0.1)} className="border-t-2 border-[#0d0d0d] self-start">
+              {TIMELINE.map((item, i) => (
+                <li key={i} className="grid grid-cols-[72px_1fr] gap-x-4 border-b border-[#dedede] py-5">
+                  <span className="font-display text-[22px] font-bold text-[#E62222] leading-none pt-0.5">{item.year}</span>
+                  <p className="text-[15.5px] text-[#333] leading-relaxed">{item.event}</p>
+                </li>
+              ))}
+            </motion.ol>
           </div>
         </div>
       </section>
 
-      {/* ── 3. MEET THE TEAM ── #f5f5f5 bg */}
-      <section className="bg-[#f5f5f5] py-24">
-        <div className="max-w-[1240px] mx-auto px-6">
-          <div className="flex flex-col items-center text-center mb-14">
-            <motion.div {...fadeUp(0)} className="mb-3">
-              <SectionLabel>Our Team</SectionLabel>
+      {/* Team */}
+      <section className="bg-[#0b0b0b] text-white py-24 md:py-28">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-16 items-end mb-14">
+            <motion.div {...fadeUp(0)}>
+              <p className="eyebrow mb-4">Our team</p>
+              <h2 className={`${H2} text-white`}>The three people you&apos;ll actually work with.</h2>
             </motion.div>
-            <motion.h2
-              {...fadeUp(0.1)}
-              className="text-[30px] md:text-[40px] font-black text-[#080808] leading-tight"
-            >
-              The People Behind Your Growth
-            </motion.h2>
+            <motion.p {...fadeUp(0.1)} className="text-[16px] text-white/60 leading-relaxed max-w-[440px] md:pb-2">
+              No account managers in between. The people who plan your marketing are the same people who build it.
+            </motion.p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {TEAM.map((member, i) => (
-              <motion.div
-                key={i}
-                {...fadeUp(i * 0.12)}
-                className="bg-white border border-[#e8e8e8] rounded-2xl overflow-hidden flex flex-col group hover:shadow-xl hover:border-accent-primary/30 transition-all duration-300"
-              >
-                {/* Photo — 3:4 aspect ratio */}
-                <div
-                  className="relative w-full overflow-hidden bg-[#f0f0f0]"
-                  style={{ aspectRatio: "3/4" }}
-                >
+              <motion.div key={member.name} {...fadeUp(i * 0.08)} className="flex flex-col">
+                <div className="relative w-full overflow-hidden rounded-xl bg-[#1a1a1a]" style={{ aspectRatio: "4/5" }}>
+                  <BrandMark className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-[120%] text-[#E62222]/90" />
                   <Image
                     src={member.image}
                     alt={member.name}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover object-top"
                   />
                 </div>
-
-                {/* Info */}
-                <div className="p-6 flex flex-col flex-grow items-center text-center">
-                  <h3 className="font-black text-[18px] text-[#080808]">
-                    {member.name}
-                  </h3>
-                  <span className="text-sm font-semibold text-accent-primary mt-1 block">
-                    {member.role}
-                  </span>
-                  <p className="text-sm text-[#666] mt-3 leading-relaxed flex-grow">
-                    {member.bio}
-                  </p>
+                <div className="border-t border-white/15 mt-6 pt-5">
+                  <h3 className="text-[24px] font-bold text-white">{member.name}</h3>
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#E62222] mt-1">{member.role}</p>
+                  <p className="text-[15px] text-white/60 mt-4 leading-relaxed">{member.bio}</p>
                 </div>
               </motion.div>
             ))}
@@ -254,47 +177,40 @@ export default function About() {
         </div>
       </section>
 
-      {/* ── 4. FOLLOW US ── white bg */}
-      <section className="bg-white py-20">
-        <div className="max-w-[900px] mx-auto px-6">
-          <motion.div {...fadeUp(0)} className="text-center mb-10">
-            <SectionLabel className="mb-4 block">Follow Along</SectionLabel>
-            <h2 className="text-[26px] md:text-[34px] font-black text-[#080808] mb-3">
-              Stay Connected
-            </h2>
-            <p className="text-[#666] text-[16px] max-w-[480px] mx-auto">
+      {/* Follow along */}
+      <section className="bg-white py-20 md:py-24">
+        <div className="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-20">
+          <motion.div {...fadeUp(0)}>
+            <p className="eyebrow mb-4">Follow along</p>
+            <h2 className="text-[32px] md:text-[42px] font-bold leading-[1.05] text-[#0d0d0d]">Stay connected.</h2>
+            <p className="mt-5 text-[15px] text-[#555] leading-relaxed max-w-[380px]">
               Follow our journey, see client results, and get free marketing tips across our social channels.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {SOCIAL_CHANNELS.map((channel, i) => {
-              const Icon = channel.icon;
-              return (
-                <motion.a
-                  key={i}
-                  {...fadeUp(i * 0.1)}
+          <ul className="border-t border-[#dedede] self-start">
+            {SOCIAL_CHANNELS.map((channel) => (
+              <li key={channel.label}>
+                <a
                   href={channel.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-4 bg-[#fafafa] border border-[#ebebeb] rounded-2xl p-5 hover:border-accent-primary/30 hover:shadow-md transition-all duration-200 group"
+                  className="group grid grid-cols-[1fr_auto] sm:grid-cols-[160px_1fr_auto] gap-x-6 items-center border-b border-[#dedede] py-5"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-accent-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-accent-primary/20 transition-colors">
-                    <Icon className="w-5 h-5 text-accent-primary" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-black text-[#080808] text-sm group-hover:text-accent-primary transition-colors">{channel.label}</p>
-                    <p className="text-xs text-[#999] mt-0.5">{channel.handle}</p>
-                    <p className="text-xs text-[#666] mt-1.5">{channel.desc}</p>
-                  </div>
-                </motion.a>
-              );
-            })}
-          </div>
+                  <span className="font-display text-[22px] font-bold text-[#0d0d0d] group-hover:text-[#E62222] transition-colors">
+                    {channel.label}
+                  </span>
+                  <span className="hidden sm:block text-[14.5px] text-[#555]">
+                    {channel.desc} <span className="text-[#999]">· {channel.handle}</span>
+                  </span>
+                  <ArrowUpRight className="w-5 h-5 text-[#999] group-hover:text-[#E62222] transition-colors" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* CTA */}
       <CTABanner />
     </div>
   );

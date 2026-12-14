@@ -84,7 +84,7 @@ const config: CityConfig = {
   region: "Halton Region",
   nearbyAreas: ["Burlington", "Mississauga", "Milton", "Hamilton", "Brampton"],
   localContext:
-    "Oakville&apos;s high household income and growing population means residents actively seek premium local service providers. Pure Marketing helps Oakville businesses get found online and generate consistent, qualified leads.",
+    "Oakville's high household income and growing population means residents actively seek premium local service providers. Pure Marketing helps Oakville businesses get found online and generate consistent, qualified leads.",
   faq: [
     {
       q: "Does Pure Marketing serve Oakville businesses?",

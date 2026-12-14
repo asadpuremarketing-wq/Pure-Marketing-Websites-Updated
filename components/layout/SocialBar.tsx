@@ -37,7 +37,7 @@ export default function SocialBar() {
     <div className="bg-[#1a1a1a] text-white text-xs py-2 px-6 hidden md:block">
       <div className="max-w-[1200px] mx-auto flex items-center justify-between">
         <span className="text-[#999] text-xs">
-          Hamilton, Ontario - Serving all of Canada & USA
+          Hamilton, Ontario. Serving all of Canada.
         </span>
         <div className="flex items-center gap-5">
           <a href="tel:+16479512786" className="text-[#999] hover:text-white transition-colors">

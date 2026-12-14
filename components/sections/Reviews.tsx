@@ -3,18 +3,17 @@
 import { motion } from "framer-motion";
 import { Star, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
 
 /* Genuine Google reviews. Text is left unaltered. */
 const GOOGLE_REVIEWS = [
-  { name: "Eleanor Wilson",  badge: "",           time: "4 months ago", photo: "https://randomuser.me/api/portraits/women/68.jpg", text: "Gravity contractors referred me to them and they do a very good job." },
-  { name: "John Riadhh",     badge: "Local Guide", time: "4 months ago", photo: "https://randomuser.me/api/portraits/men/41.jpg",  text: "Asad was very professional in helping, definitely recommend their marketing team." },
-  { name: "John Williamson", badge: "",           time: "14 hours ago", photo: "https://randomuser.me/api/portraits/men/60.jpg",   text: "Fantastic business first class." },
-  { name: "Wade Beattie",    badge: "",           time: "7 months ago", photo: "https://randomuser.me/api/portraits/men/52.jpg",   text: "Great communication, and pricing." },
-  { name: "Dennis Aboagye",  badge: "",           time: "a month ago",  photo: "https://randomuser.me/api/portraits/men/32.jpg",   text: "Excellent social media management service! Very professional, creative, and always responsive. Highly recommend for anyone looking to grow their online presence." },
-  { name: "Unnati Oza",      badge: "Local Guide", time: "a month ago",  photo: "https://randomuser.me/api/portraits/women/44.jpg", text: "I have been dealing with Pure marketing from past 5-6 months. Asad has been handling my social media page and he has been very professional and easy to contact and connect when needed. I would recommend his service 100%." },
-  { name: "Benard Yeboah",   badge: "",           time: "a month ago",  photo: "https://randomuser.me/api/portraits/men/75.jpg",   text: "Asad does an excellent job managing my social media across multiple platforms. Reliable, and easy to work with." },
-  { name: "Negril 25",       badge: "",           time: "9 months ago", photo: "https://randomuser.me/api/portraits/men/88.jpg",   text: "Asad was very professional and patient while working with me. He helped me to create my Website for my healthcare business. He also helped with creating business cards and pamphlets. I am very happy with the outcome and I will continue to use him for Social Media services. I highly recommend him." },
+  { name: "Eleanor Wilson",  badge: "",           time: "4 months ago", text: "Gravity contractors referred me to them and they do a very good job." },
+  { name: "John Riadhh",     badge: "Local Guide", time: "4 months ago", text: "Asad was very professional in helping, definitely recommend their marketing team." },
+  { name: "John Williamson", badge: "",           time: "14 hours ago", text: "Fantastic business first class." },
+  { name: "Wade Beattie",    badge: "",           time: "7 months ago", text: "Great communication, and pricing." },
+  { name: "Dennis Aboagye",  badge: "",           time: "a month ago",  text: "Excellent social media management service! Very professional, creative, and always responsive. Highly recommend for anyone looking to grow their online presence." },
+  { name: "Unnati Oza",      badge: "Local Guide", time: "a month ago",  text: "I have been dealing with Pure marketing from past 5-6 months. Asad has been handling my social media page and he has been very professional and easy to contact and connect when needed. I would recommend his service 100%." },
+  { name: "Benard Yeboah",   badge: "",           time: "a month ago",  text: "Asad does an excellent job managing my social media across multiple platforms. Reliable, and easy to work with." },
+  { name: "Negril 25",       badge: "",           time: "9 months ago", text: "Asad was very professional and patient while working with me. He helped me to create my Website for my healthcare business. He also helped with creating business cards and pamphlets. I am very happy with the outcome and I will continue to use him for Social Media services. I highly recommend him." },
 ];
 
 const fadeUp = (delay = 0) => ({
@@ -47,29 +46,29 @@ function GoogleG() {
 
 export default function Reviews() {
   return (
-    <section className="bg-[#f7f7f7] py-24">
+    <section className="bg-white py-24 md:py-28">
 
       <div className="max-w-[1200px] mx-auto px-6">
 
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <motion.p {...fadeUp(0)} className="text-accent-primary text-xs font-bold uppercase tracking-widest mb-3">
+            <motion.p {...fadeUp(0)} className="eyebrow mb-3">
               Google Reviews
             </motion.p>
-            <motion.h2 {...fadeUp(0.1)} className="text-[28px] md:text-[40px] font-black text-[#0d0d0d] leading-tight">
-              What Our Clients Say
+            <motion.h2 {...fadeUp(0.1)} className="text-[38px] md:text-[54px] font-bold text-[#0d0d0d] leading-[1.02]">
+              What clients say on Google.
             </motion.h2>
           </div>
 
           <motion.div
             {...fadeUp(0.15)}
-            className="flex items-center gap-3 bg-white border border-[#e8e8e8] rounded-2xl px-5 py-3 shadow-sm flex-shrink-0 self-start md:self-auto"
+            className="flex items-center gap-3 border-y border-[#0d0d0d] px-1 py-3 flex-shrink-0 self-start md:self-auto"
           >
             <GoogleG />
             <div className="flex items-center gap-0.5">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-3.5 h-3.5 text-accent-primary" fill="currentColor" />
+                <Star key={i} className="w-3.5 h-3.5 text-[#FBBC05]" fill="currentColor" />
               ))}
             </div>
             <span className="text-[#0d0d0d] font-black text-base leading-none">5.0</span>
@@ -89,28 +88,23 @@ export default function Reviews() {
             <motion.div
               key={i}
               variants={cardVariant}
-              className="bg-white border border-[#e8e8e8] rounded-2xl p-6 flex flex-col hover:border-accent-primary/20 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+              className="bg-[#f6f5f3] rounded-xl p-7 flex flex-col"
             >
-              {/* Large quote character */}
-              <span className="text-[56px] font-black text-accent-primary leading-none select-none mb-2" style={{ lineHeight: 1 }}>
-                &ldquo;
-              </span>
-
               {/* Stars */}
               <div className="flex items-center gap-0.5 mb-4">
                 {[...Array(5)].map((_, j) => (
-                  <Star key={j} className="w-3.5 h-3.5 text-accent-primary" fill="currentColor" />
+                  <Star key={j} className="w-3.5 h-3.5 text-[#FBBC05]" fill="currentColor" />
                 ))}
               </div>
 
-              <p className="text-[14px] text-[#444] leading-relaxed flex-grow mb-6">
+              <p className="text-[17px] text-[#1f1f1f] leading-relaxed flex-grow mb-6">
                 {review.text}
               </p>
 
-              <div className="border-t border-[#f0f0f0] pt-4 flex items-center justify-between gap-3">
+              <div className="border-t border-[#e2e0dc] pt-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-full overflow-hidden ring-2 ring-accent-primary/15 ring-offset-1 ring-offset-white flex-shrink-0">
-                    <Image src={review.photo} alt={review.name} width={36} height={36} className="w-full h-full object-cover" />
+                  <div className="w-9 h-9 rounded-full bg-[#0d0d0d] text-white flex items-center justify-center text-[12px] font-semibold flex-shrink-0" aria-hidden>
+                    {review.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase()}
                   </div>
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-[#0d0d0d] truncate">{review.name}</p>

@@ -98,7 +98,7 @@ const config: CityConfig = {
   region: "Greater Hamilton Area",
   nearbyAreas: ["Ancaster", "Dundas", "Stoney Creek", "Waterdown", "Burlington", "Grimsby"],
   localContext:
-    "Hamilton&apos;s growing economy and strong trades community make it one of the best markets for local service businesses in Ontario. Pure Marketing is based here, which means we understand Hamilton&apos;s neighbourhoods, competition, and search behaviour better than any agency operating remotely.",
+    "Hamilton's growing economy and strong trades community make it one of the best markets for local service businesses in Ontario. Pure Marketing is based here, which means we understand Hamilton's neighbourhoods, competition, and search behaviour better than any agency operating remotely.",
   faq: [
     {
       q: "Is Pure Marketing based in Hamilton?",

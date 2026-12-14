@@ -217,7 +217,7 @@ function SocialProof() {
       <div className="max-w-[1200px] mx-auto px-6">
         <motion.div {...fadeUp(0)} className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <p className="text-accent-primary text-xs font-bold uppercase tracking-widest mb-3">Real Work, Real Clients</p>
+            <p className="eyebrow mb-3">Real Work, Real Clients</p>
             <h2 className="text-[30px] md:text-[40px] font-black text-text-primary leading-tight">Brands We Manage</h2>
           </div>
           <Link href="/portfolio" className="inline-flex items-center gap-2 text-sm font-semibold text-text-muted hover:text-accent-primary transition-colors">
@@ -258,7 +258,7 @@ function SocialProof() {
         </div>
 
         <motion.div {...fadeUp(0)} className="mb-8">
-          <p className="text-accent-primary text-xs font-bold uppercase tracking-widest mb-3">Google Reviews</p>
+          <p className="eyebrow mb-3">Google Reviews</p>
           <h2 className="text-[26px] md:text-[34px] font-black text-text-primary leading-tight">What Social Media Clients Say</h2>
         </motion.div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -296,22 +296,34 @@ export default function ServicePageTemplate({ config }: { config: ServicePageCon
         subtitle={config.hero.subtitle}
         breadcrumbs={[{ label: "Services", href: "/services" }, { label: service.shortName }]}
         fadeToColor="#111111"
+        actions={
+          <>
+            <Link href={contactHref} className="btn-primary inline-flex items-center justify-center gap-2">
+              Book a Free Consultation <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href={`${contactHref}&request=proposal`}
+              className="inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 font-semibold text-white border border-white/15 hover:border-white/35 hover:bg-white/[0.04] transition-all duration-300"
+            >
+              Request a Custom Proposal
+            </Link>
+          </>
+        }
       />
 
       {/* ── INTRO ── */}
       <section className="bg-[#111] py-20 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(#F06428 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
         <div className="relative z-10 max-w-[1200px] mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
             <motion.div {...fadeUp(0)}>
-              <h2 className="text-[28px] md:text-[36px] font-black text-white leading-tight mb-6">{config.intro.heading}</h2>
+              <h2 className="text-[34px] md:text-[46px] font-bold text-white leading-[1.02] mb-6">{config.intro.heading}</h2>
               {config.intro.paragraphs.map((p) => (
                 <p key={p.slice(0, 24)} className="text-[17px] text-white/65 leading-relaxed mb-5">{p}</p>
               ))}
               <div className="grid grid-cols-3 gap-5 py-7 my-8 border-y border-white/[0.08]">
                 {config.highlights.map((h) => (
                   <div key={h.label}>
-                    <span className="text-[26px] md:text-[32px] font-black text-white leading-none block">{h.value}</span>
+                    <span className="font-display text-[34px] md:text-[40px] font-bold text-white leading-none block">{h.value}</span>
                     <span className="text-white/45 text-[11px] mt-1.5 leading-tight block">{h.label}</span>
                   </div>
                 ))}
@@ -338,10 +350,12 @@ export default function ServicePageTemplate({ config }: { config: ServicePageCon
       {/* ── WHAT'S INCLUDED ── */}
       <section className="bg-white py-20">
         <div className="max-w-[1200px] mx-auto px-6">
-          <motion.div {...fadeUp(0)} className="text-center max-w-[720px] mx-auto mb-14">
-            <p className="text-accent-primary text-xs font-bold uppercase tracking-widest mb-3">{config.componentsLabel}</p>
-            <h2 className="text-[30px] md:text-[42px] font-black text-[#0d0d0d] leading-tight mb-4">{config.componentsHeading}</h2>
-            <p className="text-[16px] text-[#666] leading-relaxed">{config.componentsIntro}</p>
+          <motion.div {...fadeUp(0)} className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-16 items-end mb-14">
+            <div>
+              <p className="eyebrow mb-4">{config.componentsLabel}</p>
+              <h2 className="text-[36px] md:text-[50px] font-bold text-[#0d0d0d] leading-[1.02]">{config.componentsHeading}</h2>
+            </div>
+            <p className="text-[16px] text-[#5c5c5c] leading-relaxed md:pb-2 max-w-[480px]">{config.componentsIntro}</p>
           </motion.div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {config.components.map(({ icon, title, desc }, i) => {
@@ -366,11 +380,10 @@ export default function ServicePageTemplate({ config }: { config: ServicePageCon
 
       {/* ── BENEFITS ── */}
       <section className="bg-[#080808] py-20 relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px)", backgroundSize: "28px 28px", opacity: 0.04 }} />
         <div className="relative z-10 max-w-[1200px] mx-auto px-6">
-          <motion.div {...fadeUp(0)} className="text-center mb-14">
-            <p className="text-accent-primary text-xs font-bold uppercase tracking-widest mb-3">{config.benefitsLabel}</p>
-            <h2 className="text-[30px] md:text-[42px] font-black text-white leading-tight max-w-[760px] mx-auto">{config.benefitsHeading}</h2>
+          <motion.div {...fadeUp(0)} className="mb-14">
+            <p className="eyebrow mb-4">{config.benefitsLabel}</p>
+            <h2 className="text-[36px] md:text-[50px] font-bold text-white leading-[1.02] max-w-[760px]">{config.benefitsHeading}</h2>
           </motion.div>
           <div className={`grid grid-cols-1 sm:grid-cols-2 ${config.benefits.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} gap-5`}>
             {config.benefits.map(({ icon, title, desc }, i) => {
@@ -398,7 +411,7 @@ export default function ServicePageTemplate({ config }: { config: ServicePageCon
         <section className="bg-white py-20">
           <div className="max-w-[760px] mx-auto px-6 text-center">
             <motion.div {...fadeUp(0)}>
-              <p className="text-accent-primary text-xs font-bold uppercase tracking-widest mb-3">Hear It in Action</p>
+              <p className="eyebrow mb-3">Hear It in Action</p>
               <h2 className="text-[28px] md:text-[38px] font-black text-[#0d0d0d] leading-tight mb-4">{config.demo.title}</h2>
               <p className="text-[16px] text-[#666] leading-relaxed mb-8">{config.demo.caption}</p>
               <audio controls preload="none" src={config.demo.src} className="w-full">
@@ -415,13 +428,13 @@ export default function ServicePageTemplate({ config }: { config: ServicePageCon
 
       {/* ── WHO IT'S FOR ── */}
       <section className="bg-[#f7f7f7] py-20">
-        <div className="max-w-[1000px] mx-auto px-6 text-center">
+        <div className="max-w-[1200px] mx-auto px-6">
           <motion.div {...fadeUp(0)}>
-            <p className="text-accent-primary text-xs font-bold uppercase tracking-widest mb-3">Who It&apos;s For</p>
-            <h2 className="text-[28px] md:text-[38px] font-black text-[#0d0d0d] leading-tight mb-4">{config.audienceHeading}</h2>
-            <p className="text-[16px] text-[#666] leading-relaxed max-w-[640px] mx-auto mb-10">{config.audienceIntro}</p>
+            <p className="eyebrow mb-4">Who it&apos;s for</p>
+            <h2 className="text-[36px] md:text-[50px] font-bold text-[#0d0d0d] leading-[1.02] mb-5 max-w-[820px]">{config.audienceHeading}</h2>
+            <p className="text-[16px] text-[#5c5c5c] leading-relaxed max-w-[640px] mb-10">{config.audienceIntro}</p>
           </motion.div>
-          <motion.div {...fadeUp(0.1)} className="flex flex-wrap justify-center gap-3">
+          <motion.div {...fadeUp(0.1)} className="flex flex-wrap gap-3">
             {config.audience.map((a) =>
               a.href ? (
                 <Link
@@ -444,9 +457,9 @@ export default function ServicePageTemplate({ config }: { config: ServicePageCon
       {/* ── PROCESS ── */}
       <section className="bg-white py-20">
         <div className="max-w-[1200px] mx-auto px-6">
-          <motion.div {...fadeUp(0)} className="text-center mb-14">
-            <p className="text-accent-primary text-xs font-bold uppercase tracking-widest mb-3">How It Works</p>
-            <h2 className="text-[30px] md:text-[40px] font-black text-[#0d0d0d] leading-tight">From Consultation to Launch</h2>
+          <motion.div {...fadeUp(0)} className="mb-14">
+            <p className="eyebrow mb-4">How it works</p>
+            <h2 className="text-[36px] md:text-[50px] font-bold text-[#0d0d0d] leading-[1.02]">From consultation to launch.</h2>
           </motion.div>
           <div className="relative">
             <div className="hidden lg:block absolute top-[40px] left-[calc(12.5%+4px)] right-[calc(12.5%+4px)] h-px border-t-2 border-dashed border-accent-primary/30 z-0 pointer-events-none" />
@@ -479,11 +492,11 @@ export default function ServicePageTemplate({ config }: { config: ServicePageCon
 
       {/* ── FAQ ── */}
       <section className="bg-[#f7f7f7] py-20">
-        <div className="max-w-[760px] mx-auto px-6">
-          <motion.div {...fadeUp(0)} className="text-center mb-12">
-            <p className="text-accent-primary text-xs font-bold uppercase tracking-widest mb-3">FAQ</p>
-            <h2 className="text-[30px] md:text-[38px] font-black text-[#0d0d0d] leading-tight">
-              {service.shortName}: Common Questions
+        <div className="max-w-[860px] mx-auto px-6">
+          <motion.div {...fadeUp(0)} className="mb-12">
+            <p className="eyebrow mb-4">FAQ</p>
+            <h2 className="text-[36px] md:text-[50px] font-bold text-[#0d0d0d] leading-[1.02]">
+              {service.shortName}: common questions
             </h2>
           </motion.div>
           {config.faqs.map((faq) => (
@@ -494,10 +507,10 @@ export default function ServicePageTemplate({ config }: { config: ServicePageCon
 
       {/* ── RELATED SERVICES ── */}
       <section className="bg-white py-20 border-t border-[#ebebeb]">
-        <div className="max-w-[1000px] mx-auto px-6">
-          <motion.div {...fadeUp(0)} className="text-center mb-10">
-            <p className="text-accent-primary text-xs font-bold uppercase tracking-widest mb-3">Works Even Better Together</p>
-            <h2 className="text-[26px] md:text-[34px] font-black text-[#0d0d0d] leading-tight">Our Other Core Services</h2>
+        <div className="max-w-[1200px] mx-auto px-6">
+          <motion.div {...fadeUp(0)} className="mb-10">
+            <p className="eyebrow mb-4">Works even better together</p>
+            <h2 className="text-[32px] md:text-[42px] font-bold text-[#0d0d0d] leading-[1.02]">Our other core services</h2>
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {related.map((s, i) => {

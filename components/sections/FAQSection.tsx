@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
 
 export default function FAQSection({
   faqs,
   label = "FAQ",
-  heading = "Frequently Asked Questions",
+  heading = "Questions we get asked a lot",
 }: {
   faqs: { q: string; a: string }[];
   label?: string;
@@ -16,44 +17,53 @@ export default function FAQSection({
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className="bg-[#f7f7f7] py-24">
-      <div className="max-w-[800px] mx-auto px-6">
-        <div className="text-center mb-12">
-          <p className="text-accent-primary text-xs font-bold uppercase tracking-widest mb-3">{label}</p>
-          <h2 className="text-[30px] md:text-[40px] font-black text-[#0d0d0d] leading-tight">{heading}</h2>
+    <section className="bg-[#f4f3f1] py-24 md:py-28">
+      <div className="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-10 lg:gap-20">
+        <div className="lg:sticky lg:top-28 self-start">
+          <p className="eyebrow mb-4">{label}</p>
+          <h2 className="text-[36px] md:text-[48px] font-bold text-[#0d0d0d] leading-[1.02]">{heading}</h2>
+          <p className="mt-5 text-[15px] text-[#5c5c5c] leading-relaxed max-w-[340px]">
+            Something else on your mind?{" "}
+            <Link href="/contact" className="text-[#0d0d0d] font-semibold underline decoration-[#E62222] decoration-2 underline-offset-4 hover:text-[#E62222]">
+              Ask us directly
+            </Link>
+            .
+          </p>
         </div>
-        {faqs.map((faq, i) => {
-          const isOpen = open === i;
-          return (
-            <div
-              key={faq.q}
-              className={`rounded-xl mb-3 overflow-hidden bg-white transition-all duration-200 ${
-                isOpen ? "border border-accent-primary/30 border-l-[3px] border-l-accent-primary" : "border border-[#e8e8e8]"
-              }`}
-            >
-              <button
-                onClick={() => setOpen(isOpen ? null : i)}
-                aria-expanded={isOpen}
-                className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left group"
-              >
-                <h3 className="font-semibold text-[16px] text-[#0d0d0d] group-hover:text-accent-primary transition-colors">{faq.q}</h3>
-                <ChevronDown className={`w-5 h-5 text-[#999] flex-shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
-              </button>
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.25 }}
-                  >
-                    <p className="px-6 pb-5 pt-1 text-[15px] text-[#555] leading-relaxed">{faq.a}</p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          );
-        })}
+
+        <div className="border-t border-[#0d0d0d]">
+          {faqs.map((faq, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={faq.q} className="border-b border-[#dcdad6]">
+                <button
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  aria-expanded={isOpen}
+                  className="w-full py-5 flex items-start justify-between gap-6 text-left group"
+                >
+                  <h3 className="font-semibold text-[19px] leading-snug text-[#0d0d0d] group-hover:text-[#E62222] transition-colors">
+                    {faq.q}
+                  </h3>
+                  <Plus
+                    className={`w-5 h-5 mt-1 flex-shrink-0 transition-transform duration-200 ${isOpen ? "rotate-45 text-[#E62222]" : "text-[#0d0d0d]"}`}
+                  />
+                </button>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.22 }}
+                    >
+                      <p className="pb-6 pr-10 text-[15.5px] text-[#4a4a4a] leading-relaxed">{faq.a}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

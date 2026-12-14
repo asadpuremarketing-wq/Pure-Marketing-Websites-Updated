@@ -3,13 +3,14 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, Calendar, Check, Loader2 } from "lucide-react";
+import BrandMark from "@/components/ui/BrandMark";
 import { HONEYPOT_FIELD } from "@/lib/form-security";
 import { trackEvent } from "@/lib/analytics";
 
 const DAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-// 8:00 AM – 7:30 PM Toronto (Eastern) time — 24 slots
+// 8:00 AM – 7:30 PM Toronto (Eastern) time: 24 slots
 const TIME_SLOTS = [
   "8:00 AM", "8:30 AM",
   "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM",
@@ -166,7 +167,7 @@ export default function BookCallModal({ isOpen, onClose, defaultDate }: Props) {
             exit={{ scale: 0.95, opacity: 0, y: 12 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[480px] bg-[#0d0d0d] border border-white/[0.10] rounded-3xl overflow-hidden shadow-2xl"
+            className="relative w-full max-w-[480px] bg-[#0b0b0b] border border-white/[0.12] rounded-xl overflow-hidden"
           >
             {/* Close */}
             <button
@@ -179,11 +180,9 @@ export default function BookCallModal({ isOpen, onClose, defaultDate }: Props) {
             {/* Header */}
             <div className="px-7 pt-7 pb-5 border-b border-white/[0.07]">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-9 h-9 rounded-xl bg-[#F06428] flex items-center justify-center flex-shrink-0">
-                  <Calendar className="w-[18px] h-[18px] text-white" />
-                </div>
+                <BrandMark className="w-6 text-[#E62222] flex-shrink-0" />
                 <div>
-                  <p className="text-white font-bold text-[16px] leading-tight">Book a Free 30-Min Call</p>
+                  <p className="font-display text-white font-bold text-[20px] leading-tight">Book a free 30-minute call</p>
                   <p className="text-white/35 text-[11px]">With Asad · Pure Marketing · Google Meet</p>
                 </div>
               </div>
@@ -193,7 +192,7 @@ export default function BookCallModal({ isOpen, onClose, defaultDate }: Props) {
                     <div
                       key={s}
                       className={`h-[3px] flex-1 rounded-full transition-all duration-300 ${
-                        s <= step ? "bg-[#F06428]" : "bg-white/[0.07]"
+                        s <= step ? "bg-[#E62222]" : "bg-white/[0.07]"
                       }`}
                     />
                   ))}
@@ -245,16 +244,16 @@ export default function BookCallModal({ isOpen, onClose, defaultDate }: Props) {
                         <button
                           key={i}
                           onClick={() => selectDate(d)}
-                          className={`flex flex-col items-center py-3 rounded-2xl border transition-all duration-200 ${
+                          className={`flex flex-col items-center py-3 rounded-md border transition-all duration-200 ${
                             sel
-                              ? "bg-[#F06428] border-[#F06428] shadow-lg shadow-[#F06428]/20"
-                              : "border-white/[0.07] bg-white/[0.02] hover:border-[#F06428]/40 cursor-pointer"
+                              ? "bg-[#E62222] border-[#E62222]"
+                              : "border-white/[0.07] bg-white/[0.02] hover:border-[#E62222]/40 cursor-pointer"
                           }`}
                         >
                           <span className={`text-[9px] font-bold uppercase tracking-wider ${sel ? "text-white/75" : "text-white/25"}`}>
                             {DAYS_SHORT[d.getDay()]}
                           </span>
-                          <span className={`text-[20px] font-black mt-0.5 leading-none ${sel ? "text-white" : "text-white/65"}`}>
+                          <span className={`font-display text-[22px] font-bold mt-0.5 leading-none ${sel ? "text-white" : "text-white/65"}`}>
                             {d.getDate()}
                           </span>
                           <span className={`text-[9px] mt-0.5 ${sel ? "text-white/65" : "text-white/22"}`}>
@@ -268,7 +267,7 @@ export default function BookCallModal({ isOpen, onClose, defaultDate }: Props) {
                   <button
                     onClick={() => selectedDate && setStep(2)}
                     disabled={!selectedDate || fetchingSlots}
-                    className="w-full bg-[#F06428] hover:bg-[#D9531E] text-white rounded-xl py-3.5 font-semibold text-[14px] disabled:opacity-35 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+                    className="w-full bg-[#E62222] hover:bg-[#C41C1C] text-white rounded-md py-3.5 font-semibold text-[14px] disabled:opacity-35 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
                   >
                     {fetchingSlots ? (
                       <>
@@ -300,7 +299,7 @@ export default function BookCallModal({ isOpen, onClose, defaultDate }: Props) {
                       Step 2 of 3 · Choose a time
                     </p>
                   </div>
-                  <p className="text-[#F06428] text-[12px] font-semibold mb-4 ml-6">
+                  <p className="text-[#E62222] text-[12px] font-semibold mb-4 ml-6">
                     {selectedDate ? fmtDate(selectedDate) : ""} · All times Toronto (EST)
                   </p>
 
@@ -325,12 +324,12 @@ export default function BookCallModal({ isOpen, onClose, defaultDate }: Props) {
                             key={slot}
                             onClick={() => !taken && setSelectedTime(slot)}
                             disabled={taken}
-                            className={`py-2.5 rounded-xl border text-[12px] font-medium transition-all duration-150 ${
+                            className={`py-2.5 rounded-md border text-[12px] font-medium transition-all duration-150 ${
                               taken
                                 ? "border-white/[0.04] text-white/15 cursor-not-allowed bg-white/[0.01] line-through"
                                 : sel
-                                ? "bg-[#F06428] border-[#F06428] text-white shadow-md"
-                                : "border-white/[0.07] text-white/50 hover:border-[#F06428]/40 hover:text-white/80 bg-white/[0.02] cursor-pointer"
+                                ? "bg-[#E62222] border-[#E62222] text-white shadow-md"
+                                : "border-white/[0.07] text-white/50 hover:border-[#E62222]/40 hover:text-white/80 bg-white/[0.02] cursor-pointer"
                             }`}
                           >
                             {slot}
@@ -343,7 +342,7 @@ export default function BookCallModal({ isOpen, onClose, defaultDate }: Props) {
                   <button
                     onClick={() => { setError(null); if (selectedTime) setStep(3); }}
                     disabled={!selectedTime || fetchingSlots}
-                    className="w-full bg-[#F06428] hover:bg-[#D9531E] text-white rounded-xl py-3.5 font-semibold text-[14px] disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
+                    className="w-full bg-[#E62222] hover:bg-[#C41C1C] text-white rounded-md py-3.5 font-semibold text-[14px] disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
                   >
                     Continue
                   </button>
@@ -370,7 +369,7 @@ export default function BookCallModal({ isOpen, onClose, defaultDate }: Props) {
                   </div>
 
                   <div className="flex items-center gap-2.5 bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 mb-5 mt-3">
-                    <Calendar className="w-3.5 h-3.5 text-[#F06428] flex-shrink-0" />
+                    <Calendar className="w-3.5 h-3.5 text-[#E62222] flex-shrink-0" />
                     <span className="text-white/50 text-[12px]">
                       {selectedDate ? fmtDate(selectedDate) : ""} at {selectedTime} EST
                     </span>
@@ -394,7 +393,7 @@ export default function BookCallModal({ isOpen, onClose, defaultDate }: Props) {
                           placeholder={placeholder}
                           value={form[key]}
                           onChange={(e) => setForm({ ...form, [key]: e.target.value })}
-                          className="w-full bg-white/[0.03] border border-white/[0.08] rounded-xl px-4 py-2.5 text-white placeholder-white/20 text-[14px] focus:outline-none focus:border-[#F06428]/50 transition-colors"
+                          className="w-full bg-white/[0.03] border border-white/[0.08] rounded-md px-4 py-2.5 text-white placeholder-white/20 text-[14px] focus:outline-none focus:border-[#E62222]/50 transition-colors"
                         />
                       </div>
                     ))}
@@ -405,7 +404,7 @@ export default function BookCallModal({ isOpen, onClose, defaultDate }: Props) {
                   <button
                     onClick={submit}
                     disabled={loading}
-                    className="w-full bg-[#F06428] hover:bg-[#D9531E] text-white rounded-xl py-3.5 font-semibold text-[14px] disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
+                    className="w-full bg-[#E62222] hover:bg-[#C41C1C] text-white rounded-md py-3.5 font-semibold text-[14px] disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
                   >
                     {loading ? (
                       <>
@@ -431,8 +430,8 @@ export default function BookCallModal({ isOpen, onClose, defaultDate }: Props) {
                   transition={{ duration: 0.22 }}
                   className="px-7 py-8 text-center"
                 >
-                  <div className="w-14 h-14 bg-[#F06428]/10 border border-[#F06428]/25 rounded-2xl flex items-center justify-center mx-auto mb-5">
-                    <Check className="w-7 h-7 text-[#F06428]" />
+                  <div className="w-14 h-14 bg-[#E62222]/10 border border-[#E62222]/25 rounded-full flex items-center justify-center mx-auto mb-5">
+                    <Check className="w-7 h-7 text-[#E62222]" />
                   </div>
                   <h3 className="text-[22px] font-bold text-white mb-2">You&apos;re booked!</h3>
                   <p className="text-white/50 text-[14px] mb-1">
@@ -446,14 +445,14 @@ export default function BookCallModal({ isOpen, onClose, defaultDate }: Props) {
                       "A customized proposal after the call",
                     ].map((item, i) => (
                       <div key={i} className="flex items-start gap-2.5">
-                        <Check className="w-3.5 h-3.5 text-[#F06428] mt-0.5 flex-shrink-0" />
+                        <Check className="w-3.5 h-3.5 text-[#E62222] mt-0.5 flex-shrink-0" />
                         <span className="text-white/55 text-[12px]">{item}</span>
                       </div>
                     ))}
                   </div>
                   <button
                     onClick={close}
-                    className="w-full border border-white/[0.10] text-white/50 rounded-xl py-3 text-sm hover:border-white/25 hover:text-white/80 transition-colors"
+                    className="w-full border border-white/[0.10] text-white/50 rounded-md py-3 text-sm hover:border-white/25 hover:text-white/80 transition-colors"
                   >
                     Close
                   </button>

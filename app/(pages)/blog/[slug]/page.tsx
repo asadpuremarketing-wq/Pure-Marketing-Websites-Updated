@@ -116,19 +116,15 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
       <script id={`breadcrumb-schema-${post.slug}`} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* POST HERO */}
-      <section className="relative bg-[#111] pt-[100px] pb-14 md:pt-[120px] md:pb-20 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#1a1a1a] via-[#111] to-[#0a0a0a]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_20%_50%,_rgba(240,100,40,0.08),_transparent)]" />
-        <div className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: "radial-gradient(#F06428 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
-        <div className="absolute bottom-0 left-0 right-0 h-12" style={{ background: "linear-gradient(to top, #ffffff, transparent)" }} />
+      <section className="relative bg-[#0b0b0b] pt-32 pb-14 md:pb-16 overflow-hidden border-b border-white/[0.06]">
 
         <div className="relative z-10 max-w-[1000px] mx-auto px-6 w-full">
-          <Link href="/blog" className="inline-flex items-center text-accent-primary text-sm font-medium hover:underline mb-8">
+          <Link href="/blog" className="inline-flex items-center text-white/60 text-sm font-medium hover:text-white transition-colors mb-8">
             <ArrowLeft className="w-4 h-4 mr-2" /> Back to Blog
           </Link>
 
-          <span className="text-accent-primary text-xs font-semibold uppercase tracking-widest mb-4 block">{post.category}</span>
-          <h1 className="font-serif text-[32px] md:text-[48px] text-white leading-tight mb-6 max-w-[800px]">
+          <span className="eyebrow mb-4 block">{post.category}</span>
+          <h1 className="text-[36px] md:text-[56px] font-bold text-white leading-[1.02] mb-6 max-w-[860px]">
             {post.title}
           </h1>
           <p className="text-[17px] text-white/60 max-w-[680px] leading-relaxed mb-10">
@@ -138,7 +134,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           <div className="flex flex-wrap items-center border-t border-white/10 pt-6">
             <div className="flex items-center gap-6 text-sm text-white/50">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-accent-primary flex items-center justify-center text-white text-xs font-bold flex-shrink-0">AS</div>
+                <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white text-xs font-bold flex-shrink-0">AS</div>
                 <span className="font-medium text-white/80">{post.author}</span>
               </div>
               <span className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5" /> {post.date}</span>
@@ -150,7 +146,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
 
       <div className="bg-background-primary pb-20">
         <div className="max-w-[1000px] mx-auto px-6 w-full pt-12">
-          <div className="relative w-full aspect-video md:aspect-[21/9] max-h-[500px] rounded-2xl overflow-hidden mb-16 shadow-lg border border-border">
+          <div className="relative w-full aspect-video md:aspect-[21/9] max-h-[500px] rounded-xl overflow-hidden mb-14 border border-[#dedede]">
             <Image
               src={post.image}
               alt={post.imageAlt}
@@ -172,19 +168,20 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             </div>
 
             {/* CTA BOX */}
-            <div className="mt-14 bg-accent-primary/10 border border-accent-primary/20 rounded-2xl p-8 md:p-10">
-              <h3 className="font-serif text-[24px] text-text-primary mb-3">{post.ctaTitle}</h3>
-              <p className="text-text-secondary mb-6">{post.ctaDesc}</p>
-              <Link href="/contact" className="btn-primary inline-block">Book a Free Consultation</Link>
+            <div className="mt-14 bg-[#0b0b0b] text-white rounded-xl p-8 md:p-10">
+              <p className="eyebrow mb-3">Free consultation</p>
+              <h3 className="text-[28px] font-bold leading-tight mb-3 text-white">{post.ctaTitle}</h3>
+              <p className="text-white/65 mb-7 leading-relaxed">{post.ctaDesc}</p>
+              <Link href="/contact" className="inline-flex items-center gap-2 bg-[#E62222] text-white rounded-md px-6 py-3.5 font-semibold text-[15px] hover:bg-[#C41C1C] transition-colors">Book a Free Consultation</Link>
             </div>
 
             {/* AUTHOR */}
             <div className="border-t border-border mt-14 pt-10">
-              <h3 className="font-serif text-[24px] text-text-primary mb-6">About the Author</h3>
-              <div className="bg-background-card border border-border rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center sm:items-start">
-                <div className="w-20 h-20 rounded-full bg-accent-primary flex items-center justify-center text-white text-2xl font-bold flex-shrink-0">AS</div>
+              <p className="eyebrow mb-6">About the author</p>
+              <div className="flex flex-col sm:flex-row gap-6 items-start">
+                <div className="w-16 h-16 rounded-full bg-[#0d0d0d] flex items-center justify-center text-white text-2xl font-bold flex-shrink-0">AS</div>
                 <div>
-                  <h4 className="font-semibold text-lg text-text-primary">Asad Saif</h4>
+                  <h4 className="font-display text-[22px] font-bold text-[#0d0d0d]">Asad Saif</h4>
                   <p className="text-sm text-accent-primary mb-3">Founder, Pure Marketing</p>
                   <p className="text-sm text-text-secondary leading-relaxed">
                     Asad founded Pure Marketing after seeing local businesses in Hamilton and the GTA lose customers to competitors with better online presence. Pure Marketing works exclusively with local service businesses to build marketing systems that generate consistent, measurable growth.
@@ -199,30 +196,30 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             <div className="sticky top-32">
 
               {/* Table of Contents */}
-              <div className="bg-background-secondary rounded-2xl p-6 mb-8">
-                <h4 className="font-serif text-lg text-text-primary mb-4 border-b border-border pb-2">Table of Contents</h4>
+              <div className="border-t-2 border-[#0d0d0d] pt-5 mb-10">
+                <h4 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#777] mb-4">In this article</h4>
                 <ul className="space-y-3 text-sm text-text-secondary">
                   {post.toc.map((item) => (
-                    <li key={item} className="hover:text-accent-primary cursor-pointer transition-colors">{item}</li>
+                    <li key={item} className="text-[#333] leading-snug">{item}</li>
                   ))}
                 </ul>
               </div>
 
               {/* CTA Card */}
-              <div className="bg-background-card border border-accent-primary/30 rounded-2xl p-6 mb-8">
-                <p className="text-xs text-accent-primary uppercase font-semibold tracking-wider mb-2">Free Strategy Call</p>
-                <h4 className="font-serif text-lg text-text-primary mb-3">See What&apos;s Possible for Your Business</h4>
-                <p className="text-sm text-text-secondary mb-5 leading-relaxed">We will review your current online presence and show you where the biggest lead opportunities are.</p>
-                <Link href="/contact" className="btn-primary text-sm w-full text-center block">Book a Free Consultation</Link>
+              <div className="bg-[#0b0b0b] text-white rounded-xl p-6 mb-10">
+                <p className="eyebrow mb-3">Free strategy call</p>
+                <h4 className="text-[22px] font-bold leading-tight mb-3 text-white">See What&apos;s Possible for Your Business</h4>
+                <p className="text-sm text-white/60 mb-5 leading-relaxed">We will review your current online presence and show you where the biggest lead opportunities are.</p>
+                <Link href="/contact" className="block w-full text-center bg-[#E62222] text-white rounded-md px-5 py-3 font-semibold text-[14px] hover:bg-[#C41C1C] transition-colors">Book a Free Consultation</Link>
               </div>
 
               {/* Stats */}
-              <div className="bg-background-secondary rounded-2xl p-6">
-                <h4 className="font-serif text-lg text-text-primary mb-4">Key Stats</h4>
+              <div className="border-t-2 border-[#0d0d0d] pt-5">
+                <h4 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#777] mb-4">Key stats</h4>
                 <div className="space-y-4">
                   {post.stats.map((stat, i) => (
                     <div key={i} className={i < post.stats.length - 1 ? "border-b border-border pb-4" : ""}>
-                      <p className="text-2xl font-bold text-accent-primary">{stat.value}</p>
+                      <p className="font-display text-[30px] font-bold text-[#0d0d0d] leading-none">{stat.value}</p>
                       <p className="text-xs text-text-muted mt-1">{stat.label}</p>
                     </div>
                   ))}

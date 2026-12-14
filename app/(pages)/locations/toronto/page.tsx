@@ -86,7 +86,7 @@ const config: CityConfig = {
   region: "Greater Toronto Area",
   nearbyAreas: ["North York", "Scarborough", "Etobicoke", "Mississauga", "Markham"],
   localContext:
-    "Toronto&apos;s competitive market means your competitors are already running ads. Pure Marketing helps local service businesses in Toronto cut through the noise and generate consistent, qualified leads every month.",
+    "Toronto's competitive market means your competitors are already running ads. Pure Marketing helps local service businesses in Toronto cut through the noise and generate consistent, qualified leads every month.",
   faq: [
     {
       q: "Is Pure Marketing a Toronto digital marketing agency?",

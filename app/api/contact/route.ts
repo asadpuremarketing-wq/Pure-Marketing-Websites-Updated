@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
 
   try {
     await Promise.all([
-      // 1 — Notification to Pure Marketing
+      // 1: Notification to Pure Marketing
       transporter.sendMail({
         from: `"Pure Marketing Website" <${process.env.SMTP_USER}>`,
         to: "info@puremarketing.ca",
@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
         html: notificationEmail({ ...safe, strategyCall }),
       }),
 
-      // 2 — Confirmation to the person who submitted
+      // 2: Confirmation to the person who submitted
       transporter.sendMail({
         from: `"Pure Marketing" <${process.env.SMTP_USER}>`,
         to: email,
@@ -103,7 +103,7 @@ function notificationEmail({
 <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
 
   <!-- Header -->
-  <tr><td style="background:#F06428;border-radius:12px 12px 0 0;padding:28px 36px;">
+  <tr><td style="background:#E62222;border-radius:12px 12px 0 0;padding:28px 36px;">
     <h1 style="margin:0;color:#fff;font-size:22px;font-weight:700;">Pure Marketing</h1>
     <p style="margin:4px 0 0;color:rgba(255,255,255,0.8);font-size:13px;">🔔 New Lead from Website Contact Form</p>
   </td></tr>
@@ -111,25 +111,25 @@ function notificationEmail({
   <!-- Body -->
   <tr><td style="background:#ffffff;padding:36px;border:1px solid #e8e8e8;border-top:none;">
     <p style="margin:0 0 24px;color:#111;font-size:16px;font-weight:600;">
-      You have a new inquiry from <span style="color:#F06428;">${name}</span>
+      You have a new inquiry from <span style="color:#E62222;">${name}</span>
     </p>
 
     <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e8e8e8;border-radius:8px;overflow:hidden;margin-bottom:24px;">
       ${row("Name",     name)}
-      ${row("Email",    `<a href="mailto:${email}" style="color:#F06428;">${email}</a>`)}
-      ${row("Phone",    `<a href="tel:${phone}" style="color:#F06428;">${phone}</a>`)}
+      ${row("Email",    `<a href="mailto:${email}" style="color:#E62222;">${email}</a>`)}
+      ${row("Phone",    `<a href="tel:${phone}" style="color:#E62222;">${phone}</a>`)}
       ${row("Service", service || "Not specified")}
       ${row("Industry", industry)}
       ${row("Wants Proposal", strategyCall ? "✅ Yes" : "No")}
     </table>
 
-    <div style="background:#f9f9f9;border-left:4px solid #F06428;border-radius:0 8px 8px 0;padding:16px 20px;margin-bottom:28px;">
+    <div style="background:#f9f9f9;border-left:4px solid #E62222;border-radius:0 8px 8px 0;padding:16px 20px;margin-bottom:28px;">
       <p style="margin:0 0 6px;font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:0.5px;">Their Message</p>
       <p style="margin:0;color:#111;font-size:15px;line-height:1.6;">${message.replace(/\n/g, "<br>")}</p>
     </div>
 
     <div style="text-align:center;">
-      <a href="mailto:${email}" style="display:inline-block;background:#F06428;color:#fff;text-decoration:none;padding:13px 28px;border-radius:8px;font-size:15px;font-weight:600;">
+      <a href="mailto:${email}" style="display:inline-block;background:#E62222;color:#fff;text-decoration:none;padding:13px 28px;border-radius:8px;font-size:15px;font-weight:600;">
         Reply to ${name} →
       </a>
     </div>
@@ -166,13 +166,13 @@ function confirmationEmail({ name }: { name: string }) {
 <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
 
   <!-- Header -->
-  <tr><td style="background:#F06428;border-radius:12px 12px 0 0;padding:36px;text-align:center;">
+  <tr><td style="background:#E62222;border-radius:12px 12px 0 0;padding:36px;text-align:center;">
     <h1 style="margin:0;color:#fff;font-size:26px;font-weight:800;letter-spacing:-0.5px;">Pure Marketing</h1>
     <p style="margin:6px 0 0;color:rgba(255,255,255,0.85);font-size:13px;letter-spacing:0.5px;text-transform:uppercase;">Strategy · Systems · Growth</p>
   </td></tr>
 
   <!-- Confirmation band -->
-  <tr><td style="background:#d8521e;padding:14px;text-align:center;">
+  <tr><td style="background:#C41C1C;padding:14px;text-align:center;">
     <p style="margin:0;color:#fff;font-size:14px;font-weight:600;">✓ &nbsp;Message Received: We'll be in touch shortly</p>
   </td></tr>
 
@@ -195,7 +195,7 @@ function confirmationEmail({ name }: { name: string }) {
     </div>
 
     <div style="text-align:center;">
-      <a href="https://puremarketing.ca" style="display:inline-block;background:#F06428;color:#fff;text-decoration:none;padding:14px 32px;border-radius:8px;font-size:15px;font-weight:700;">
+      <a href="https://puremarketing.ca" style="display:inline-block;background:#E62222;color:#fff;text-decoration:none;padding:14px 32px;border-radius:8px;font-size:15px;font-weight:700;">
         Visit Our Website
       </a>
     </div>
@@ -224,7 +224,7 @@ function step(num: string, title: string, desc: string) {
 <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:14px;">
 <tr>
   <td style="vertical-align:top;width:32px;">
-    <div style="width:26px;height:26px;background:#F06428;border-radius:50%;text-align:center;line-height:26px;">
+    <div style="width:26px;height:26px;background:#E62222;border-radius:50%;text-align:center;line-height:26px;">
       <span style="color:#fff;font-size:12px;font-weight:700;">${num}</span>
     </div>
   </td>

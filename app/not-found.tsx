@@ -18,7 +18,7 @@ export default function NotFound() {
   return (
     <div className="min-h-screen bg-[#111] flex items-center justify-center px-6 py-32">
       <div className="max-w-[560px] w-full text-center">
-        <p className="text-accent-primary text-xs font-semibold uppercase tracking-widest mb-4">404 Error</p>
+        <p className="eyebrow mb-4">404 Error</p>
         <h1 className="text-[72px] md:text-[100px] font-bold text-white leading-none mb-4">404</h1>
         <h2 className="text-[24px] md:text-[32px] font-bold text-white mb-4">Page Not Found</h2>
         <p className="text-[#aaa] text-[17px] leading-relaxed mb-10">
@@ -41,7 +41,7 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 bg-accent-primary text-white rounded-lg px-7 py-3.5 font-bold text-[15px] hover:bg-[#D9531E] transition-colors shadow-lg shadow-accent-primary/30"
+            className="inline-flex items-center gap-2 bg-accent-primary text-white rounded-lg px-7 py-3.5 font-bold text-[15px] hover:bg-[#C41C1C] transition-colors shadow-lg shadow-accent-primary/30"
           >
             Book a Free Consultation
           </Link>

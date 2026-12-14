@@ -1,5 +1,5 @@
 ﻿import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Barlow_Semi_Condensed } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -10,6 +10,13 @@ import ClickTracker from "@/components/ui/ClickTracker";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+});
+
+// Display face for headings: a sturdy condensed sans that echoes the PURE wordmark.
+const display = Barlow_Semi_Condensed({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
 });
 
 const BASE = "https://www.puremarketing.ca";
@@ -195,7 +202,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://tracker.metricool.com" />
       </head>
       <body
-        className={`${inter.variable} font-sans antialiased bg-background-primary text-text-primary min-h-screen flex flex-col`}
+        className={`${inter.variable} ${display.variable} font-sans antialiased bg-background-primary text-text-primary min-h-screen flex flex-col`}
       >
         {/* Google Analytics */}
         <Script

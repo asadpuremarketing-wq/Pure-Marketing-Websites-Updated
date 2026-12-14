@@ -17,7 +17,7 @@ export type VideoIndustry = {
 //   platform "vimeo"   → id is the number at the end of the Vimeo URL
 //   thumbnail (YouTube) → https://img.youtube.com/vi/VIDEO_ID/hqdefault.jpg
 //   thumbnail (Vimeo)   → https://vumbnail.com/VIDEO_ID.jpg
-// Max 6 videos per industry — extras are ignored.
+// Max 6 videos per industry: extras are ignored.
 
 export const VIDEO_INDUSTRIES: VideoIndustry[] = [
   {

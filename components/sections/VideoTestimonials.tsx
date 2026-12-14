@@ -60,7 +60,7 @@ function VideoCard({
 
   const handleImgError = () => {
     if ("thumbnail" in video && video.thumbnail) {
-      // Custom thumbnail failed — fall through to YouTube
+      // Custom thumbnail failed: fall through to YouTube
       setUsePlaceholder(true);
       return;
     }
@@ -164,7 +164,7 @@ export default function VideoTestimonials() {
       <div className="max-w-[1200px] mx-auto px-6">
 
         {/* Header */}
-        <div className="flex flex-col items-center text-center mb-12">
+        <div className="flex flex-col items-start mb-12">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -172,16 +172,16 @@ export default function VideoTestimonials() {
             transition={{ duration: 0.4 }}
             className="mb-4"
           >
-            <SectionLabel>Video Testimonials</SectionLabel>
+            <SectionLabel>Client videos</SectionLabel>
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.1 }}
-            className="text-[28px] md:text-[38px] font-bold text-text-primary tracking-tight leading-tight"
+            className="text-[38px] md:text-[54px] font-bold text-[#0d0d0d] leading-[1.02] max-w-[640px]"
           >
-            Hear It Directly From Our Clients
+            In their own words.
           </motion.h2>
         </div>
 

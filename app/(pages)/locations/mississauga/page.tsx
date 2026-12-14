@@ -85,7 +85,7 @@ const config: CityConfig = {
   region: "Greater Toronto Area",
   nearbyAreas: ["Brampton", "Oakville", "Toronto", "Etobicoke", "Streetsville"],
   localContext:
-    "Mississauga&apos;s rapidly growing population creates massive demand for local service businesses. Pure Marketing helps Mississauga businesses dominate local search and generate consistent, qualified leads every month.",
+    "Mississauga's rapidly growing population creates massive demand for local service businesses. Pure Marketing helps Mississauga businesses dominate local search and generate consistent, qualified leads every month.",
   faq: [
     {
       q: "Does Pure Marketing serve Mississauga businesses?",

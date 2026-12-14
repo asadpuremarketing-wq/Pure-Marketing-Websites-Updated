@@ -5,150 +5,78 @@ export const alt = "Pure Marketing: Lead Generation, Social Media & AI Automatio
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function Image() {
+const RED = "#E62222";
+const MARK_PATH = "M41 1Q52 25 81 35.5Q52 46 41 70Q30 46 1 35.5Q30 25 41 1Z";
+
+export default async function Image() {
+  const logo = await fetch(new URL("../public/brand/logo-horizontal-white.png", import.meta.url)).then((r) => r.arrayBuffer());
+  const logoSrc = `data:image/png;base64,${Buffer.from(logo).toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
         style={{
           width: "1200px",
           height: "630px",
-          background: "#080808",
+          background: "#0b0b0b",
           display: "flex",
           flexDirection: "column",
-          alignItems: "flex-start",
-          justifyContent: "center",
-          padding: "80px 90px",
+          justifyContent: "space-between",
           position: "relative",
           fontFamily: "sans-serif",
+          overflow: "hidden",
         }}
       >
-        {/* Dot grid */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage: "radial-gradient(rgba(240,100,40,0.25) 1.5px, transparent 1.5px)",
-            backgroundSize: "36px 36px",
-            opacity: 0.12,
-          }}
-        />
-
-        {/* Orange glow top-right */}
-        <div
-          style={{
-            position: "absolute",
-            top: -100,
-            right: -100,
-            width: 600,
-            height: 600,
-            borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(240,100,40,0.25) 0%, transparent 70%)",
-            filter: "blur(60px)",
-          }}
-        />
-
-        {/* Orange accent bar */}
-        <div
-          style={{
-            width: 60,
-            height: 6,
-            background: "#F06428",
-            borderRadius: 4,
-            marginBottom: 36,
-          }}
-        />
-
-        {/* Logo / Brand name */}
-        <div
-          style={{
-            fontSize: 28,
-            fontWeight: 700,
-            color: "#F06428",
-            letterSpacing: "0.05em",
-            textTransform: "uppercase",
-            marginBottom: 24,
-            display: "flex",
-          }}
+        {/* Brand diamond, cropped off the right edge */}
+        <svg
+          viewBox="0 0 82 71"
+          width="620"
+          height="536"
+          style={{ position: "absolute", right: "-170px", top: "40px" }}
         >
-          PURE MARKETING
-        </div>
+          <path d={MARK_PATH} fill={RED} />
+        </svg>
 
-        {/* Main headline */}
-        <div
-          style={{
-            fontSize: 68,
-            fontWeight: 900,
-            color: "#ffffff",
-            lineHeight: 1.05,
-            letterSpacing: "-0.02em",
-            marginBottom: 28,
-            maxWidth: 900,
-            display: "flex",
-            flexWrap: "wrap",
-          }}
-        >
-          Marketing That{" "}
-          <span style={{ color: "#F06428", marginLeft: 16 }}>Actually Works.</span>
-        </div>
-
-        {/* Subtext */}
-        <div
-          style={{
-            fontSize: 24,
-            color: "#888888",
-            lineHeight: 1.5,
-            maxWidth: 700,
-            marginBottom: 56,
-            display: "flex",
-          }}
-        >
-          Lead Generation · Social Media · AI Automation
-        </div>
-
-        {/* Bottom strip */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 32,
-          }}
-        >
-          {/* Stats pills */}
-          {[
-            { val: "1", label: "Focused System" },
-            { val: "CA", label: "Canada-Wide" },
-            { val: "0", label: "Contracts" },
-          ].map(({ val, label }) => (
-            <div
-              key={label}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.1)",
-                borderRadius: 12,
-                padding: "12px 24px",
-              }}
-            >
-              <span style={{ color: "#ffffff", fontSize: 28, fontWeight: 800, lineHeight: 1, display: "flex" }}>{val}</span>
-              <span style={{ color: "#555555", fontSize: 14, marginTop: 4, display: "flex" }}>{label}</span>
-            </div>
-          ))}
-
-          {/* Divider */}
-          <div style={{ flex: 1 }} />
-
-          {/* Domain */}
+        <div style={{ display: "flex", flexDirection: "column", padding: "64px 80px 0" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logoSrc} width={225} height={80} alt="" />
           <div
             style={{
-              fontSize: 20,
-              color: "#444444",
               display: "flex",
+              flexDirection: "column",
+              marginTop: "56px",
+              fontSize: "76px",
+              fontWeight: 800,
+              lineHeight: 1.02,
+              letterSpacing: "-1px",
+              textTransform: "uppercase",
+              color: "#ffffff",
             }}
           >
-            puremarketing.ca
+            <span>More leads.</span>
+            <span>More customers.</span>
+            <span style={{ color: RED }}>Zero missed calls.</span>
           </div>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            borderTop: "1px solid rgba(255,255,255,0.15)",
+            background: "#0b0b0b",
+            padding: "26px 80px",
+            fontSize: "24px",
+            color: "#ffffff",
+            gap: "48px",
+          }}
+        >
+          {["Lead Generation", "Social Media", "AI Automation"].map((s, i) => (
+            <span key={s} style={{ display: "flex", gap: "12px" }}>
+              <span style={{ color: RED }}>0{i + 1}</span>
+              {s}
+            </span>
+          ))}
+          <span style={{ marginLeft: "auto", color: "rgba(255,255,255,0.5)" }}>puremarketing.ca</span>
         </div>
       </div>
     ),

@@ -3,111 +3,49 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
-
-const TRUST_PILLS = ["No long-term contracts", "Custom proposals", "Lead generation · Social media · AI automation"];
+import BrandMark from "@/components/ui/BrandMark";
 
 export default function CTABanner() {
   return (
-    <section className="relative bg-[#080808] py-24 w-full overflow-hidden">
+    <section className="relative bg-[#E62222] text-white overflow-hidden">
+      <BrandMark className="absolute -right-16 -bottom-24 w-[380px] md:w-[460px] text-[#C41C1C] pointer-events-none" />
 
-      {/* Dot grid overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage: "radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-          opacity: 0.04,
-        }}
-      />
-
-      {/* Left orange glow blob */}
-      <div
-        className="absolute -left-40 top-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(240,100,40,0.15) 0%, rgba(240,100,40,0.04) 50%, transparent 70%)",
-          filter: "blur(80px)",
-        }}
-      />
-      {/* Right subtle glow */}
-      <div
-        className="absolute -right-20 top-0 w-[400px] h-[400px] rounded-full pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(240,100,40,0.07) 0%, transparent 70%)",
-          filter: "blur(100px)",
-        }}
-      />
-
-      <div className="max-w-[1200px] mx-auto px-6 flex flex-col items-center text-center relative z-10">
-
-        <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.65 }}
-          className="flex flex-col items-center"
-        >
-          {/* Eyebrow */}
-          <motion.span
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45 }}
-            className="text-[#F06428] uppercase tracking-widest text-xs font-bold mb-6"
-          >
-            Ready To Grow
-          </motion.span>
-
-          {/* Headline */}
-          <h2 className="font-black text-[36px] md:text-[52px] text-white leading-[1.05] tracking-tight mb-5 max-w-[820px]">
-            Ready to Grow Your Business?{" "}
-            <span className="text-[#F06428]">Let&apos;s Talk.</span>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.5 }}
+        className="relative max-w-[1200px] mx-auto px-6 py-20 md:py-24 grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-10 items-end"
+      >
+        <div>
+          <h2 className="text-[40px] md:text-[60px] font-bold text-white leading-[1.0] uppercase">
+            Got 30 minutes?
+            <br />
+            Let&apos;s look at your marketing.
           </h2>
-
-          {/* Subtext */}
-          <p className="text-[17px] text-[#999] max-w-[520px] mb-10 leading-relaxed">
-            Book a free consultation. We&apos;ll review where you are today, find the gaps,
-            and send you a customized proposal to help you win more customers.
+          <p className="mt-6 text-[17px] text-white/85 max-w-[520px] leading-relaxed">
+            We&apos;ll review where you are today, show you where customers are slipping through,
+            and send a customized proposal. No obligation.
           </p>
+        </div>
 
-          {/* CTA buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10 w-full sm:w-auto">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 bg-[#F06428] text-white rounded-xl px-8 py-4 font-bold text-[15px] hover:bg-[#D9531E] transition-colors duration-300 shadow-xl shadow-[#F06428]/30 w-full sm:w-auto justify-center"
-            >
-              Book My Free Consultation
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a
-              href="tel:+16479512786"
-              className="inline-flex items-center gap-2 border border-white/20 text-white rounded-xl px-8 py-4 font-bold text-[15px] hover:border-white/45 hover:bg-white/5 transition-all duration-300 w-full sm:w-auto justify-center"
-            >
-              <Phone className="w-4 h-4 text-[#F06428]" />
-              Call Us: +1 647-951-2786
-            </a>
-          </div>
-
-          {/* Trust pills */}
-          <div className="flex flex-wrap items-center justify-center gap-3 text-sm text-[#999]">
-            {TRUST_PILLS.map((pill, i) => (
-              <span key={pill} className="flex items-center gap-3">
-                {i > 0 && (
-                  <span className="w-1 h-1 rounded-full bg-[#333] flex-shrink-0" />
-                )}
-                <span
-                  className="border border-white/10 rounded-full px-4 py-1.5 text-[#999] text-xs font-medium"
-                  style={{ background: "rgba(255,255,255,0.03)" }}
-                >
-                  {pill}
-                </span>
-              </span>
-            ))}
-          </div>
-        </motion.div>
-
-      </div>
+        <div className="flex flex-col gap-3 lg:items-end">
+          <Link
+            href="/contact"
+            className="inline-flex items-center justify-center gap-2 bg-white text-[#0d0d0d] rounded-md px-7 py-4 font-semibold text-[15px] hover:bg-[#0d0d0d] hover:text-white transition-colors w-full sm:w-[290px]"
+          >
+            Book a Free Consultation
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+          <a
+            href="tel:+16479512786"
+            className="inline-flex items-center justify-center gap-2 border border-white/50 text-white rounded-md px-7 py-4 font-semibold text-[15px] hover:border-white transition-colors w-full sm:w-[290px]"
+          >
+            <Phone className="w-4 h-4" />
+            Call 647-951-2786
+          </a>
+        </div>
+      </motion.div>
     </section>
   );
 }

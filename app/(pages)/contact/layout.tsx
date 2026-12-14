@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/contact`,
-    title: "Contact Us | Book a Free Consultation - Pure Marketing",
+    title: "Contact Us | Book a Free Consultation | Pure Marketing",
     description:
       "Book a free consultation or request a custom proposal for lead generation, social media management or AI automation.",
   },

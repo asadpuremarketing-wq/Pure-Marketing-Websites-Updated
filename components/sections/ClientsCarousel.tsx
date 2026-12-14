@@ -31,39 +31,39 @@ const fadeUp = (delay = 0) => ({
 
 export default function ClientsCarousel() {
   return (
-    <section className="bg-[#080808] py-16 overflow-hidden">
+    <section className="bg-[#0b0b0b] pt-14 pb-20 overflow-hidden">
       {/* Header */}
-      <div className="max-w-[1200px] mx-auto px-6 mb-10 text-center">
-        <motion.p {...fadeUp(0)} className="text-accent-primary text-xs font-semibold uppercase tracking-widest mb-3">
-          Trusted By
-        </motion.p>
+      <div className="max-w-[1200px] mx-auto px-6 mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-3">
         <motion.h2
-          {...fadeUp(0.1)}
-          className="text-[28px] md:text-[36px] font-black text-white leading-tight"
+          {...fadeUp(0)}
+          className="text-[28px] md:text-[36px] font-bold text-white leading-tight"
         >
-          Trusted by Local Businesses Across Canada
+          Some of the businesses we work with
         </motion.h2>
+        <motion.p {...fadeUp(0.1)} className="text-white/50 text-sm">
+          Contractors, trades, restaurants and community organizations
+        </motion.p>
       </div>
 
       {/* Marquee */}
       <div className="relative">
         {/* Left fade */}
-        <div className="absolute left-0 top-0 bottom-0 w-20 md:w-32 z-10 bg-gradient-to-r from-[#080808] to-transparent pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-20 md:w-32 z-10 bg-gradient-to-r from-[#0b0b0b] to-transparent pointer-events-none" />
         {/* Right fade */}
-        <div className="absolute right-0 top-0 bottom-0 w-20 md:w-32 z-10 bg-gradient-to-l from-[#080808] to-transparent pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-20 md:w-32 z-10 bg-gradient-to-l from-[#0b0b0b] to-transparent pointer-events-none" />
 
         <div className="flex gap-4 animate-infinite-scroll hover:[animation-play-state:paused]">
           {ITEMS.map((client, i) => (
             <div
               key={i}
-              className="flex-shrink-0 bg-white/[0.05] border border-white/10 rounded-full px-5 py-2.5 flex items-center justify-center min-w-[160px] h-[56px] hover:border-white/20 transition-colors duration-300"
+              className="flex-shrink-0 bg-white rounded-2xl px-6 py-3 flex items-center justify-center min-w-[170px] h-[72px]"
             >
               <Image
                 src={client.src}
                 alt={client.name}
-                width={110}
-                height={36}
-                className="object-contain max-h-[36px] w-auto opacity-60 hover:opacity-80 transition-opacity duration-300"
+                width={130}
+                height={44}
+                className="object-contain max-h-[44px] w-auto"
               />
             </div>
           ))}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { CORE_SERVICES, INDUSTRY_LINKS } from "@/lib/services";
 
@@ -70,8 +71,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
           {/* Column 1: Logo, Tagline & Social */}
           <div className="space-y-4">
-            <Link href="/" className="text-2xl font-bold tracking-tight inline-block text-white">
-              Pure Marketing
+            <Link href="/" aria-label="Pure Marketing home" className="inline-block">
+              <Image src="/brand/logo-horizontal-white.png" alt="Pure Marketing" width={352} height={125} className="h-11 w-auto" />
             </Link>
             <p className="text-white/50 text-sm max-w-xs leading-relaxed">
               A results-driven marketing and AI automation agency helping service businesses acquire customers, build stronger brands and automate customer communication.
@@ -152,11 +153,11 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-accent-primary flex-shrink-0" />
-                Hamilton, Ontario - Serving all of Canada
+                Hamilton, Ontario. Serving all of Canada.
               </li>
               <li className="pt-3">
-                <Link href="/contact" className="inline-flex items-center gap-2 bg-accent-primary text-white text-sm font-semibold rounded-lg px-5 py-2.5 hover:bg-[#D9531E] transition-colors">
-                  Book a Free Consultation
+                <Link href="/contact" className="inline-flex items-center gap-2 whitespace-nowrap bg-accent-primary text-white text-sm font-semibold rounded-lg px-4 py-2.5 hover:bg-[#C41C1C] transition-colors">
+                  Book a Consultation
                 </Link>
               </li>
             </ul>

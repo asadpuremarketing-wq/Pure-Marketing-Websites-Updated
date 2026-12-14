@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CheckCircle2, ArrowRight, Phone, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
 import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import CTABanner from "@/components/sections/CTABanner";
@@ -16,8 +16,6 @@ export interface CityConfig {
   localContext: string;
   faq: Array<{ q: string; a: string }>;
 }
-
-const SERVICES = CORE_SERVICES.map((s) => ({ name: s.name, href: s.href, desc: s.tagline, flagship: !!s.flagship }));
 
 const INDUSTRIES = [
   "Painters", "Roofers", "Electricians", "Plumbers",
@@ -34,36 +32,32 @@ const OTHER_LOCATIONS: { name: string; href: string }[] = [
   { name: "Oakville", href: "/locations/oakville" },
 ];
 
-const STATS = [
-  { value: "3", label: "Core Services" },
-  { value: "CA", label: "Canada-Wide Service" },
-  { value: "0", label: "Long-Term Contracts" },
-];
-
 const WHY_US = [
   {
-    title: "No Contracts",
+    title: "No contracts",
     desc: "Month-to-month only. Cancel any time. We earn your business every single month through results.",
   },
   {
-    title: "Custom Proposals",
+    title: "Custom proposals",
     desc: "Every engagement is scoped to your market and goals, and laid out in writing before you commit.",
   },
   {
-    title: "Local Business Specialists",
+    title: "Local business specialists",
     desc: "We only work with local service businesses. No generic agency playbooks.",
   },
   {
-    title: "Full Transparency",
+    title: "Full transparency",
     desc: "Clear reporting on the calls, leads and results each service produces, wherever tracking data is available.",
   },
 ];
 
+const H2 = "text-[36px] md:text-[50px] font-bold leading-[1.02]";
+
 const fade = (delay = 0) => ({
-  initial: { opacity: 0, y: 24 },
+  initial: { opacity: 0, y: 20 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true as const },
-  transition: { duration: 0.55, delay },
+  viewport: { once: true as const, margin: "-60px" },
+  transition: { duration: 0.5, delay },
 });
 
 export default function CityPageTemplate({ config }: { config: CityConfig }) {
@@ -73,199 +67,168 @@ export default function CityPageTemplate({ config }: { config: CityConfig }) {
     <div className="flex flex-col min-h-screen">
 
       <PageHero
-        label={`${region}`}
-        title={`Marketing & AI Automation Agency in`}
+        label={region}
+        title="Marketing & AI Automation Agency in"
         titleAccent={`${city}, ${province}`}
         subtitle={localContext}
         breadcrumbs={[{ label: "Locations", href: "/locations" }, { label: city }]}
-        fadeToColor="#ffffff"
+        actions={
+          <>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 bg-[#E62222] text-white rounded-md px-6 py-3.5 font-semibold text-[15px] hover:bg-[#C41C1C] transition-colors"
+            >
+              Book a Free Consultation <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a
+              href="tel:+16479512786"
+              className="inline-flex items-center gap-2 rounded-md px-5 py-3.5 text-[15px] font-semibold text-white border border-white/20 hover:border-white/60 transition-colors whitespace-nowrap"
+            >
+              <Phone className="w-4 h-4" /> 647-951-2786
+            </a>
+          </>
+        }
       />
 
-      {/* Stats band */}
-      <section className="bg-accent-primary py-5">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4">
-            {STATS.map((s, i) => (
-              <div
-                key={i}
-                className={`flex flex-col items-center text-center py-3 ${i < STATS.length - 1 ? "border-r border-white/20" : ""}`}
-              >
-                <span className="text-[36px] md:text-[42px] font-black text-white leading-none">{s.value}</span>
-                <span className="text-xs md:text-sm text-white/75 font-medium mt-1">{s.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Services */}
-      <section className="bg-white py-24">
+      <section className="bg-white py-24 md:py-28">
         <div className="max-w-[1200px] mx-auto px-6">
-          <motion.div {...fade(0)} className="text-center mb-14">
-            <span className="inline-block text-accent-primary text-xs font-bold uppercase tracking-widest border border-accent-primary/20 bg-accent-primary/5 px-4 py-1.5 rounded-full mb-4">
-              Services in {city}
-            </span>
-            <h2 className="text-[30px] md:text-[40px] font-black text-[#080808] leading-tight">
-              Everything a {city} Business Needs to Grow
-            </h2>
-            <p className="text-[#666] text-[16px] mt-4 max-w-[560px] mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-16 items-end mb-14">
+            <motion.div {...fade(0)}>
+              <p className="eyebrow mb-4">Services in {city}</p>
+              <h2 className={`${H2} text-[#0d0d0d]`}>Everything a {city} business needs to grow.</h2>
+            </motion.div>
+            <motion.p {...fade(0.1)} className="text-[16px] text-[#555] leading-relaxed max-w-[440px] md:pb-2">
               Lead generation to bring in customers, social media to build your brand, and AI automation so every call gets answered.
-            </p>
-          </motion.div>
+            </motion.p>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {SERVICES.map((s, i) => (
-              <motion.div key={i} {...fade(i * 0.07)}>
+          <ol className="border-t border-[#dedede]">
+            {CORE_SERVICES.map((s, i) => (
+              <motion.li key={s.slug} {...fade(i * 0.06)} className="border-b border-[#dedede]">
                 <Link
                   href={s.href}
-                  className="group flex flex-col h-full bg-white border border-[#ebebeb] rounded-2xl p-6 hover:border-accent-primary/40 hover:shadow-lg transition-all duration-200"
+                  className="group grid grid-cols-[40px_1fr_auto] md:grid-cols-[64px_1fr_1fr_auto] gap-x-4 md:gap-x-8 items-start py-8"
                 >
-                  {s.flagship && (
-                    <span className="self-start text-[10px] font-black uppercase tracking-widest text-accent-primary bg-accent-primary/10 border border-accent-primary/20 rounded-full px-3 py-1 mb-3">
-                      Flagship Service
+                  <span className="font-display text-[15px] font-bold text-[#E62222] tabular-nums pt-1.5">0{i + 1}</span>
+                  <span>
+                    <span className="flex flex-wrap items-center gap-3">
+                      <h3 className="text-[24px] md:text-[28px] font-bold text-[#0d0d0d] leading-tight group-hover:text-[#E62222] transition-colors">
+                        {s.name}
+                      </h3>
+                      {s.flagship && (
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E62222] border border-[#E62222]/40 rounded px-2 py-0.5">
+                          Flagship service
+                        </span>
+                      )}
                     </span>
-                  )}
-                  <div className="flex items-start justify-between mb-3">
-                    <h3 className="font-black text-[16px] text-[#080808] group-hover:text-accent-primary transition-colors leading-snug pr-2">{s.name}</h3>
-                    <ArrowRight className="w-4 h-4 text-accent-primary opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 mt-0.5" />
-                  </div>
-                  <p className="text-[14px] text-[#666] leading-relaxed flex-grow">{s.desc}</p>
+                  </span>
+                  <p className="hidden md:block text-[15px] text-[#555] leading-relaxed pt-1">{s.tagline}</p>
+                  <span className="w-10 h-10 rounded-full border border-[#0d0d0d]/20 flex items-center justify-center group-hover:bg-[#E62222] group-hover:border-[#E62222] group-hover:text-white transition-colors">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                  <p className="md:hidden col-start-2 col-span-2 mt-2 text-[15px] text-[#555] leading-relaxed">{s.tagline}</p>
                 </Link>
-              </motion.div>
+              </motion.li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
       {/* Why Pure Marketing */}
-      <section className="bg-[#f7f7f7] py-24">
+      <section className="bg-[#0b0b0b] text-white py-24 md:py-28">
         <div className="max-w-[1200px] mx-auto px-6">
-          <motion.div {...fade(0)} className="text-center mb-14">
-            <span className="inline-block text-accent-primary text-xs font-bold uppercase tracking-widest border border-accent-primary/20 bg-accent-primary/5 px-4 py-1.5 rounded-full mb-4">
-              Why Pure Marketing
-            </span>
-            <h2 className="text-[30px] md:text-[40px] font-black text-[#080808] leading-tight">
-              The Agency {city} Businesses Trust
-            </h2>
+          <motion.div {...fade(0)} className="mb-14 max-w-[640px]">
+            <p className="eyebrow mb-4">Why Pure Marketing</p>
+            <h2 className={`${H2} text-white`}>How we work with {city} businesses.</h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8">
             {WHY_US.map((item, i) => (
-              <motion.div
-                key={i}
-                {...fade(i * 0.1)}
-                className="bg-white border border-[#e8e8e8] rounded-2xl p-7 flex gap-5"
-              >
-                <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-accent-primary flex items-center justify-center">
-                  <CheckCircle2 className="w-4 h-4 text-white" />
-                </div>
-                <div>
-                  <h3 className="font-black text-[16px] text-[#080808] mb-1">{item.title}</h3>
-                  <p className="text-[14px] text-[#666] leading-relaxed">{item.desc}</p>
-                </div>
-              </motion.div>
+              <motion.li key={item.title} {...fade(i * 0.06)} className="border-t border-white/15 pt-6 pb-8">
+                <h3 className="text-[21px] font-bold text-white mb-3">{item.title}</h3>
+                <p className="text-[14.5px] text-white/60 leading-relaxed">{item.desc}</p>
+              </motion.li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* Industries */}
-      <section className="bg-[#111] py-20">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <motion.div {...fade(0)} className="text-center mb-12">
-            <h2 className="text-[28px] md:text-[36px] font-black text-white leading-tight">
-              Industries We Serve in {city}
+      <section className="bg-[#f4f3f1] py-20 md:py-24">
+        <div className="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-20">
+          <motion.div {...fade(0)}>
+            <p className="eyebrow mb-4">Who we work with</p>
+            <h2 className="text-[32px] md:text-[42px] font-bold leading-[1.05] text-[#0d0d0d]">
+              Industries we serve in {city}.
             </h2>
-            <p className="text-white/40 text-[15px] mt-3">
+            <p className="mt-5 text-[15px] text-[#555] leading-relaxed">
               Also serving {nearbyAreas.join(", ")} and surrounding areas.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-            {INDUSTRIES.map((industry, i) => (
-              <motion.div
-                key={i}
-                {...fade(i * 0.04)}
-                className="bg-white/[0.04] border border-white/[0.07] rounded-xl px-4 py-3 text-center text-[13px] font-semibold text-white/60 hover:border-accent-primary/40 hover:text-white transition-all duration-150"
-              >
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 border-t border-[#d9d7d3] self-start">
+            {INDUSTRIES.map((industry) => (
+              <li key={industry} className="border-b border-[#d9d7d3] py-3.5 text-[15px] font-medium text-[#222]">
                 {industry}
-              </motion.div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="bg-white py-24">
-        <div className="max-w-[800px] mx-auto px-6">
-          <motion.div {...fade(0)} className="text-center mb-12">
-            <h2 className="text-[28px] md:text-[36px] font-black text-[#080808] leading-tight">
-              Frequently Asked Questions
-            </h2>
-            <p className="text-[#666] text-[15px] mt-3">About digital marketing for {city} businesses.</p>
-          </motion.div>
-
-          <div className="space-y-4">
-            {faq.map((item, i) => (
-              <motion.div
-                key={i}
-                {...fade(i * 0.08)}
-                className="bg-[#f9f9f9] border border-[#ebebeb] rounded-2xl px-7 py-6"
-              >
-                <h3 className="font-black text-[15px] text-[#080808] mb-2">{item.q}</h3>
-                <p className="text-[14px] text-[#555] leading-relaxed">{item.a}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Related Locations */}
-      <section className="bg-white py-16 border-t border-[#ebebeb]">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <motion.div {...fade(0)} className="text-center mb-8">
-            <span className="text-accent-primary text-xs font-bold uppercase tracking-widest">Other Areas We Serve</span>
-            <h2 className="text-[22px] md:text-[26px] font-black text-[#080808] leading-tight mt-3">
-              Local Lead Generation Across Ontario
-            </h2>
-          </motion.div>
-          <div className="flex flex-wrap justify-center gap-3 mb-8">
-            {OTHER_LOCATIONS.filter((l) => l.name !== city).map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#333] border border-[#e0e0e0] rounded-full px-4 py-2 hover:border-accent-primary hover:text-accent-primary transition-colors duration-200"
-              >
-                {l.name}
-                <ArrowRight className="w-3 h-3" />
-              </Link>
-            ))}
-          </div>
-          <div className="flex items-center justify-center gap-6 text-[13px] font-semibold">
-            <Link href="/services" className="text-accent-primary hover:underline">Our Services</Link>
-            <span className="text-[#ccc]">·</span>
-            <Link href="/results" className="text-accent-primary hover:underline">Client Results</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact strip */}
-      <section className="bg-[#f7f7f7] py-12">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 text-center sm:text-left">
-            <div className="flex items-center gap-2 text-[#080808]">
-              <MapPin className="w-4 h-4 text-accent-primary flex-shrink-0" />
-              <span className="text-[14px] font-semibold">Serving {city} and {region}</span>
-            </div>
-            <div className="hidden sm:block w-px h-5 bg-[#ddd]" />
-            <a href="tel:+16479512786" className="flex items-center gap-2 text-accent-primary font-bold text-[14px] hover:underline">
-              <Phone className="w-4 h-4" />
-              +1 647-951-2786
-            </a>
-            <div className="hidden sm:block w-px h-5 bg-[#ddd]" />
-            <Link href="/contact" className="text-[14px] font-bold text-accent-primary hover:underline">
-              Book a Free Call
+      {/* FAQ: answers stay visible so the content is readable without JavaScript */}
+      <section className="bg-white py-24 md:py-28">
+        <div className="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-20">
+          <motion.div {...fade(0)} className="lg:sticky lg:top-28 self-start">
+            <p className="eyebrow mb-4">FAQ</p>
+            <h2 className={`${H2} text-[#0d0d0d]`}>Marketing in {city}: common questions.</h2>
+            <Link href="/contact" className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-[#E62222] hover:underline">
+              Ask us directly <ArrowRight className="w-4 h-4" />
             </Link>
+          </motion.div>
+
+          <dl className="border-t border-[#dedede]">
+            {faq.map((item) => (
+              <div key={item.q} className="border-b border-[#dedede] py-7">
+                <dt className="font-display text-[21px] font-bold text-[#0d0d0d] leading-snug mb-3">{item.q}</dt>
+                <dd className="text-[15.5px] text-[#555] leading-relaxed">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Related locations */}
+      <section className="bg-white pb-20">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <div className="border-t-2 border-[#0d0d0d] pt-8 grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-20">
+            <div>
+              <p className="eyebrow mb-3">Other areas we serve</p>
+              <h2 className="text-[26px] md:text-[30px] font-bold leading-[1.05] text-[#0d0d0d]">
+                Local lead generation across Ontario.
+              </h2>
+            </div>
+            <div>
+              <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-8">
+                {OTHER_LOCATIONS.filter((l) => l.name !== city).map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      className="group flex items-center justify-between border-b border-[#e6e6e6] py-3 text-[15px] font-medium text-[#222] hover:text-[#E62222] transition-colors"
+                    >
+                      {l.name}
+                      <ArrowRight className="w-4 h-4 text-[#bbb] group-hover:text-[#E62222] transition-colors" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-semibold">
+                <Link href="/services" className="text-[#E62222] hover:underline">Our services</Link>
+                <Link href="/results" className="text-[#E62222] hover:underline">Client results</Link>
+                <span className="text-[#555] font-normal">Serving {city} and {region}</span>
+              </p>
+            </div>
           </div>
         </div>
       </section>

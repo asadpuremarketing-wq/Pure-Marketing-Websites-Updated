@@ -61,7 +61,7 @@ export default function VideoPortfolio({ filterLabel }: { filterLabel?: string }
               className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12"
             >
               <div>
-                <p className="text-accent-primary text-xs font-semibold uppercase tracking-widest mb-3">Video Portfolio</p>
+                <p className="eyebrow mb-3">Video Portfolio</p>
                 <h2 className="text-[28px] md:text-[36px] font-bold text-text-primary leading-tight mb-2">
                   {industry.label}
                 </h2>

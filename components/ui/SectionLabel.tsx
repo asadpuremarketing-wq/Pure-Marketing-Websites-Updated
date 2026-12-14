@@ -7,7 +7,7 @@ interface SectionLabelProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 export function SectionLabel({ className, children, ...props }: SectionLabelProps) {
   return (
-    <span className={cn("section-label", className)} {...props}>
+    <span className={cn("eyebrow", className)} {...props}>
       {children}
     </span>
   );

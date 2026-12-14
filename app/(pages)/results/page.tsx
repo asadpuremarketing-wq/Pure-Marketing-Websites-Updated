@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { SOCIAL_CLIENTS } from "@/lib/social-clients";
-import { Building2, KeyRound, Paintbrush } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import CTABanner from "@/components/sections/CTABanner";
 
@@ -43,7 +43,7 @@ const PAGE_SCHEMA = {
  * NOTE: these are real clients with work genuinely performed for them
  * (see /portfolio for live links). We do not have verified before/after
  * numbers for these engagements, so each case study is described
- * qualitatively — the service area, the challenge, and the work done —
+ * qualitatively: the service area, the challenge, and the work done -
  * rather than with invented metrics. Replace with verified numbers as real
  * data becomes available.
  */
@@ -52,7 +52,6 @@ const CASE_STUDIES = [
   {
     industry: "Construction & Renovation",
     href: "https://www.gravitycontractors.ca/",
-    icon: Building2,
     headline: "Gravity Contractors, Hamilton, ON",
     before: "Relied primarily on word-of-mouth referrals with no consistent online presence to capture search demand.",
     after: "A conversion-focused website and ongoing online presence built to support inbound inquiries from their service area.",
@@ -63,7 +62,6 @@ const CASE_STUDIES = [
   {
     industry: "Locksmith & Garage Door Services",
     href: "https://www.purdentlocksmith.ca/",
-    icon: KeyRound,
     headline: "Prudent Locksmith & Garage Services, Hamilton, ON",
     before: "Needed a stronger online presence to compete for local locksmith and garage door search traffic.",
     after: "A dedicated website and local presence built around capturing service-area inquiries.",
@@ -73,7 +71,6 @@ const CASE_STUDIES = [
   {
     industry: "Painting",
     href: "https://www.weatherguardcoating.ca/",
-    icon: Paintbrush,
     headline: "Weather Guard Coatings, London, ON",
     before: "Needed a professional web presence to match the quality of their on-site work.",
     after: "A custom website built to present their work and make it easy for prospective customers to reach out.",
@@ -82,104 +79,116 @@ const CASE_STUDIES = [
   },
 ];
 
+const PROCESS = [
+  { title: "Analyze your business", body: "We review your current online presence, service area, and competition to find where you may be losing customer inquiries." },
+  { title: "Build your acquisition strategy", body: "Paid advertising, Google Maps visibility, and lead conversion: the pieces that apply to your market and goals." },
+  { title: "Track & improve", body: "We track calls and inquiries where data is available and keep improving the system month over month." },
+];
+
+const H2 = "text-[36px] md:text-[50px] font-bold leading-[1.02]";
+
 export default function ResultsPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <script id="results-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PAGE_SCHEMA) }} />
 
       <PageHero
-        label="Client Results"
+        label="Client results"
         title="Real Results for"
         titleAccent="Real Businesses"
         subtitle="Real businesses we've worked with and the work performed for each. No stock photos, no invented metrics."
         breadcrumbs={[{ label: "Results" }]}
       />
 
-      {/* CASE STUDIES */}
-      <section className="bg-background-primary py-20">
+      {/* Case studies */}
+      <section className="bg-white py-24 md:py-28">
         <div className="max-w-[1200px] mx-auto px-6">
-          <div className="mb-10">
-            <span className="text-accent-primary text-xs font-semibold uppercase tracking-widest mb-3 block">Lead Generation &amp; Customer Acquisition</span>
-            <h2 className="font-black text-[30px] md:text-[38px] text-text-primary leading-tight">Lead Generation Clients</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-16 items-end mb-14">
+            <div>
+              <p className="eyebrow mb-4">Lead Generation &amp; Customer Acquisition</p>
+              <h2 className={`${H2} text-[#0d0d0d]`}>Lead generation clients.</h2>
+            </div>
+            <p className="text-[16px] text-[#555] leading-relaxed max-w-[440px] md:pb-2">
+              What each business needed, and what we built. Every site below is live, so you can see the work for yourself.
+            </p>
           </div>
-          <div className="space-y-10">
-            {CASE_STUDIES.map((cs) => (
-              <div key={cs.industry} className="bg-background-card border border-border rounded-2xl overflow-hidden">
-                <div className="grid grid-cols-1 lg:grid-cols-5 gap-0">
 
-                  {/* Left: industry + headline */}
-                  <div className="lg:col-span-2 bg-[#111] p-8 flex flex-col justify-between">
-                    <div>
-                      <div className="w-12 h-12 rounded-xl bg-accent-primary/10 border border-accent-primary/20 flex items-center justify-center mb-4">
-                        <cs.icon className="w-5 h-5 text-accent-primary" />
-                      </div>
-                      <span className="text-accent-primary text-xs font-semibold uppercase tracking-widest mb-2 block">{cs.industry}</span>
-                      <h3 className="font-black text-[24px] md:text-[28px] text-white leading-tight mb-4">{cs.headline}</h3>
-                      <p className="text-xs text-white/40 uppercase tracking-wider">{cs.timeframe}</p>
-                    </div>
-                    <div className="mt-8 flex flex-wrap gap-3">
-                      <a href={cs.href} target="_blank" rel="noopener noreferrer" className="text-xs text-accent-primary border border-accent-primary/40 rounded-full px-3 py-1.5 hover:bg-accent-primary/10 transition-colors">
-                        Visit Live Site
-                      </a>
-                    </div>
-                  </div>
-
-                  {/* Right: before/after + channels + quote */}
-                  <div className="lg:col-span-3 p-8 space-y-6">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div className="bg-background-secondary rounded-xl p-5 border border-border">
-                        <p className="text-xs font-semibold text-text-muted uppercase tracking-wider mb-2">Before</p>
-                        <p className="text-sm text-text-secondary leading-relaxed">{cs.before}</p>
-                      </div>
-                      <div className="bg-accent-primary/5 border border-accent-primary/20 rounded-xl p-5">
-                        <p className="text-xs font-semibold text-accent-primary uppercase tracking-wider mb-2">After</p>
-                        <p className="text-sm text-text-secondary leading-relaxed">{cs.after}</p>
-                      </div>
-                    </div>
-
-                    <div>
-                      <p className="text-xs font-semibold text-text-muted uppercase tracking-wider mb-3">Channels Used</p>
-                      <div className="flex flex-wrap gap-2">
-                        {cs.channels.map((c) => (
-                          <span key={c} className="text-xs bg-background-secondary border border-border rounded-full px-3 py-1 text-text-secondary">{c}</span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {cs.quote && (
-                      <blockquote className="border-l-3 border-accent-primary pl-4 italic text-[15px] text-text-secondary leading-relaxed">
-                        &ldquo;{cs.quote}&rdquo;
-                      </blockquote>
-                    )}
-                  </div>
+          <ol className="border-t-2 border-[#0d0d0d]">
+            {CASE_STUDIES.map((cs, i) => (
+              <li key={cs.industry} className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-8 lg:gap-16 border-b border-[#dedede] py-10 md:py-12">
+                <div>
+                  <span className="font-display text-[15px] font-bold text-[#E62222] tabular-nums">0{i + 1}</span>
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#777] mt-4">{cs.industry} · {cs.timeframe}</p>
+                  <h3 className="text-[28px] md:text-[34px] font-bold text-[#0d0d0d] leading-[1.05] mt-2">{cs.headline}</h3>
+                  <a
+                    href={cs.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0d0d0d] border-b-2 border-[#E62222] pb-0.5 hover:text-[#E62222] transition-colors"
+                  >
+                    Visit the live site <ArrowUpRight className="w-4 h-4" />
+                  </a>
                 </div>
-              </div>
+
+                <div>
+                  <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+                    <div>
+                      <dt className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#999] mb-2">Before</dt>
+                      <dd className="text-[15.5px] text-[#444] leading-relaxed">{cs.before}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#E62222] mb-2">What we built</dt>
+                      <dd className="text-[15.5px] text-[#222] leading-relaxed">{cs.after}</dd>
+                    </div>
+                  </dl>
+
+                  <p className="mt-6 text-[14px] text-[#555]">
+                    <span className="font-semibold text-[#0d0d0d]">Channels: </span>
+                    {cs.channels.join(", ")}
+                  </p>
+
+                  {cs.quote && (
+                    <blockquote className="mt-6 border-l-4 border-[#E62222] pl-5">
+                      <p className="font-display text-[21px] font-semibold text-[#0d0d0d] leading-snug">&ldquo;{cs.quote}&rdquo;</p>
+                    </blockquote>
+                  )}
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* SOCIAL MEDIA CLIENTS */}
-      <section className="bg-white py-20">
+      {/* Social media clients */}
+      <section className="bg-[#f4f3f1] py-24 md:py-28">
         <div className="max-w-[1200px] mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-16 items-end mb-12">
             <div>
-              <span className="text-accent-primary text-xs font-semibold uppercase tracking-widest mb-3 block">Social Media Management</span>
-              <h2 className="font-black text-[30px] md:text-[38px] text-text-primary leading-tight">Brands We Manage on Social Media</h2>
-              <p className="text-text-secondary text-[16px] mt-3 max-w-[620px]">Ongoing content and publishing for real businesses. See the live accounts for yourself.</p>
+              <p className="eyebrow mb-4">Social Media Management</p>
+              <h2 className={`${H2} text-[#0d0d0d]`}>Brands we manage on social media.</h2>
             </div>
-            <Link href="/services/social-media-management" className="text-sm font-semibold text-accent-primary hover:underline">About our social media service →</Link>
+            <div className="md:pb-2">
+              <p className="text-[16px] text-[#555] leading-relaxed max-w-[440px]">
+                Ongoing content and publishing for real businesses. See the live accounts for yourself.
+              </p>
+              <Link href="/services/social-media-management" className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#E62222] hover:underline">
+                About our social media service <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
             {SOCIAL_CLIENTS.map((c) => (
-              <a key={c.name} href={c.instagram} target="_blank" rel="noopener noreferrer" className="group bg-background-card border border-border rounded-2xl overflow-hidden hover:border-accent-primary/40 hover:shadow-lg transition-all duration-300">
-                <div className="relative aspect-square bg-background-secondary overflow-hidden">
-                  <Image src={c.screenshot} alt={`${c.name} Instagram feed managed by Pure Marketing`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+              <a key={c.name} href={c.instagram} target="_blank" rel="noopener noreferrer" className="group block">
+                <div className="relative aspect-square bg-white rounded-xl overflow-hidden border border-[#dedede]">
+                  <Image src={c.screenshot} alt={`${c.name} Instagram feed managed by Pure Marketing`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-top" />
                 </div>
-                <div className="p-5">
-                  <h3 className="font-bold text-[16px] text-text-primary">{c.name}</h3>
-                  <p className="text-xs text-text-muted mt-0.5">{c.category} · {c.location}</p>
-                  <p className="text-sm text-accent-primary font-semibold mt-3">View on Instagram →</p>
+                <div className="flex items-start justify-between gap-4 mt-4">
+                  <div>
+                    <h3 className="text-[20px] font-bold text-[#0d0d0d] group-hover:text-[#E62222] transition-colors">{c.name}</h3>
+                    <p className="text-[13px] text-[#777] mt-0.5">{c.category} · {c.location}</p>
+                  </div>
+                  <ArrowUpRight className="w-5 h-5 text-[#999] group-hover:text-[#E62222] transition-colors flex-shrink-0 mt-1" />
                 </div>
               </a>
             ))}
@@ -187,30 +196,41 @@ export default function ResultsPage() {
         </div>
       </section>
 
-      {/* HOW WE GET RESULTS */}
-      <section className="bg-background-secondary py-20">
-        <div className="max-w-[900px] mx-auto px-6 text-center">
-          <span className="text-accent-primary text-xs font-semibold uppercase tracking-widest mb-3 block">Our Process</span>
-          <h2 className="font-black text-[32px] md:text-[40px] text-text-primary leading-tight mb-6">
-            Why These Results Happen
-          </h2>
-          <p className="text-text-secondary text-[17px] leading-relaxed mb-12 max-w-[700px] mx-auto">
-            Every engagement follows the same approach: analyze where your business is losing customer inquiries, build an acquisition strategy around the channels that fit your market, launch and optimize, then keep tracking and improving month over month.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left mb-12">
-            {[
-              { step: "1", title: "Analyze Your Business", body: "We review your current online presence, service area, and competition to find where you may be losing customer inquiries." },
-              { step: "2", title: "Build Your Acquisition Strategy", body: "Paid advertising, Google Maps visibility, and lead conversion: the pieces that apply to your market and goals." },
-              { step: "3", title: "Track & Improve", body: "We track calls and inquiries where data is available and keep improving the system month over month." },
-            ].map((item) => (
-              <div key={item.step} className="bg-background-card border border-border rounded-2xl p-6">
-                <div className="w-10 h-10 rounded-full bg-accent-primary/10 flex items-center justify-center text-accent-primary font-bold mb-4">{item.step}</div>
-                <h3 className="font-semibold text-text-primary mb-2">{item.title}</h3>
-                <p className="text-sm text-text-secondary leading-relaxed">{item.body}</p>
-              </div>
-            ))}
+      {/* How we get results */}
+      <section className="bg-[#0b0b0b] text-white py-24 md:py-28">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-16 items-end mb-14">
+            <div>
+              <p className="eyebrow mb-4">Our process</p>
+              <h2 className={`${H2} text-white`}>Why these results happen.</h2>
+            </div>
+            <p className="text-[16px] text-white/60 leading-relaxed max-w-[440px] md:pb-2">
+              Every engagement follows the same approach: find where your business is losing customer inquiries, build around the channels that fit your market, launch, then keep improving month over month.
+            </p>
           </div>
-          <Link href="/contact" className="btn-primary inline-block">Book a Free Consultation</Link>
+
+          <ol className="grid grid-cols-1 md:grid-cols-3 gap-x-8">
+            {PROCESS.map((item, i) => (
+              <li key={item.title} className="border-t border-white/15 pt-7 pb-10">
+                <span
+                  className="block font-display text-[56px] leading-none font-bold text-transparent mb-5"
+                  style={{ WebkitTextStroke: "1px rgba(255,255,255,0.35)" }}
+                  aria-hidden
+                >
+                  0{i + 1}
+                </span>
+                <h3 className="text-[22px] font-bold text-white mb-3">{item.title}</h3>
+                <p className="text-[15px] text-white/60 leading-relaxed">{item.body}</p>
+              </li>
+            ))}
+          </ol>
+
+          <Link
+            href="/contact"
+            className="mt-2 inline-flex items-center gap-2 bg-[#E62222] text-white rounded-md px-6 py-3.5 font-semibold text-[15px] hover:bg-[#C41C1C] transition-colors"
+          >
+            Book a Free Consultation <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
 

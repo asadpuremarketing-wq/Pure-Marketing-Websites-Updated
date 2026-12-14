@@ -56,22 +56,24 @@ export default function ContactSection({ defaultService = "" }: { defaultService
 
   return (
     <section className="bg-white py-24">
-      <div className="max-w-[1240px] mx-auto px-6">
-        <div className="text-center mb-14">
-          <SectionLabel className="mb-4 block">Get In Touch</SectionLabel>
-          <h2 className="text-[30px] md:text-[38px] font-black text-[#080808] leading-tight mb-4">
-            Book a Free Consultation
-          </h2>
-          <p className="text-[17px] text-[#555] max-w-[560px] mx-auto">
-            Tell us about your business and goals. We&apos;ll review where you are today and follow up with a customized proposal.
+      <div className="max-w-[1200px] mx-auto px-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-16 items-end mb-12">
+          <div>
+            <SectionLabel className="mb-4">Get in touch</SectionLabel>
+            <h2 className="text-[38px] md:text-[54px] font-bold text-[#0d0d0d] leading-[1.02]">
+              Tell us about your business.
+            </h2>
+          </div>
+          <p className="text-[16px] text-[#5c5c5c] leading-relaxed md:pb-2 max-w-[440px]">
+            A few details is all we need. We&apos;ll review where you are today and follow up with a customized proposal.
           </p>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-12">
+        <div className="flex flex-col lg:flex-row gap-8 xl:gap-10">
           {/* Form */}
-          <motion.div {...fadeUp(0)} className="w-full lg:w-[60%]">
-            <div className="bg-white border-2 border-[#0d0d0d] rounded-2xl p-8 shadow-2xl relative overflow-hidden">
-              <h3 className="text-[22px] font-black text-[#080808] mb-6">Send Us a Message</h3>
+          <motion.div {...fadeUp(0)} className="w-full lg:flex-[3] min-w-0">
+            <div className="bg-white border border-[#dedede] rounded-xl p-6 sm:p-8 relative overflow-hidden">
+              <h3 className="text-[24px] font-bold text-[#0d0d0d] mb-6">Send us a message</h3>
 
               <form onSubmit={handleSubmit} className="space-y-5 relative z-10">
                 <HoneypotField />
@@ -174,7 +176,7 @@ export default function ContactSection({ defaultService = "" }: { defaultService
                 <button
                   type="submit"
                   disabled={formStatus === "submitting"}
-                  className="w-full bg-accent-primary text-white rounded-xl px-6 py-4 font-bold text-base hover:bg-accent-hover transition-colors duration-300 mt-6 shadow-xl shadow-accent-primary/20 disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="w-full bg-accent-primary text-white rounded-md px-6 py-4 font-semibold text-base hover:bg-accent-hover transition-colors duration-300 mt-6 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {formStatus === "submitting"
                     ? "Sending..."
@@ -210,78 +212,45 @@ export default function ContactSection({ defaultService = "" }: { defaultService
             </div>
           </motion.div>
 
-          {/* Contact Info */}
-          <div className="w-full lg:w-[40%] flex flex-col space-y-4">
-            <motion.a
-              {...fadeUp(0.1)}
-              href="tel:+16479512786"
-              className="bg-[#0d0d0d] border border-white/10 rounded-2xl p-6 hover:border-accent-primary/30 transition-colors block"
-            >
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-accent-primary/10 border border-accent-primary/20 flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-6 h-6 text-accent-primary" />
+          {/* Contact details */}
+          <motion.div {...fadeUp(0.1)} className="w-full lg:flex-[2] min-w-0">
+            <div className="bg-[#0b0b0b] text-white rounded-xl p-7 sm:p-8">
+              <p className="eyebrow mb-6">Prefer to talk?</p>
+              <dl className="divide-y divide-white/10 border-y border-white/10">
+                <div className="py-5">
+                  <dt className="text-[12px] uppercase tracking-[0.14em] text-white/45 mb-1.5 flex items-center gap-2"><Phone className="w-3.5 h-3.5" /> Phone</dt>
+                  <dd>
+                    <a href="tel:+16479512786" className="text-[24px] font-display font-bold hover:text-[#E62222] transition-colors">647-951-2786</a>
+                    <p className="text-[13.5px] text-white/55 mt-1">Monday to Friday, 8am to 8pm ET</p>
+                  </dd>
                 </div>
-                <div>
-                  <span className="text-[10px] font-black text-accent-primary uppercase tracking-widest">Phone</span>
-                  <p className="text-[18px] font-bold text-white mt-0.5">+1 647-951-2786</p>
-                  <p className="text-sm text-[#666] mt-0.5">Monday to Friday, 8am to 8pm ET</p>
+                <div className="py-5">
+                  <dt className="text-[12px] uppercase tracking-[0.14em] text-white/45 mb-1.5 flex items-center gap-2"><Mail className="w-3.5 h-3.5" /> Email</dt>
+                  <dd>
+                    <a href="mailto:info@puremarketing.ca" className="text-[20px] font-display font-bold hover:text-[#E62222] transition-colors break-all">info@puremarketing.ca</a>
+                    <p className="text-[13.5px] text-white/55 mt-1">We reply to all emails within 24 hours</p>
+                  </dd>
                 </div>
-              </div>
-            </motion.a>
-
-            <motion.a
-              {...fadeUp(0.2)}
-              href="mailto:info@puremarketing.ca"
-              className="bg-[#0d0d0d] border border-white/10 rounded-2xl p-6 hover:border-accent-primary/30 transition-colors block"
-            >
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-accent-primary/10 border border-accent-primary/20 flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-6 h-6 text-accent-primary" />
+                <div className="py-5">
+                  <dt className="text-[12px] uppercase tracking-[0.14em] text-white/45 mb-1.5 flex items-center gap-2"><MapPin className="w-3.5 h-3.5" /> Office</dt>
+                  <dd>
+                    <a
+                      href="https://maps.google.com/?q=870+Queenston+Rd,+Stoney+Creek,+ON+L8G+0B9"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[20px] font-display font-bold hover:text-[#E62222] transition-colors"
+                    >
+                      870 Queenston Rd
+                    </a>
+                    <p className="text-[13.5px] text-white/55 mt-1">Stoney Creek, ON L8G 0B9</p>
+                  </dd>
                 </div>
-                <div>
-                  <span className="text-[10px] font-black text-accent-primary uppercase tracking-widest">Email</span>
-                  <p className="text-[18px] font-bold text-white mt-0.5">info@puremarketing.ca</p>
-                  <p className="text-sm text-[#666] mt-0.5">We reply to all emails within 24 hours</p>
-                </div>
-              </div>
-            </motion.a>
-
-            <motion.a
-              {...fadeUp(0.3)}
-              href="https://maps.google.com/?q=870+Queenston+Rd,+Stoney+Creek,+ON+L8G+0B9"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-[#0d0d0d] border border-white/10 rounded-2xl p-6 hover:border-accent-primary/30 transition-colors block"
-            >
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-accent-primary/10 border border-accent-primary/20 flex items-center justify-center flex-shrink-0">
-                  <MapPin className="w-6 h-6 text-accent-primary" />
-                </div>
-                <div>
-                  <span className="text-[10px] font-black text-accent-primary uppercase tracking-widest">Office</span>
-                  <p className="text-[18px] font-bold text-white mt-0.5">870 Queenston Rd</p>
-                  <p className="text-sm text-[#666] mt-0.5">Stoney Creek, ON L8G 0B9</p>
-                </div>
-              </div>
-            </motion.a>
-
-            {/* Trust signals */}
-            <motion.div {...fadeUp(0.4)} className="bg-background-secondary border border-border rounded-2xl p-6 space-y-3">
-              {[
-                "No long-term contracts",
-                "Free consultation & custom proposal",
-                "Canada-wide service",
-                "Month-to-month, cancel anytime",
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-3 text-sm text-text-secondary">
-                  <svg className="w-4 h-4 text-accent-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                  </svg>
-                  {item}
-                </div>
-              ))}
-            </motion.div>
-          </div>
+              </dl>
+              <p className="mt-6 text-[13.5px] text-white/55 leading-relaxed">
+                Month-to-month, no long-term contracts. You keep ownership of your accounts and data.
+              </p>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

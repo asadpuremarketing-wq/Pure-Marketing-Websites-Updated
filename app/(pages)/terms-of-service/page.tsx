@@ -14,10 +14,9 @@ export default function TermsOfServicePage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <div className="bg-[#080808] pt-32 pb-16 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(#F06428 1px,transparent 1px)", backgroundSize: "28px 28px" }} />
+      <div className="bg-[#0b0b0b] pt-32 pb-16 relative overflow-hidden">
         <div className="max-w-[800px] mx-auto px-6 relative z-10">
-          <p className="text-accent-primary text-[11px] font-bold uppercase tracking-[0.2em] mb-4">Legal</p>
+          <p className="eyebrow mb-4">Legal</p>
           <h1 className="text-[36px] md:text-[52px] font-black text-white leading-tight tracking-tight mb-4">
             Terms of Service
           </h1>

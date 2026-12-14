@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown, Calendar, TrendingUp, Share2, Bot } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -82,13 +83,15 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-[1200px] w-full mx-auto flex items-center justify-between">
-          <Link
-            href="/"
-            className={`text-xl font-bold tracking-tight transition-colors duration-300 ${
-              !isScrolled && isDarkHero ? "text-white" : "text-text-primary"
-            }`}
-          >
-            Pure Marketing
+          <Link href="/" aria-label="Pure Marketing home" className="flex-shrink-0">
+            <Image
+              src={!isScrolled && isDarkHero ? "/brand/logo-horizontal-white.png" : "/brand/logo-horizontal.png"}
+              alt="Pure Marketing"
+              width={352}
+              height={125}
+              priority
+              className="h-10 md:h-11 w-auto"
+            />
           </Link>
 
           {/* Desktop Nav */}

@@ -13,7 +13,22 @@
     @apply bg-background-primary text-text-primary font-sans antialiased;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-sans font-bold text-text-primary tracking-tight;
+    @apply font-bold text-text-primary;
+    font-family: var(--font-display), var(--font-inter), sans-serif;
+    letter-spacing: -0.005em;
+  }
+  /* The condensed display face carries weight on its own: cap the heavy
+     utility weights and loosen tight tracking used across older sections. */
+  :is(h1, h2, h3, h4)[class] {
+    font-family: var(--font-display), var(--font-inter), sans-serif;
+  }
+  :is(h1, h2, h3, h4).font-black,
+  :is(h1, h2, h3, h4).font-extrabold {
+    font-weight: 700;
+  }
+  :is(h1, h2, h3, h4).tracking-tight,
+  :is(h1, h2, h3, h4).tracking-tighter {
+    letter-spacing: -0.01em;
   }
 
   /* Focus visible - keyboard navigation accessibility */
@@ -38,6 +53,23 @@
   }
 }
 
+@layer components {
+  /* Eyebrow label with the brand diamond as its marker. */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-accent-primary text-[11px] font-bold uppercase;
+    letter-spacing: 0.16em;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 10px;
+    height: 9px;
+    flex-shrink: 0;
+    background: #E62222;
+    -webkit-mask: url("/brand/diamond.svg") center / contain no-repeat;
+    mask: url("/brand/diamond.svg") center / contain no-repeat;
+  }
+}
+
 @layer utilities {
   .animate-infinite-scroll {
     animation: infinite-scroll 25s linear infinite;
@@ -50,18 +82,14 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-accent-primary text-white rounded-md px-6 py-3 hover:bg-accent-hover hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 font-semibold shadow-sm;
+    @apply bg-accent-primary text-white rounded-md px-6 py-3 hover:bg-accent-hover transition-colors duration-200 font-semibold;
   }
   
   .btn-secondary {
-    @apply bg-transparent border border-border text-text-primary rounded-md px-6 py-3 hover:border-border-hover hover:bg-background-secondary hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 font-semibold;
+    @apply bg-transparent border border-border text-text-primary rounded-md px-6 py-3 hover:border-text-primary transition-colors duration-200 font-semibold;
   }
   
   .card {
     @apply bg-background-card border border-border rounded-2xl p-6;
-  }
-  
-  .section-label {
-    @apply text-accent-primary text-sm font-medium uppercase tracking-widest;
   }
 }

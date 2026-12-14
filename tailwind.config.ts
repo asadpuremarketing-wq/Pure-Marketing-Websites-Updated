@@ -15,8 +15,8 @@ const config: Config = {
           card: "#FFFFFF",
         },
         accent: {
-          primary: "#F06428",
-          hover: "#D9531E",
+          primary: "#E62222",
+          hover: "#C41C1C",
         },
         text: {
           primary: "#0F172A",
@@ -31,6 +31,7 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-inter)"],
         serif: ["var(--font-inter)"],
+        display: ["var(--font-display)", "var(--font-inter)", "sans-serif"],
       },
     },
   },

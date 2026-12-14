@@ -34,7 +34,7 @@ export default function FloatingCTA() {
         </a>
         <Link
           href="/contact"
-          className="flex-1 flex items-center justify-center gap-2 bg-accent-primary text-white rounded-lg py-2.5 text-sm font-bold hover:bg-[#D9531E] transition-colors"
+          className="flex-1 flex items-center justify-center gap-2 bg-accent-primary text-white rounded-lg py-2.5 text-sm font-bold hover:bg-[#C41C1C] transition-colors"
         >
           Free Quote
           <ArrowRight className="w-4 h-4" />
@@ -58,7 +58,7 @@ export default function FloatingCTA() {
             </div>
             <Link
               href="/contact"
-              className="flex items-center justify-center gap-2 bg-accent-primary text-white rounded-lg px-4 py-2.5 text-sm font-bold hover:bg-[#D9531E] transition-colors"
+              className="flex items-center justify-center gap-2 bg-accent-primary text-white rounded-lg px-4 py-2.5 text-sm font-bold hover:bg-[#C41C1C] transition-colors"
             >
               Book a Consultation
               <ArrowRight className="w-3.5 h-3.5" />

@@ -84,7 +84,7 @@ const config: CityConfig = {
   region: "Golden Horseshoe",
   nearbyAreas: ["Hamilton", "Oakville", "Milton", "Mississauga", "Waterdown"],
   localContext:
-    "Burlington&apos;s mix of residential growth and thriving small businesses makes it an ideal market for local service providers. Pure Marketing helps Burlington businesses build a dominant online presence and generate consistent leads.",
+    "Burlington's mix of residential growth and thriving small businesses makes it an ideal market for local service providers. Pure Marketing helps Burlington businesses build a dominant online presence and generate consistent leads.",
   faq: [
     {
       q: "Does Pure Marketing serve Burlington businesses?",

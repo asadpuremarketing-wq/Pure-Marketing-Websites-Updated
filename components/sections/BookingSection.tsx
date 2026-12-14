@@ -38,7 +38,7 @@ export default function BookingSection() {
           >
             {/* Card header */}
             <div className="px-7 py-5 border-b border-white/[0.07] flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#F06428] flex items-center justify-center flex-shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#E62222] flex items-center justify-center flex-shrink-0">
                 <Calendar className="w-4 h-4 text-white" />
               </div>
               <div>
@@ -58,7 +58,7 @@ export default function BookingSection() {
                     key={i}
                     className={`flex flex-col items-center py-3 rounded-2xl border ${
                       i === 0
-                        ? "bg-[#F06428] border-[#F06428]"
+                        ? "bg-[#E62222] border-[#E62222]"
                         : "border-white/[0.07] bg-white/[0.02]"
                     }`}
                   >
@@ -85,7 +85,7 @@ export default function BookingSection() {
                     key={i}
                     className={`py-2.5 rounded-xl border text-[13px] font-medium text-center ${
                       i === 0
-                        ? "border-[#F06428]/40 text-[#F06428]"
+                        ? "border-[#E62222]/40 text-[#E62222]"
                         : "border-white/[0.07] text-white/30"
                     }`}
                   >
@@ -96,7 +96,7 @@ export default function BookingSection() {
 
               <button
                 onClick={() => setOpen(true)}
-                className="w-full bg-[#F06428] hover:bg-[#D9531E] text-white rounded-xl py-4 font-bold text-[15px] transition-colors flex items-center justify-center gap-2 shadow-lg shadow-[#F06428]/20"
+                className="w-full bg-[#E62222] hover:bg-[#C41C1C] text-white rounded-xl py-4 font-bold text-[15px] transition-colors flex items-center justify-center gap-2 shadow-lg shadow-[#E62222]/20"
               >
                 Pick Your Time
                 <ArrowRight className="w-4 h-4" />
