@@ -4,14 +4,13 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, Calendar, TrendingUp, Share2, Bot } from "lucide-react";
+import { Menu, X, ChevronDown, Calendar } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import dynamic from "next/dynamic";
 import { CORE_SERVICES, INDUSTRY_LINKS } from "@/lib/services";
 
 const BookCallModal = dynamic(() => import("@/components/ui/BookCallModal"), { ssr: false });
 
-const SERVICE_ICONS = { TrendingUp, Share2, Bot };
 
 const NAV_ITEMS = [
   { label: "Results", href: "/results" },
@@ -95,13 +94,17 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center space-x-7">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center space-x-5 xl:space-x-7">
+            <Link href="/" className={linkClass("/")} aria-current={pathname === "/" ? "page" : undefined}>
+              Home
+            </Link>
+
             {/* Services dropdown */}
             <div className="relative" onMouseEnter={() => setOpenMenu("services")} onMouseLeave={() => setOpenMenu(null)}>
               {dropdownTrigger("services", "Services", "/services")}
               <AnimatePresence>
                 {openMenu === "services" && (
-                  <div className="absolute top-full -left-4 w-[380px] pt-1">
+                  <div className="absolute top-full left-0 w-60 pt-1">
                     <motion.div
                       role="menu"
                       aria-label="Services"
@@ -109,44 +112,22 @@ export default function Navbar() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 8 }}
                       transition={{ duration: 0.15 }}
-                      className="bg-white border border-border rounded-xl shadow-xl p-2"
+                      className="bg-white border border-border rounded-xl shadow-xl py-2"
                       onKeyDown={(e) => { if (e.key === "Escape") setOpenMenu(null); }}
                     >
-                      {CORE_SERVICES.map((s) => {
-                        const Icon = SERVICE_ICONS[s.icon];
-                        return (
-                          <Link
-                            key={s.slug}
-                            href={s.href}
-                            role="menuitem"
-                            onClick={() => setOpenMenu(null)}
-                            className={`flex items-start gap-3 rounded-lg px-3 py-3 transition-colors hover:bg-background-secondary ${
-                              pathname === s.href ? "bg-background-secondary" : ""
-                            }`}
-                          >
-                            <span className="w-9 h-9 rounded-lg bg-accent-primary/10 flex items-center justify-center flex-shrink-0">
-                              <Icon className="w-4 h-4 text-accent-primary" />
-                            </span>
-                            <span className="min-w-0">
-                              <span className="flex items-center gap-2 text-sm font-semibold text-text-primary">
-                                {s.shortName}
-                                {s.flagship && (
-                                  <span className="text-[9px] font-black uppercase tracking-wider text-accent-primary bg-accent-primary/10 rounded-full px-2 py-0.5">Flagship</span>
-                                )}
-                              </span>
-                              <span className="block text-xs text-text-muted leading-snug mt-0.5">{s.tagline}</span>
-                            </span>
-                          </Link>
-                        );
-                      })}
-                      <Link
-                        href="/services"
-                        role="menuitem"
-                        onClick={() => setOpenMenu(null)}
-                        className="block border-t border-border mt-1 px-3 pt-3 pb-2 text-xs font-semibold text-accent-primary hover:underline"
-                      >
-                        View all services →
-                      </Link>
+                      {[...CORE_SERVICES.map((s) => ({ name: s.shortName, href: s.href })), { name: "All Services", href: "/services" }].map((l) => (
+                        <Link
+                          key={l.href}
+                          href={l.href}
+                          role="menuitem"
+                          onClick={() => setOpenMenu(null)}
+                          className={`block px-4 py-2.5 text-sm transition-colors hover:bg-background-secondary hover:text-accent-primary ${
+                            pathname === l.href ? "text-accent-primary font-semibold" : "text-text-primary"
+                          }`}
+                        >
+                          {l.name}
+                        </Link>
+                      ))}
                     </motion.div>
                   </div>
                 )}
@@ -198,7 +179,7 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-3">
             <button
               onClick={() => setBookingOpen(true)}
-              className={`inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-lg border transition-all duration-200 ${
+              className={`hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold px-4 py-2 rounded-lg border transition-all duration-200 ${
                 !isScrolled && isDarkHero
                   ? "border-white/20 text-white/80 hover:border-white/40 hover:text-white"
                   : "border-border text-text-secondary hover:border-accent-primary hover:text-accent-primary"
@@ -207,7 +188,7 @@ export default function Navbar() {
               <Calendar className="w-3.5 h-3.5" />
               Book a Call
             </button>
-            <Link href="/contact?request=proposal" className="btn-primary text-sm">
+            <Link href="/contact?request=proposal" className="btn-primary text-sm whitespace-nowrap">
               Request a Proposal
             </Link>
           </div>
