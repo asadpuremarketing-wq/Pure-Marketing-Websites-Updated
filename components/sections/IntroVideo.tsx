@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Play, Calendar, Clock, ArrowRight } from "lucide-react";
 import dynamic from "next/dynamic";
+import { useNextWeekdays, DatePlaceholders } from "@/components/ui/BookingPreviewCard";
 
 const BookCallModal = dynamic(() => import("@/components/ui/BookCallModal"), { ssr: false });
 
@@ -21,16 +22,6 @@ const CALL_AGENDA = [
   { title: "Follow up with a proposal", desc: "A customized plan and scope, with no obligation to proceed." },
 ];
 
-function getNextFiveWeekdays() {
-  const result: Date[] = [];
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
-  while (result.length < 5) {
-    if (d.getDay() !== 0 && d.getDay() !== 6) result.push(new Date(d));
-    d.setDate(d.getDate() + 1);
-  }
-  return result;
-}
 
 /**
  * VIDEO_CONFIG: set this once a real overview video is ready.
@@ -49,7 +40,7 @@ export default function IntroVideo() {
   const [playing, setPlaying] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedPreviewDate, setSelectedPreviewDate] = useState<Date | undefined>(undefined);
-  const dates = getNextFiveWeekdays();
+  const dates = useNextWeekdays();
 
   const hasVideo = Boolean(VIDEO_CONFIG.youtubeId || VIDEO_CONFIG.embedUrl);
   const embedSrc = VIDEO_CONFIG.youtubeId
@@ -179,6 +170,7 @@ export default function IntroVideo() {
                   <Calendar className="w-3 h-3" /> Pick a date
                 </p>
                 <div className="grid grid-cols-5 gap-2 mb-6">
+                  {dates.length === 0 && <DatePlaceholders />}
                   {dates.map((d, i) => (
                     <button
                       key={i}

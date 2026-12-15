@@ -60,9 +60,9 @@ export interface ServicePageConfig {
 
 /* Genuine Google reviews that mention social media work. Text unaltered. */
 const SOCIAL_REVIEWS = [
-  { name: "Dennis Aboagye", text: "Excellent social media management service! Very professional, creative, and always responsive. Highly recommend for anyone looking to grow their online presence." },
+  { name: "EXP AB", text: "I had a great experience working with Asad. He really understands social media marketing and content creation. He helped with creating engaging posts, improving brand visibility, and managing our online presence in a professional way.\n\nWhat I liked the most is that he focuses on practical strategies that actually bring results, not just posting for the sake of it. From content planning to execution, everything was handled smoothly.\n\nDefinitely recommend his services to anyone looking to grow their business online and build strong brand awareness." },
   { name: "Unnati Oza", text: "I have been dealing with Pure marketing from past 5-6 months. Asad has been handling my social media page and he has been very professional and easy to contact and connect when needed. I would recommend his service 100%." },
-  { name: "Benard Yeboah", text: "Asad does an excellent job managing my social media across multiple platforms. Reliable, and easy to work with." },
+  { name: "Dennis Aboagye", text: "Excellent social media management service! Very professional, creative, and always responsive. Highly recommend for anyone looking to grow their online presence." },
 ];
 
 const fadeUp = (delay = 0) => ({
@@ -269,7 +269,7 @@ function SocialProof() {
               className="bg-white border border-[#e8e8e8] rounded-2xl p-6 flex flex-col"
             >
               <span className="text-[48px] font-black text-accent-primary leading-none select-none" aria-hidden>&ldquo;</span>
-              <blockquote className="text-[14px] text-[#444] leading-relaxed flex-grow mb-5">{r.text}</blockquote>
+              <blockquote className="text-[14px] text-[#444] leading-relaxed flex-grow mb-5 whitespace-pre-line">{r.text}</blockquote>
               <figcaption className="border-t border-[#f0f0f0] pt-4 text-sm font-bold text-[#0d0d0d]">
                 {r.name} <span className="font-normal text-[#999]">· Google review</span>
               </figcaption>

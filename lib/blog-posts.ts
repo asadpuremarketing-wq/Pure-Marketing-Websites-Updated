@@ -9,7 +9,6 @@ export interface BlogPostMeta {
   image: string;
   imageAlt: string;
   toc: string[];
-  stats: Array<{ value: string; label: string }>;
   ctaTitle: string;
   ctaDesc: string;
   metaTitle: string;
@@ -30,11 +29,6 @@ export const ALL_POSTS: BlogPostMeta[] = [
     image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1400&q=85",
     imageAlt: "Electrician working on a residential panel",
     toc: ["The Referral Trap", "Google Local Service Ads for Electricians", "Google Business Profile Optimization", "Your Electrician Website", "Follow-Up Automation"],
-    stats: [
-      { value: "1", label: "Focused Lead Generation System" },
-      { value: "CA", label: "Canada-Wide" },
-      { value: "0", label: "Long-Term Contracts" },
-    ],
     ctaTitle: "Want more qualified calls every week?",
     ctaDesc: "We build complete lead generation systems for electricians. Book a free consultation and see what's possible in your market.",
     metaTitle: "How Electricians Get More Leads | Pure Marketing",
@@ -53,11 +47,6 @@ export const ALL_POSTS: BlogPostMeta[] = [
     image: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=1400&q=85",
     imageAlt: "Plumber working under a sink",
     toc: ["Where Emergency Calls Go", "Local Service Ads for Plumbers", "After-Hours Lead Recovery", "The Complete Plumber Marketing System"],
-    stats: [
-      { value: "1", label: "Focused Lead Generation System" },
-      { value: "CA", label: "Canada-Wide" },
-      { value: "0", label: "Long-Term Contracts" },
-    ],
     ctaTitle: "Start capturing more emergency calls.",
     ctaDesc: "Paid campaigns can go live quickly, and results build from there as your visibility and reviews grow. Book a free consultation and we'll show you exactly where you're losing calls right now.",
     metaTitle: "Why Plumbers Miss Emergency Calls | Pure Marketing",
@@ -76,11 +65,6 @@ export const ALL_POSTS: BlogPostMeta[] = [
     image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=85",
     imageAlt: "HVAC technician servicing an outdoor unit",
     toc: ["The Seasonal Trap", "Campaign Calendar by Season", "Selling Maintenance Contracts", "Off-Season Google Ads Strategy", "The Year-Round HVAC System"],
-    stats: [
-      { value: "1", label: "Focused Lead Generation System" },
-      { value: "CA", label: "Canada-Wide" },
-      { value: "0", label: "Long-Term Contracts" },
-    ],
     ctaTitle: "Stop writing off your slow season.",
     ctaDesc: "We specialize in year-round HVAC marketing. Book a free consultation and we'll walk through what a campaign calendar could look like for your business.",
     metaTitle: "How HVAC Companies Stay Booked Year-Round | Pure Marketing",
@@ -99,11 +83,6 @@ export const ALL_POSTS: BlogPostMeta[] = [
     image: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=1400&q=85",
     imageAlt: "Painter rolling a wall with fresh white paint",
     toc: ["Why Painters Struggle With Consistent Bookings", "Before/After Video: The Highest-Converting Content for Painters", "Google Ads for Painting Estimate Requests", "Extending Into Commercial Work", "The Painter Marketing System"],
-    stats: [
-      { value: "1", label: "Focused Lead Generation System" },
-      { value: "CA", label: "Canada-Wide" },
-      { value: "0", label: "Long-Term Contracts" },
-    ],
     ctaTitle: "Build a steadier project pipeline.",
     ctaDesc: "We build marketing systems specifically for painting companies. Book a free consultation and we'll show you how to generate more consistent residential project inquiries in your market.",
     metaTitle: "How Painters Build a Steady Project Pipeline | Pure Marketing",
@@ -122,11 +101,6 @@ export const ALL_POSTS: BlogPostMeta[] = [
     image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400&q=85",
     imageAlt: "General contractor reviewing plans at a job site",
     toc: ["Why Contractors Struggle With Consistent Work", "Month 1: Foundation (Website + Google Profile)", "Month 2: Paid Traffic (Google Ads + Meta Ads)", "Month 3: Scale (Retargeting + SEO + Automation)", "What a Typical Buildout Looks Like"],
-    stats: [
-      { value: "3", label: "Phases in a Typical Buildout" },
-      { value: "CA", label: "Canada-Wide" },
-      { value: "0", label: "Long-Term Contracts" },
-    ],
     ctaTitle: "Fill your project calendar.",
     ctaDesc: "Our local lead generation system is built for general contractors who want more consistent renovation and construction leads. Book a free consultation.",
     metaTitle: "90-Day Marketing Plan for Contractors | Pure Marketing",
@@ -145,11 +119,6 @@ export const ALL_POSTS: BlogPostMeta[] = [
     image: "https://images.unsplash.com/photo-1582139329536-e7284fece509?w=1400&q=85",
     imageAlt: "Locksmith using tools to unlock a door",
     toc: ["Where Emergency Lockout Customers Search", "Local Service Ads for Locksmiths", "Google Business Profile for the Map Pack", "Missed-Call Automation", "Building a 24/7 Emergency Lead System"],
-    stats: [
-      { value: "1", label: "Focused Lead Generation System" },
-      { value: "24/7", label: "Lead Capture" },
-      { value: "0", label: "Long-Term Contracts" },
-    ],
     ctaTitle: "Get in front of emergency locksmith searches.",
     ctaDesc: "Local Service Ads can often go live quickly, and visibility builds from there as reviews and rankings grow. Book a free consultation and we'll show you how to compete for emergency locksmith searches in your city.",
     metaTitle: "How Locksmiths Rank for Emergency Searches | Pure Marketing",
@@ -168,11 +137,6 @@ export const ALL_POSTS: BlogPostMeta[] = [
     image: "https://images.unsplash.com/photo-1632759145351-1d592919f522?w=1400&q=85",
     imageAlt: "Roofer inspecting shingles on a residential roof",
     toc: ["Why Roofing Demand Spikes and Disappears", "Local Service Ads for Storm Damage Searches", "Google Maps Visibility for Re-Roof Searches", "Fast Follow-Up Wins High-Value Jobs", "Building a Year-Round Roofing System"],
-    stats: [
-      { value: "1", label: "Focused Lead Generation System" },
-      { value: "CA", label: "Canada-Wide" },
-      { value: "0", label: "Long-Term Contracts" },
-    ],
     ctaTitle: "Get visible before the next storm hits.",
     ctaDesc: "We build local lead generation systems for roofing companies so you capture estimate requests the moment homeowners start searching. Book a free consultation.",
     metaTitle: "How Roofers Get More Estimate Requests | Pure Marketing",
@@ -191,11 +155,6 @@ export const ALL_POSTS: BlogPostMeta[] = [
     image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=1400&q=85",
     imageAlt: "Exterior contractor installing siding on a residential home",
     toc: ["The Homeowner Research Phase", "Local Service Ads for Siding & Exterior Searches", "Why Before/After Photos Matter So Much", "Google Maps Visibility for Exterior Renovation Searches", "Responding Fast Wins High-Value Projects"],
-    stats: [
-      { value: "1", label: "Focused Lead Generation System" },
-      { value: "CA", label: "Canada-Wide" },
-      { value: "0", label: "Long-Term Contracts" },
-    ],
     ctaTitle: "Get on the shortlist before the quote request.",
     ctaDesc: "We build local lead generation systems for siding and exterior contractors so you're visible during the weeks homeowners spend researching. Book a free consultation.",
     metaTitle: "How Siding Contractors Win More Projects | Pure Marketing",

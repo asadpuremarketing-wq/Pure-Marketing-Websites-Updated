@@ -38,6 +38,7 @@ import { useState } from "react";
 import VideoTestimonials from "@/components/sections/VideoTestimonials";
 import BrandMark from "@/components/ui/BrandMark";
 import BookingPreviewCard from "@/components/ui/BookingPreviewCard";
+import YouTubeFacade from "@/components/ui/YouTubeFacade";
 
 const BookCallModal = dynamic(() => import("@/components/ui/BookCallModal"), { ssr: false });
 
@@ -254,7 +255,7 @@ export default function IndustryFullPageTemplate({ config, children }: { config:
                 <dd className="font-display text-[26px] font-bold text-white leading-none">{val}</dd>
                 <dt className="text-[13px] text-white/55">
                   {label}
-                  {chg && <span className="text-white/35">, {chg}</span>}
+                  {chg && <span className="text-white/50">, {chg}</span>}
                 </dt>
               </div>
             ))}
@@ -299,14 +300,7 @@ export default function IndustryFullPageTemplate({ config, children }: { config:
                 Two minutes on how we help local businesses get more leads.
               </h2>
               <div className="relative rounded-xl overflow-hidden aspect-video border border-black/10 bg-black">
-                <iframe
-                  src="https://www.youtube.com/embed/dCJCZmdhcNM"
-                  title="How We Help Local Businesses Generate More Leads"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  loading="lazy"
-                  className="absolute inset-0 w-full h-full"
-                />
+                <YouTubeFacade id="dCJCZmdhcNM" title="How We Help Local Businesses Generate More Leads" />
               </div>
             </motion.div>
 

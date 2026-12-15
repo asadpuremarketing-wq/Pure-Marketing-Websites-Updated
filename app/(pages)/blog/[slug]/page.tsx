@@ -1,10 +1,11 @@
 ﻿import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, Calendar } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Clock, Calendar } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import CTABanner from "@/components/sections/CTABanner";
 import { ALL_POSTS, getPost } from "@/lib/blog-posts";
+import { CORE_SERVICES } from "@/lib/services";
 
 import ElectriciansContent from "@/lib/blog-content/electricians";
 import PlumbersContent from "@/lib/blog-content/plumbers";
@@ -213,17 +214,22 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                 <Link href="/contact" className="block w-full text-center bg-[#E62222] text-white rounded-md px-5 py-3 font-semibold text-[14px] hover:bg-[#C41C1C] transition-colors">Book a Free Consultation</Link>
               </div>
 
-              {/* Stats */}
+              {/* Our services */}
               <div className="border-t-2 border-[#0d0d0d] pt-5">
-                <h4 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#777] mb-4">Key stats</h4>
-                <div className="space-y-4">
-                  {post.stats.map((stat, i) => (
-                    <div key={i} className={i < post.stats.length - 1 ? "border-b border-border pb-4" : ""}>
-                      <p className="font-display text-[30px] font-bold text-[#0d0d0d] leading-none">{stat.value}</p>
-                      <p className="text-xs text-text-muted mt-1">{stat.label}</p>
-                    </div>
+                <h4 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#777] mb-2">Our services</h4>
+                <ul>
+                  {CORE_SERVICES.map((s) => (
+                    <li key={s.slug}>
+                      <Link
+                        href={s.href}
+                        className="group flex items-center justify-between gap-3 border-b border-[#e6e6e6] py-3 text-[15px] font-medium text-[#222] hover:text-[#E62222] transition-colors"
+                      >
+                        {s.shortName}
+                        <ArrowUpRight className="w-4 h-4 text-[#bbb] group-hover:text-[#E62222] transition-colors flex-shrink-0" />
+                      </Link>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
             </div>

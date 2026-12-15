@@ -4,16 +4,21 @@ import { motion } from "framer-motion";
 import { Star, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-/* Genuine Google reviews. Text is left unaltered. */
+/* Genuine 5-star Google reviews. Text is left unaltered. Relative dates
+   ("8 months ago") are not shown because they go stale on a static site. */
+export const GOOGLE_PROFILE_URL = "https://maps.app.goo.gl/XxWxErC8b2HnpvXP9";
+
 const GOOGLE_REVIEWS = [
-  { name: "Eleanor Wilson",  badge: "",           time: "4 months ago", text: "Gravity contractors referred me to them and they do a very good job." },
-  { name: "John Riadhh",     badge: "Local Guide", time: "4 months ago", text: "Asad was very professional in helping, definitely recommend their marketing team." },
-  { name: "John Williamson", badge: "",           time: "14 hours ago", text: "Fantastic business first class." },
-  { name: "Wade Beattie",    badge: "",           time: "7 months ago", text: "Great communication, and pricing." },
-  { name: "Dennis Aboagye",  badge: "",           time: "a month ago",  text: "Excellent social media management service! Very professional, creative, and always responsive. Highly recommend for anyone looking to grow their online presence." },
-  { name: "Unnati Oza",      badge: "Local Guide", time: "a month ago",  text: "I have been dealing with Pure marketing from past 5-6 months. Asad has been handling my social media page and he has been very professional and easy to contact and connect when needed. I would recommend his service 100%." },
-  { name: "Benard Yeboah",   badge: "",           time: "a month ago",  text: "Asad does an excellent job managing my social media across multiple platforms. Reliable, and easy to work with." },
-  { name: "Negril 25",       badge: "",           time: "9 months ago", text: "Asad was very professional and patient while working with me. He helped me to create my Website for my healthcare business. He also helped with creating business cards and pamphlets. I am very happy with the outcome and I will continue to use him for Social Media services. I highly recommend him." },
+  { name: "EXP AB",            badge: "", text: "I had a great experience working with Asad. He really understands social media marketing and content creation. He helped with creating engaging posts, improving brand visibility, and managing our online presence in a professional way.\n\nWhat I liked the most is that he focuses on practical strategies that actually bring results, not just posting for the sake of it. From content planning to execution, everything was handled smoothly.\n\nDefinitely recommend his services to anyone looking to grow their business online and build strong brand awareness." },
+  { name: "Unnati Oza",        badge: "Local Guide", text: "I have been dealing with Pure marketing from past 5-6 months. Asad has been handling my social media page and he has been very professional and easy to contact and connect when needed. I would recommend his service 100%." },
+  { name: "Hazto Refreshment", badge: "", text: "Outstanding experience working with this team. They provided creative marketing solutions, maintained excellent communication throughout the project, and delivered results beyond expectations. Highly recommended for businesses looking to strengthen their online presence." },
+  { name: "Dennis Aboagye",    badge: "", text: "Excellent social media management service! Very professional, creative, and always responsive. Highly recommend for anyone looking to grow their online presence." },
+  { name: "Negril 25",         badge: "", text: "Asad was very professional and patient while working with me. He helped me to create my Website for my healthcare business. He also helped with creating business cards and pamphlets. I am very happy with the outcome and I will continue to use him for Social Media services. I highly recommend him." },
+  { name: "Benard Yeboah",     badge: "", text: "Asad does an excellent job managing my social media across multiple platforms. Reliable, and easy to work with." },
+  { name: "Eleanor Wilson",    badge: "", text: "Gravity contractors referred me to them and they do a very good job." },
+  { name: "John Riadhh",       badge: "Local Guide", text: "Asad was very professional in helping, definitely recommend their marketing team." },
+  { name: "Wade Beattie",      badge: "", text: "Great communication, and pricing." },
+  { name: "John Williamson",   badge: "", text: "Fantastic business first class." },
 ];
 
 const fadeUp = (delay = 0) => ({
@@ -44,7 +49,8 @@ function GoogleG() {
   );
 }
 
-export default function Reviews() {
+export default function Reviews({ showAll = false }: { showAll?: boolean }) {
+  const reviews = showAll ? GOOGLE_REVIEWS : GOOGLE_REVIEWS.slice(0, 3);
   return (
     <section className="bg-white py-24 md:py-28">
 
@@ -82,13 +88,13 @@ export default function Reviews() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-5"
+          className={showAll ? "columns-1 md:columns-2 lg:columns-3 gap-5" : "grid grid-cols-1 md:grid-cols-3 gap-5"}
         >
-          {GOOGLE_REVIEWS.slice(0, 3).map((review, i) => (
+          {reviews.map((review) => (
             <motion.div
-              key={i}
+              key={review.name}
               variants={cardVariant}
-              className="bg-[#f6f5f3] rounded-xl p-7 flex flex-col"
+              className={`bg-[#f6f5f3] rounded-xl p-7 flex flex-col ${showAll ? "break-inside-avoid mb-5" : ""}`}
             >
               {/* Stars */}
               <div className="flex items-center gap-0.5 mb-4">
@@ -97,7 +103,7 @@ export default function Reviews() {
                 ))}
               </div>
 
-              <p className="text-[17px] text-[#1f1f1f] leading-relaxed flex-grow mb-6">
+              <p className="text-[17px] text-[#1f1f1f] leading-relaxed flex-grow mb-6 whitespace-pre-line">
                 {review.text}
               </p>
 
@@ -108,8 +114,8 @@ export default function Reviews() {
                   </div>
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-[#0d0d0d] truncate">{review.name}</p>
-                    <p className="text-[11px] text-[#999] truncate">
-                      {review.badge ? `${review.badge} · ` : ""}{review.time}
+                    <p className="text-[11px] text-[#666] truncate">
+                      {review.badge ? `${review.badge} · ` : ""}Google review
                     </p>
                   </div>
                 </div>
@@ -122,13 +128,25 @@ export default function Reviews() {
         </motion.div>
 
         <motion.div {...fadeUp(0.4)} className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Link
-            href="/portfolio#reviews"
-            className="inline-flex items-center gap-2 text-sm font-bold text-accent-primary hover:gap-3 transition-all duration-200"
-          >
-            View All Reviews
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          {showAll ? (
+            <a
+              href={GOOGLE_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-bold text-accent-primary hover:gap-3 transition-all duration-200"
+            >
+              Read all our reviews on Google
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          ) : (
+            <Link
+              href="/portfolio#reviews"
+              className="inline-flex items-center gap-2 text-sm font-bold text-accent-primary hover:gap-3 transition-all duration-200"
+            >
+              View All Reviews
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          )}
           <span className="hidden sm:block w-1 h-1 rounded-full bg-[#ccc]" />
           <a
             href="https://maps.app.goo.gl/6Y7t4iDXYYc4SR2B9"

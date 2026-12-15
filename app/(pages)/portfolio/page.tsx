@@ -261,7 +261,7 @@ export default function PortfolioPage() {
       </section>
 
       <div id="reviews">
-        <Reviews />
+        <Reviews showAll />
       </div>
 
       <VideoPortfolio />

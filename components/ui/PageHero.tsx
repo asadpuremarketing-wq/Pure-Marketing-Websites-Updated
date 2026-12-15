@@ -76,11 +76,8 @@ export default function PageHero({
           </motion.p>
         )}
 
-        {/* H1 */}
-        <motion.h1
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.1 }}
+        {/* H1: rendered visible from the start (not animated) so it can paint as the LCP element */}
+        <h1
           className="text-[42px] md:text-[64px] font-bold text-white leading-[1.0] max-w-[820px]"
         >
           {titleAccent ? (
@@ -91,18 +88,13 @@ export default function PageHero({
           ) : (
             title
           )}
-        </motion.h1>
+        </h1>
 
         {/* Subtitle */}
         {subtitle && (
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.22 }}
-            className="mt-6 text-[17px] text-white/65 max-w-[600px] leading-relaxed"
-          >
+          <p className="mt-6 text-[17px] text-white/65 max-w-[600px] leading-relaxed">
             {subtitle}
-          </motion.p>
+          </p>
         )}
 
         {actions && (

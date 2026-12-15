@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 
 const DAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -18,6 +19,29 @@ export function getNextFiveWeekdays() {
 }
 
 /**
+ * The next five weekdays, worked out in the visitor's browser after the page loads.
+ * Computing them during server rendering would use the server's clock and time zone (UTC),
+ * which can disagree with the visitor's date and cause a React hydration error.
+ * Returns an empty list until then; callers render placeholders of the same size.
+ */
+export function useNextWeekdays() {
+  const [dates, setDates] = useState<Date[]>([]);
+  useEffect(() => setDates(getNextFiveWeekdays()), []);
+  return dates;
+}
+
+/** Same-size stand-ins for the date buttons, shown until the dates are known. */
+export function DatePlaceholders() {
+  return (
+    <>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <div key={i} className="h-[66px] rounded-md border border-white/10" aria-hidden />
+      ))}
+    </>
+  );
+}
+
+/**
  * Compact booking preview: a dark card with the next five weekdays and a few
  * sample times. Clicking anything opens the real booking modal.
  * `onRed` swaps the red highlights for white so the card sits on a red band.
@@ -31,7 +55,7 @@ export default function BookingPreviewCard({
   onOpen: () => void;
   onRed?: boolean;
 }) {
-  const dates = getNextFiveWeekdays();
+  const dates = useNextWeekdays();
   const hi = onRed
     ? { day: "bg-white border-white text-[#E62222]", btn: "bg-white text-[#E62222] hover:bg-white/90" }
     : { day: "bg-[#E62222] border-[#E62222] text-white", btn: "bg-[#E62222] text-white hover:bg-[#C41C1C]" };
@@ -46,6 +70,7 @@ export default function BookingPreviewCard({
       <div className="px-6 md:px-7 pt-6 pb-7">
         <p className="text-white/50 text-[12px] mb-3">Pick a date</p>
         <div className="grid grid-cols-5 gap-2 mb-6">
+          {dates.length === 0 && <DatePlaceholders />}
           {dates.map((d, i) => (
             <button
               key={i}

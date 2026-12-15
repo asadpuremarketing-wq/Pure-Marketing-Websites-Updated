@@ -211,7 +211,7 @@ export default function ContactPage() {
                         ? "Something went wrong, try again"
                         : "Book My Free Consultation"}
                     </button>
-                    <p className="text-[13px] text-[#777]">We typically respond within 2 hours during business hours.</p>
+                    <p className="text-[13px] text-[#666]">We typically respond within 2 hours during business hours.</p>
                   </div>
                 </form>
 

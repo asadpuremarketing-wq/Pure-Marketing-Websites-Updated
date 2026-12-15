@@ -56,8 +56,19 @@
 @layer components {
   /* Eyebrow label with the brand diamond as its marker. */
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-accent-primary text-[11px] font-bold uppercase;
+    @apply inline-flex items-center gap-2 text-[11px] font-bold uppercase;
+    /* A slightly deeper red than the brand red so 11px text passes WCAG AA (4.5:1)
+       on white and on the light grey (#f4f3f1) sections. */
+    color: #cf1f1f;
     letter-spacing: 0.16em;
+  }
+
+  /* On dark sections the brand red is just under 4.5:1 for small text, so small red
+     text (labels, step numbers) uses a lighter red there. Headings, icons and the
+     diamond marks keep the brand red. */
+  :is(.bg-\[\#0b0b0b\], .bg-\[\#080808\], .bg-\[\#0d0d0d\], .bg-\[\#111\], .bg-\[\#111111\])
+    :is(.eyebrow, .text-\[\#E62222\], .text-accent-primary):not(svg):not(.bg-white):not(:is(h1, h2, h3) *) {
+    color: #ff5a5a;
   }
   .eyebrow::before {
     content: "";
