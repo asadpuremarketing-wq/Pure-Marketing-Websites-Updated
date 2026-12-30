@@ -119,6 +119,20 @@ export interface IndustryFullConfig {
   // Final CTA
   ctaHeadline: string;
   ctaSubtext: string;
+
+  // Optional overrides (all default to the shared layout, so other pages are unaffected)
+  heroCta?: { label: string; href: string };
+  heroNote?: string;
+  /** Where page-specific children render. Default: after the solution section. */
+  childrenPlacement?: "afterHero" | "afterSolution";
+  solutionEyebrow?: string;
+  solutionHeadline?: string;
+  solutionSubtext?: string;
+  hideDeliverables?: boolean;
+  hideComplementary?: boolean;
+  processHeadline?: string;
+  process?: { title: string; desc: string }[];
+  ctaEyebrow?: string;
 }
 
 /* defaults */
@@ -173,6 +187,9 @@ export default function IndustryFullPageTemplate({ config, children }: { config:
   function openWithDate(d: Date) { setSelectedPreviewDate(d); setBookingOpen(true); }
   function openDefault() { setSelectedPreviewDate(undefined); setBookingOpen(true); }
 
+  const process = config.process ?? DEFAULT_PROCESS;
+  const childrenAfterHero = config.childrenPlacement === "afterHero";
+
   const deliverables = config.deliverables
     ? config.deliverables.map((d) => ({ ...d, icon: d.icon as IconKey }))
     : DEFAULT_DELIVERABLES;
@@ -209,10 +226,10 @@ export default function IndustryFullPageTemplate({ config, children }: { config:
 
               <motion.div {...fadeUp(0.15)} className="mt-9 flex flex-col sm:flex-row items-start gap-3">
                 <Link
-                  href="/contact"
+                  href={config.heroCta?.href ?? "/contact"}
                   className="inline-flex items-center gap-2 bg-[#E62222] text-white rounded-md px-6 py-3.5 font-semibold text-[15px] hover:bg-[#C41C1C] transition-colors"
                 >
-                  Book a Free Consultation <ArrowRight className="w-4 h-4" />
+                  {config.heroCta?.label ?? "Book a Free Consultation"} <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
                   href="tel:+16479512786"
@@ -222,7 +239,7 @@ export default function IndustryFullPageTemplate({ config, children }: { config:
                 </a>
               </motion.div>
 
-              <p className="mt-6 text-[13px] text-white/45">No contracts. No obligation. Month-to-month.</p>
+              <p className="mt-6 text-[13px] text-white/45">{config.heroNote ?? "No contracts. No obligation. Month-to-month."}</p>
             </div>
 
             <motion.div
@@ -262,6 +279,8 @@ export default function IndustryFullPageTemplate({ config, children }: { config:
           </dl>
         </div>
       </section>
+
+      {childrenAfterHero && children}
 
       {/* THE PROBLEM */}
       {!config.hideProblem && (
@@ -322,12 +341,12 @@ export default function IndustryFullPageTemplate({ config, children }: { config:
         <div className="max-w-[1200px] mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-16 items-end mb-14">
             <motion.div {...fadeUp(0)}>
-              <p className="eyebrow mb-4">The solution</p>
-              <h2 className={`${H2} text-white`}>One system. Not {config.growthSteps.length} separate services.</h2>
+              <p className="eyebrow mb-4">{config.solutionEyebrow ?? "The solution"}</p>
+              <h2 className={`${H2} text-white`}>{config.solutionHeadline ?? `One system. Not ${config.growthSteps.length} separate services.`}</h2>
             </motion.div>
             <motion.p {...fadeUp(0.1)} className="text-[16px] text-white/60 leading-relaxed max-w-[440px] md:pb-2">
-              Each part feeds the next, so the whole thing gets stronger every month instead of
-              resetting every time a campaign ends.
+              {config.solutionSubtext ??
+                "Each part feeds the next, so the whole thing gets stronger every month instead of resetting every time a campaign ends."}
             </motion.p>
           </div>
 
@@ -355,12 +374,13 @@ export default function IndustryFullPageTemplate({ config, children }: { config:
         </div>
       </section>
 
-      {children}
+      {!childrenAfterHero && children}
 
       {/* VIDEO TESTIMONIALS */}
       <VideoTestimonials />
 
       {/* WHAT'S INCLUDED */}
+      {!config.hideDeliverables && (
       <section className="bg-white py-24 md:py-28">
         <div className="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20">
           <motion.div {...fadeUp(0)} className="lg:sticky lg:top-28 self-start">
@@ -404,17 +424,18 @@ export default function IndustryFullPageTemplate({ config, children }: { config:
           </ul>
         </div>
       </section>
+      )}
 
       {/* PROCESS */}
       <section className="bg-[#0b0b0b] text-white py-24 md:py-28">
         <div className="max-w-[1200px] mx-auto px-6">
           <motion.div {...fadeUp(0)} className="mb-14 max-w-[640px]">
             <p className="eyebrow mb-4">Our process</p>
-            <h2 className={`${H2} text-white`}>How we build your customer acquisition system.</h2>
+            <h2 className={`${H2} text-white`}>{config.processHeadline ?? "How we build your customer acquisition system."}</h2>
           </motion.div>
 
-          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-8">
-            {DEFAULT_PROCESS.map(({ title, desc }, i) => (
+          <ol className={`grid grid-cols-1 sm:grid-cols-2 ${process.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-5"} gap-x-8`}>
+            {process.map(({ title, desc }, i) => (
               <motion.li key={title} {...fadeUp(i * 0.06)} className="relative border-t border-white/15 pt-7 pb-10">
                 <BrandMark className="absolute -top-[7px] left-0 w-4 text-[#E62222]" />
                 <span
@@ -443,6 +464,7 @@ export default function IndustryFullPageTemplate({ config, children }: { config:
       </section>
 
       {/* COMPLEMENTARY SERVICES */}
+      {!config.hideComplementary && (
       <section className="bg-[#f4f3f1] py-24">
         <div className="max-w-[1200px] mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-16 items-end mb-12">
@@ -474,6 +496,7 @@ export default function IndustryFullPageTemplate({ config, children }: { config:
           </div>
         </div>
       </section>
+      )}
 
       {/* RELATED INDUSTRIES */}
       <section className="bg-white py-16 border-t border-[#e6e6e6]">
@@ -514,7 +537,7 @@ export default function IndustryFullPageTemplate({ config, children }: { config:
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-16 items-center">
             <div>
               <motion.p {...fadeUp(0)} className="text-white/80 text-[12px] font-bold uppercase tracking-[0.16em] mb-5">
-                Your competitors are already marketing
+                {config.ctaEyebrow ?? "Your competitors are already marketing"}
               </motion.p>
               <motion.h2 {...fadeUp(0.08)} className="text-[38px] md:text-[54px] font-bold text-white leading-[1] uppercase mb-6">
                 {config.ctaHeadline.split("\n").map((line, i, arr) => (

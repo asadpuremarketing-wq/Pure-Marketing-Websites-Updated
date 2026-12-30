@@ -1,41 +1,56 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import GeneralContractorsContent from "./GeneralContractorsContent";
+import { CONTRACTOR_FAQS } from "./offers-data";
 
 const BASE = "https://www.puremarketing.ca";
 
 export const metadata: Metadata = {
-  title: "Lead Generation for General Contractors",
+  title: "Qualified Appointments for Contractors",
   description:
-    "Local lead generation for Canadian general contractors: website, Google Ads, Google Maps visibility, Meta Ads, and lead capture built to fill your estimate calendar.",
+    "Two customer acquisition programs for contractors: $250 CAD per attended, qualified in-home estimate, or a $1,200 CAD/month program targeting 5–6 qualified estimates.",
   keywords: [
-    "general contractor marketing Canada",
-    "Google Ads for contractors",
+    "contractor appointment setting",
+    "pay per appointment contractors",
+    "qualified in-home estimates",
     "contractor lead generation Ontario",
-    "marketing for general contractors",
-    "renovation contractor website design",
-    "construction marketing Canada",
-    "contractor lead generation system",
+    "general contractor marketing Canada",
+    "exclusive homeowner leads",
+    "customer acquisition for contractors",
   ],
   alternates: { canonical: `${BASE}/industries/general-contractors` },
   openGraph: {
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pure Marketing: Lead Generation, Social Media & AI Automation" }],
     url: `${BASE}/industries/general-contractors`,
-    title: "Local Lead Generation for General Contractors | Pure Marketing",
+    title: "Qualified In-Home Estimates for Contractors | Pure Marketing",
     description:
-      "We help Canadian general contractors generate more estimate requests through Google visibility, paid advertising, and lead capture. Book a free consultation.",
+      "Pay $250 CAD per attended, qualified in-home estimate, or run a $1,200 CAD/month customer acquisition program. Exclusive homeowners, booked into your calendar.",
   },
 };
 
 const SERVICE_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Local Lead Generation for General Contractors",
+  name: "Customer Acquisition for Contractors",
   provider: { "@id": `${BASE}/#organization` },
-  serviceType: "Local Lead Generation",
+  serviceType: "Appointment Setting and Customer Acquisition",
   areaServed: { "@type": "Country", name: "Canada" },
   description:
-    "Website, Google Ads, Google Maps visibility, Meta Ads, follow-up automation, and lead capture for general contractors across Canada.",
+    "Qualified, attended in-home estimates for contractors, offered as pay per qualified appointment or a monthly customer acquisition program.",
   url: `${BASE}/industries/general-contractors`,
+  offers: [
+    {
+      "@type": "Offer",
+      name: "Pay Per Qualified Appointment",
+      description: "Per attended, qualified in-home estimate. Advertising included, no monthly fee, no charge for no-shows.",
+      priceSpecification: { "@type": "UnitPriceSpecification", price: 250, priceCurrency: "CAD", unitText: "qualified attended appointment" },
+    },
+    {
+      "@type": "Offer",
+      name: "Monthly Customer Acquisition",
+      description: "$500 CAD management fee plus $700 CAD advertising budget per month.",
+      priceSpecification: { "@type": "UnitPriceSpecification", price: 1200, priceCurrency: "CAD", unitText: "month" },
+    },
+  ],
 };
 
 const BREADCRUMB_SCHEMA = {
@@ -51,28 +66,7 @@ const BREADCRUMB_SCHEMA = {
 const FAQ_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "How do general contractors get more residential projects?",
-      acceptedAnswer: { "@type": "Answer", text: "Google Ads targeting renovation and contracting searches, a portfolio website showcasing past projects, and social media with before/after content are the most effective channels. Pure Marketing's one lead generation system combines these into a single coordinated approach to deliver consistent renovation and construction leads." },
-    },
-    {
-      "@type": "Question",
-      name: "What digital marketing works best for general contractors?",
-      acceptedAnswer: { "@type": "Answer", text: "A full-funnel approach: Google Ads for high-intent renovation searches, Meta Ads for brand awareness and estimate requests, a professional portfolio website, Google Maps visibility, and follow-up automation to convert every inquiry. Pure Marketing builds this as one system for general contractors." },
-    },
-    {
-      "@type": "Question",
-      name: "How long does it take for contractor marketing to generate leads?",
-      acceptedAnswer: { "@type": "Answer", text: "It depends on your market, competition, and starting point, so we don't promise a fixed timeline. Paid campaigns can go live within days; local search and AI discoverability improvements build over a longer period." },
-    },
-    {
-      "@type": "Question",
-      name: "How much does marketing for general contractors cost?",
-      acceptedAnswer: { "@type": "Answer", text: "Scope and ad spend depend on your market and goals. We'll walk you through recommendations on a free consultation rather than publishing blanket pricing. No long-term contracts." },
-    },
-  ],
+  mainEntity: CONTRACTOR_FAQS.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
 };
 
 export default function GeneralContractorsPage() {

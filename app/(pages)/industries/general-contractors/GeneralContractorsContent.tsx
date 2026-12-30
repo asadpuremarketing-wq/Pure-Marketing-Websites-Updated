@@ -2,20 +2,24 @@
 
 import IndustryFullPageTemplate, { type IndustryFullConfig } from "@/components/templates/IndustryFullPageTemplate";
 import VideoPortfolio from "@/components/sections/VideoPortfolio";
+import ContractorOffers from "./ContractorOffers";
 
 const config: IndustryFullConfig = {
   industry: "General Contractors",
-  badge: "Local Lead Generation for General Contractors",
-  headline: "Stop Chasing Jobs.",
-  headlineAccent: "Build a System That Brings Them.",
+  badge: "Customer Acquisition for Contractors",
+  headline: "Qualified In-Home Estimates.",
+  headlineAccent: "On Your Calendar.",
   subheadline:
-    "Paid ads, Google Maps visibility, AI search discoverability, and lead capture: unified into one predictable lead generation system built for general contractors.",
-  heroCheckmarks: ["More Quality Leads", "Higher-Value Projects", "Predictable Revenue"],
+    "Two ways to fill your estimate calendar with qualified homeowners: pay only for attended, qualified appointments, or run a complete monthly acquisition program you own.",
+  heroCheckmarks: ["Exclusive, qualified homeowners", "Booked directly into your calendar", "No charge for no-shows on pay per appointment"],
   heroMetrics: [
-    { label: "Lead Capture", val: "24/7", chg: "always on" },
-    { label: "Service Area", val: "Canada-Wide", chg: "" },
-    { label: "Contracts", val: "0", chg: "month-to-month" },
+    { label: "per qualified, attended estimate", val: "$250", chg: "" },
+    { label: "per month, all-in monthly program", val: "$1,200", chg: "" },
+    { label: "for no-shows on pay per appointment", val: "$0", chg: "" },
   ],
+  heroCta: { label: "Compare the Two Offers", href: "#offers" },
+  heroNote: "All prices in CAD. Appointment targets are performance objectives, not guarantees.",
+  childrenPlacement: "afterHero",
   bandStats: [],
   hideProblem: true,
   problemHeadline: "",
@@ -25,20 +29,35 @@ const config: IndustryFullConfig = {
   videoTitle: "",
   videoDesc: "",
   videoBullets: ["", "", "", ""],
+  solutionEyebrow: "How it works",
+  solutionHeadline: "From ad click to attended estimate.",
+  solutionSubtext:
+    "Whichever program you choose, the same process runs behind it, so you spend your time quoting jobs instead of chasing leads.",
   growthSteps: [
-    { num: "01", icon: "Target", title: "Paid Customer Acquisition",             desc: "Google Search Ads, Local Service Ads, and Facebook/Instagram Ads targeting homeowners and property owners actively planning a renovation or build." },
-    { num: "02", icon: "MapPin", title: "Google Maps & Local Search Visibility", desc: "Optimized Google Business Profile and a steady review strategy so you show up in local map searches for general contracting work." },
-    { num: "03", icon: "Search", title: "AI Search Discoverability",             desc: "Clear, structured project content so your past work is easy to find and recommend across traditional and AI-powered search." },
-    { num: "04", icon: "Zap",    title: "Lead Capture & Conversion",             desc: "A high-converting site and fast follow-up that turn inquiries into booked estimates for residential and commercial projects." },
+    { num: "01", icon: "Target",      title: "Advertising & Acquisition",  desc: "Campaigns aimed at homeowners in your service area who are planning the work you do." },
+    { num: "02", icon: "Shield",      title: "Qualification",              desc: "Each homeowner is checked against the qualification criteria, including project requirements and budget." },
+    { num: "03", icon: "Clock",       title: "Scheduling",                 desc: "Qualified homeowners are booked directly into your calendar for an in-home estimate." },
+    { num: "04", icon: "CheckCircle", title: "Confirmations & Reminders",  desc: "Homeowners get confirmations and reminders before the visit, so you show up to real appointments." },
   ],
-  ctaHeadline: "Will customers find you\nor them?",
+  hideDeliverables: true,
+  hideComplementary: true,
+  processHeadline: "How we get you started.",
+  process: [
+    { title: "Send an inquiry",       desc: "Choose a program and tell us your trade, services and service area." },
+    { title: "Confirm fit",           desc: "We confirm your service area, the services you want and your budget criteria." },
+    { title: "Launch",                desc: "Campaigns go live and qualified homeowners start getting booked." },
+    { title: "Estimates on calendar", desc: "Attended, qualified appointments land on your calendar, with performance tracked." },
+  ],
+  ctaEyebrow: "Ready for more estimates?",
+  ctaHeadline: "Fill your estimate\ncalendar.",
   ctaSubtext:
-    "Let's build your growth system and put your business in front of the right people, before your competitors do.",
+    "Pay per qualified appointment or start the monthly program. Book a call and we'll help you pick the right fit for your business.",
 };
 
 export default function GeneralContractorsContent() {
   return (
     <IndustryFullPageTemplate config={config}>
+      <ContractorOffers />
       <VideoPortfolio filterLabel="Skilled Trades" />
     </IndustryFullPageTemplate>
   );
