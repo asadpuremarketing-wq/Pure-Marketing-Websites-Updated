@@ -10,14 +10,14 @@ const config: IndustryFullConfig = {
   headline: "Qualified In-Home Estimates.",
   headlineAccent: "On Your Calendar.",
   subheadline:
-    "Two ways to fill your estimate calendar with qualified homeowners: pay only for attended, qualified appointments, or run a complete monthly acquisition program you own.",
+    "Three ways to fill your estimate calendar with qualified homeowners: pay only for attended, qualified appointments, or choose one of two monthly acquisition programs you own.",
   heroCheckmarks: ["Exclusive, qualified homeowners", "Booked directly into your calendar", "No charge for no-shows on pay per appointment"],
   heroMetrics: [
     { label: "per qualified, attended estimate", val: "$250", chg: "" },
-    { label: "per month, all-in monthly program", val: "$1,200", chg: "" },
-    { label: "for no-shows on pay per appointment", val: "$0", chg: "" },
+    { label: "per month, Affordable Monthly Program", val: "$1,200", chg: "" },
+    { label: "per month, Premium Monthly Program", val: "$1,700", chg: "" },
   ],
-  heroCta: { label: "Compare the Two Offers", href: "#offers" },
+  heroCta: { label: "Compare the Three Options", href: "#offers" },
   heroNote: "All prices in CAD. Appointment targets are performance objectives, not guarantees.",
   childrenPlacement: "afterHero",
   bandStats: [],
@@ -32,7 +32,7 @@ const config: IndustryFullConfig = {
   solutionEyebrow: "How it works",
   solutionHeadline: "From ad click to attended estimate.",
   solutionSubtext:
-    "Whichever program you choose, the same process runs behind it, so you spend your time quoting jobs instead of chasing leads.",
+    "Whichever option you choose, the same process runs behind it, so you spend your time quoting jobs instead of chasing leads.",
   growthSteps: [
     { num: "01", icon: "Target",      title: "Advertising & Acquisition",  desc: "Campaigns aimed at homeowners in your service area who are planning the work you do." },
     { num: "02", icon: "Shield",      title: "Qualification",              desc: "Each homeowner is checked against the qualification criteria, including project requirements and budget." },
@@ -43,7 +43,7 @@ const config: IndustryFullConfig = {
   hideComplementary: true,
   processHeadline: "How we get you started.",
   process: [
-    { title: "Send an inquiry",       desc: "Choose a program and tell us your trade, services and service area." },
+    { title: "Send an inquiry",       desc: "Choose an option and tell us your trade, services and service area." },
     { title: "Confirm fit",           desc: "We confirm your service area, the services you want and your budget criteria." },
     { title: "Launch",                desc: "Campaigns go live and qualified homeowners start getting booked." },
     { title: "Estimates on calendar", desc: "Attended, qualified appointments land on your calendar, with performance tracked." },
@@ -51,7 +51,7 @@ const config: IndustryFullConfig = {
   ctaEyebrow: "Ready for more estimates?",
   ctaHeadline: "Fill your estimate\ncalendar.",
   ctaSubtext:
-    "Pay per qualified appointment or start the monthly program. Book a call and we'll help you pick the right fit for your business.",
+    "Pay per qualified appointment or start a monthly program. Book a call and we'll help you pick the right fit for your business.",
 };
 
 export default function GeneralContractorsContent() {

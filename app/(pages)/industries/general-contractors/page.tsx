@@ -7,7 +7,7 @@ const BASE = "https://www.puremarketing.ca";
 export const metadata: Metadata = {
   title: "Qualified Appointments for Contractors",
   description:
-    "Two customer acquisition programs for contractors: $250 CAD per attended, qualified in-home estimate, or a $1,200 CAD/month program targeting 5–6 qualified estimates.",
+    "Three customer acquisition options for contractors: $250 CAD per attended, qualified in-home estimate, a $1,200 CAD/month Affordable Monthly Program, or a $1,700 CAD/month Premium Monthly Program.",
   keywords: [
     "contractor appointment setting",
     "pay per appointment contractors",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     url: `${BASE}/industries/general-contractors`,
     title: "Qualified In-Home Estimates for Contractors | Pure Marketing",
     description:
-      "Pay $250 CAD per attended, qualified in-home estimate, or run a $1,200 CAD/month customer acquisition program. Exclusive homeowners, booked into your calendar.",
+      "Pay $250 CAD per attended, qualified in-home estimate, or choose a $1,200 or $1,700 CAD/month customer acquisition program. Qualified homeowners, booked into your calendar.",
   },
 };
 
@@ -35,7 +35,7 @@ const SERVICE_SCHEMA = {
   serviceType: "Appointment Setting and Customer Acquisition",
   areaServed: { "@type": "Country", name: "Canada" },
   description:
-    "Qualified, attended in-home estimates for contractors, offered as pay per qualified appointment or a monthly customer acquisition program.",
+    "Qualified, attended in-home estimates for contractors, offered as pay per qualified appointment or one of two monthly customer acquisition programs.",
   url: `${BASE}/industries/general-contractors`,
   offers: [
     {
@@ -46,9 +46,15 @@ const SERVICE_SCHEMA = {
     },
     {
       "@type": "Offer",
-      name: "Monthly Customer Acquisition",
+      name: "Affordable Monthly Program",
       description: "$500 CAD management fee plus $700 CAD advertising budget per month.",
       priceSpecification: { "@type": "UnitPriceSpecification", price: 1200, priceCurrency: "CAD", unitText: "month" },
+    },
+    {
+      "@type": "Offer",
+      name: "Premium Monthly Program",
+      description: "$1,000 CAD management fee plus $700 CAD advertising budget per month.",
+      priceSpecification: { "@type": "UnitPriceSpecification", price: 1700, priceCurrency: "CAD", unitText: "month" },
     },
   ],
 };
